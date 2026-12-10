@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Muse tech cheatsheet</title>
+<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lab reference card. Full-width panels on a 12-column grid, each one a table or a diagram,
+   with one evidence chip vocabulary (Meta / 3rd party / Guess / Not disclosed) carried through every row. */
+:root {
+  --bg: #eef2f1;
+  --panel: #ffffff;
+  --ink: #15212a;
+  --muted: #56646e;
+  --line: #d3dbde;
+  --accent: #0b6f6c;
+  --accent-soft: #dcefec;
+  --third: #3555ad;
+  --third-soft: #e3e9f8;
+  --guess: #a9540a;
+  --guess-soft: #fbeeda;
+  --unknown: #6d737b;
+  --unknown-soft: #eceef0;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1418;
+    --panel: #162026;
+    --ink: #e5ecef;
+    --muted: #9babb4;
+    --line: #2a3840;
+    --accent: #55c7c0;
+    --accent-soft: #123734;
+    --third: #93abf5;
+    --third-soft: #1b274a;
+    --guess: #f0aa57;
+    --guess-soft: #38290f;
+    --unknown: #98a1a8;
+    --unknown-soft: #232d33;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1418;
+  --panel: #162026;
+  --ink: #e5ecef;
+  --muted: #9babb4;
+  --line: #2a3840;
+  --accent: #55c7c0;
+  --accent-soft: #123734;
+  --third: #93abf5;
+  --third-soft: #1b274a;
+  --guess: #f0aa57;
+  --guess-soft: #38290f;
+  --unknown: #98a1a8;
+  --unknown-soft: #232d33;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 14.5px/1.5 var(--body);
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px 56px; }
+
+/* header */
+header.top { padding: 30px 0 18px; display: grid; gap: 14px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(30px, 4.4vw, 50px)/1.02 var(--display); font-stretch: 78%; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.lede { max-width: 78ch; margin: 0; color: var(--muted); font-size: 15.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.legend b { font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.legend span.item { display: inline-flex; gap: 7px; align-items: center; }
+
+/* evidence chips */
+.ev { display: inline-block; font: 600 10.5px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 6px 3px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.ev.m { background: var(--accent); color: var(--panel); border: 1px solid var(--accent); }
+.ev.t { background: var(--third-soft); color: var(--third); border: 1px solid var(--third); }
+.ev.g { background: var(--guess-soft); color: var(--guess); border: 1px dashed var(--guess); }
+.ev.u { background: var(--unknown-soft); color: var(--unknown); border: 1px solid var(--unknown); }
+
+/* nav */
+nav.jump { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -20px 18px; padding: 0 20px; }
+nav.jump ul { list-style: none; margin: 0; padding: 9px 0; display: flex; gap: 4px 6px; overflow-x: auto; }
+nav.jump a { display: block; white-space: nowrap; text-decoration: none; font: 500 12px/1 var(--mono); padding: 7px 9px; border-radius: 4px; color: var(--ink); border: 1px solid transparent; }
+nav.jump a:hover { border-color: var(--line); background: var(--panel); }
+
+/* grid + panels */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.panel { grid-column: span 12; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 16px; min-width: 0; }
+.s8 { grid-column: span 8; } .s7 { grid-column: span 7; } .s6 { grid-column: span 6; } .s5 { grid-column: span 5; } .s4 { grid-column: span 4; }
+@media (max-width: 980px) { .s8, .s7, .s6, .s5, .s4 { grid-column: span 12; } }
+.sec { grid-column: span 12; display: flex; align-items: baseline; gap: 12px; margin: 22px 0 -4px; }
+.sec h2 { font: 800 24px/1.1 var(--display); font-stretch: 80%; margin: 0; }
+.sec p { margin: 0; color: var(--muted); font-size: 13.5px; }
+h3 { font: 700 15.5px/1.25 var(--display); font-stretch: 88%; margin: 0 0 10px; text-wrap: balance; }
+h3 .ev { margin-left: 6px; }
+.panel > p { margin: 0 0 10px; max-width: 80ch; }
+.note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; max-width: 90ch; }
+.panel.guess { border: 1px dashed var(--guess); background: linear-gradient(var(--guess-soft), var(--guess-soft)) top / 100% 5px no-repeat, var(--panel); }
+
+/* tables */
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); }
+th { font: 600 11px/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; border-bottom: 1.5px solid var(--ink); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+td.n, th.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.nw { white-space: nowrap; }
+code, .k { font: 500 12px/1.3 var(--mono); }
+code { background: var(--unknown-soft); padding: 1px 4px; border-radius: 3px; }
+
+/* key-value strip */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.facts div { padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.facts b { display: block; font: 800 22px/1.1 var(--display); font-stretch: 82%; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 12px; color: var(--muted); }
+
+/* diagrams */
+figure { margin: 0; }
+figure .tw { padding-bottom: 2px; }
+svg.dg { display: block; width: 100%; height: auto; color: var(--ink); font-family: var(--body); }
+svg.dg.fixed { min-width: 820px; }
+figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; max-width: 95ch; }
+.d-box { fill: var(--panel); stroke: currentColor; stroke-width: 1.2; }
+.d-plain { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.d-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+.d-third { fill: var(--third-soft); stroke: var(--third); stroke-width: 1.3; }
+.d-guess { fill: var(--guess-soft); stroke: var(--guess); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.d-unk { fill: var(--unknown-soft); stroke: var(--unknown); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.d-line { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.d-dash { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.d-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+.d-accline { fill: none; stroke: var(--accent); stroke-width: 2; }
+.d-dot { fill: var(--accent); }
+.d-dot2 { fill: var(--third); }
+svg.dg text { fill: currentColor; font-size: 12px; }
+svg.dg text.sm { font-size: 10.5px; }
+svg.dg text.mu { fill: var(--muted); }
+svg.dg text.hd { font-weight: 600; }
+svg.dg text.mo { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; fill: var(--muted); }
+svg.dg text.ac { fill: var(--accent); }
+svg.dg text.th { fill: var(--third); }
+svg.dg text.gu { fill: var(--guess); }
+
+/* bars */
+.bars { display: grid; gap: 8px; margin-top: 4px; }
+.bar { display: grid; grid-template-columns: 118px 1fr 34px; gap: 10px; align-items: center; font-size: 13px; }
+.bar .track { height: 16px; border-left: 1px solid var(--muted); background: linear-gradient(90deg, transparent calc(33.333% - 1px), var(--line) 33.333%, transparent calc(33.333% + 0px), transparent calc(66.666% - 1px), var(--line) 66.666%, transparent calc(66.666% + 0px)); }
+.bar .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+.bar .fill.other { background: var(--unknown); }
+.bar .fill:hover { filter: brightness(1.15); }
+.bar b { font-variant-numeric: tabular-nums; text-align: right; }
+.pips { display: inline-block; height: 9px; width: calc(var(--n) * 9px - 3px); margin-right: 7px; vertical-align: -1px; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px); }
+.hb { display: inline-block; height: 10px; width: calc(var(--v) * 1.3px); background: var(--accent); border-radius: 0 3px 3px 0; vertical-align: -1px; }
+.axis { display: grid; grid-template-columns: 118px 1fr 34px; gap: 10px; font: 400 11px/1 var(--mono); color: var(--muted); margin-top: 4px; }
+.axis div { display: flex; justify-content: space-between; }
+.key { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--accent); }
+.key i.o { background: var(--unknown); }
+
+ul.tight { margin: 0; padding-left: 18px; }
+ul.tight li { margin: 0 0 5px; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Reference card · public sources as of 10 Dec 2026</div>
+  <h1>Meta Muse: the app, the models, and what makes it run</h1>
+  <p class="lede">Muse is Meta's personal AI agent app. It runs each user's agent on a private cloud computer, guarded by a second system called Sentinel, and it is driven by the Muse model family from Meta Superintelligence Labs. This card separates what Meta has published from what others report and from my own guesses.</p>
+  <div class="legend" aria-label="Evidence legend">
+    <b>Evidence</b>
+    <span class="item"><span class="ev m">Meta</span> Meta's own posts, papers, model cards, earnings call</span>
+    <span class="item"><span class="ev t">3rd party</span> press, reviewers, independent testers</span>
+    <span class="item"><span class="ev g">Guess</span> my inference, not confirmed anywhere</span>
+    <span class="item"><span class="ev u">Not disclosed</span> Meta has not said</span>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <ul>
+    <li><a href="#naming">Naming</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#runtime">Runtime + Sentinel</a></li>
+    <li><a href="#tools">Tools + connectors</a></li>
+    <li><a href="#memory">Active Memory</a></li>
+    <li><a href="#models">Spark + Wonder</a></li>
+    <li><a href="#help">How models help</a></li>
+    <li><a href="#guesses">Guesses: data, recipe, inference</a></li>
+    <li><a href="#infra">Infrastructure</a></li>
+    <li><a href="#unknowns">Unknowns</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav>
+
+<main class="grid">
+
+<!-- ============ NAMING ============ -->
+<div class="sec" id="naming"><h2>Naming</h2><p>One word, three things. Sort this out first.</p></div>
+
+<section class="panel s5">
+  <h3>What "Muse" refers to</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 250" role="img" aria-label="Muse names both a model family and a separate agent app; the Meta AI app is a different product that runs on the same models">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="10" y="96" width="92" height="50" rx="6"/>
+      <text x="56" y="126" text-anchor="middle" class="hd" style="font-size:15px">"Muse"</text>
+      <path class="d-line" d="M102 110 L150 50" marker-end="url(#a1)"/>
+      <path class="d-line" d="M102 132 L150 192" marker-end="url(#a1)"/>
+      <rect class="d-acc" x="152" y="14" width="200" height="72" rx="6"/>
+      <text x="164" y="36" class="hd">Model family</text>
+      <text x="164" y="54" class="sm">Spark, Wonder, Ember, Glimmer,</text>
+      <text x="164" y="69" class="sm">Image, Video, Realtime Voice</text>
+      <rect class="d-third" x="152" y="158" width="200" height="72" rx="6"/>
+      <text x="164" y="180" class="hd">Agent app</text>
+      <text x="164" y="198" class="sm">"Muse from Meta", muse.ai,</text>
+      <text x="164" y="213" class="sm">WhatsApp. Since 8 Sep 2026</text>
+      <path class="d-line" d="M252 158 L252 88" marker-end="url(#a1)"/>
+      <text x="260" y="128" class="sm mu">runs on</text>
+      <rect class="d-plain" x="392" y="86" width="120" height="72" rx="6"/>
+      <text x="404" y="108" class="hd">Meta AI app</text>
+      <text x="404" y="126" class="sm">separate product,</text>
+      <text x="404" y="141" class="sm">on Spark since Apr</text>
+      <path class="d-line" d="M430 86 L356 60" marker-end="url(#a1)"/>
+      <text x="398" y="64" class="sm mu">runs on</text>
+    </svg>
+    <figcaption>Meta has not renamed the Meta AI app and has not said how the two apps relate long term. <span class="ev m">Meta</span></figcaption>
+  </figure>
+</section>
+
+<section class="panel s7">
+  <h3>The Muse family at a glance</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Name</th><th>What it is</th><th>First out</th><th>Role in the Muse app</th></tr></thead>
+    <tbody>
+      <tr><td>Muse Spark 1.0 → 1.3</td><td>Efficient multimodal reasoning model. Closed weights.</td><td class="nw">8 Apr 2026</td><td>Launch model, free-tier default <span class="ev m">Meta</span></td></tr>
+      <tr><td>Muse Wonder</td><td>Frontier agentic reasoning model. Text out only, 1M context.</td><td class="nw">12 Oct 2026</td><td>Paid tier <span class="ev m">Meta</span></td></tr>
+      <tr><td>Muse Wonder Full</td><td>Stronger sibling of Wonder.</td><td class="nw">12 Oct 2026</td><td>None. Muse Code subscribers only <span class="ev m">Meta</span></td></tr>
+      <tr><td>Specialized models</td><td>Existing models retrained using Wonder.</td><td class="nw">6 Nov 2026</td><td>Serve both Muse and Meta AI <span class="ev m">Meta</span></td></tr>
+      <tr><td>Muse Ember</td><td>Smallest, cheapest model. Trained using Wonder Full.</td><td class="nw">9 Nov 2026</td><td>No app role stated <span class="ev u">Not disclosed</span></td></tr>
+      <tr><td>Muse Realtime Voice / Avatar</td><td>Speech-token voice model; audio-driven avatar video.</td><td class="nw">23 Sep 2026</td><td>Voice mode, avatar chat <span class="ev m">Meta</span></td></tr>
+      <tr><td>Muse Image / Video</td><td>Image and video generators.</td><td class="nw">7 Jul 2026</td><td>Confirmed in Meta AI only, not in Muse <span class="ev m">Meta</span></td></tr>
+      <tr><td>Muse Glimmer 30B</td><td>Open weights, Apache 2.0, on-device agent model.</td><td class="nw">10 Aug 2026</td><td>None stated</td></tr>
+      <tr><td>Muse Spark Open</td><td>Open weights. 816B total, 42B active parameters.</td><td class="nw">15 Oct 2026</td><td>None stated</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Also Muse-branded but not models: Muse Code (terminal coding agent), Muse Charm ($299 handheld for the agent, 3 Dec 2026).</p>
+</section>
+
+<section class="panel">
+  <div class="facts">
+    <div><b>10M+</b><span>people set up a Muse agent in the US and Canada in six weeks <span class="ev m">Meta</span></span></div>
+    <div><b>~25%</b><span>of them use it on any given day <span class="ev m">Meta</span></span></div>
+    <div><b>&gt;25%</b><span>have bought something through it; average purchase over $200 <span class="ev m">Meta</span></span></div>
+    <div><b>$0 / $20 / $100</b><span>free tier, Power and Maximum monthly plans <span class="ev t">3rd party</span></span></div>
+    <div><b>4 markets</b><span>US, Canada, Singapore, EU. Compute cost is the stated brake <span class="ev m">Meta</span></span></div>
+    <div><b>&gt;10x</b><span>cost-efficiency gain Meta targets within a year <span class="ev m">Meta</span></span></div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<div class="sec" id="timeline"><h2>Timeline</h2><p>April to December 2026. Models above the line, product below.</p></div>
+
+<section class="panel">
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1200 215" role="img" aria-label="Timeline of Muse model releases and Muse app milestones from April to December 2026">
+      <text x="10" y="18" class="mo">MODELS</text>
+      <text x="10" y="208" class="mo">PRODUCT</text>
+      <line class="d-line" x1="60" y1="120" x2="1150" y2="120"/>
+      <g class="mo">
+        <line class="d-line" x1="60" y1="115" x2="60" y2="125"/><text x="64" y="136" class="mo">APR</text>
+        <line class="d-line" x1="178" y1="115" x2="178" y2="125"/><text x="182" y="136" class="mo">MAY</text>
+        <line class="d-line" x1="300" y1="115" x2="300" y2="125"/><text x="304" y="136" class="mo">JUN</text>
+        <line class="d-line" x1="419" y1="115" x2="419" y2="125"/><text x="423" y="136" class="mo">JUL</text>
+        <line class="d-line" x1="541" y1="115" x2="541" y2="125"/><text x="545" y="136" class="mo">AUG</text>
+        <line class="d-line" x1="663" y1="115" x2="663" y2="125"/><text x="622" y="136" class="mo">SEP</text>
+        <line class="d-line" x1="781" y1="115" x2="781" y2="125"/><text x="785" y="136" class="mo">OCT</text>
+        <line class="d-line" x1="903" y1="115" x2="903" y2="125"/><text x="872" y="136" class="mo">NOV</text>
+        <line class="d-line" x1="1021" y1="115" x2="1021" y2="125"/><text x="990" y="136" class="mo">DEC</text>
+      </g>
+      <!-- models: rows at y 94 (near), 72, 50 -->
+      <g>
+        <line class="d-faint" x1="88" y1="120" x2="88" y2="98"/><circle class="d-dot" cx="88" cy="120" r="4"/><text x="88" y="94">Spark 1.0 · Apr 8</text>
+        <line class="d-faint" x1="308" y1="120" x2="308" y2="98"/><circle class="d-dot" cx="308" cy="120" r="4"/><text x="308" y="94">Contemplating · Jun 3</text>
+        <line class="d-faint" x1="442" y1="120" x2="442" y2="76"/><circle class="d-dot" cx="442" cy="120" r="4"/><text x="442" y="72">Image + Video · Jul 7</text>
+        <line class="d-faint" x1="450" y1="120" x2="450" y2="98"/><circle class="d-dot" cx="450" cy="120" r="4"/><text x="453" y="94">Spark 1.1 · Jul 9</text>
+        <line class="d-faint" x1="557" y1="120" x2="557" y2="98"/><circle class="d-dot" cx="557" cy="120" r="4"/><text x="566" y="94">Spark 1.2 · Aug 5</text>
+        <line class="d-faint" x1="576" y1="120" x2="576" y2="76"/><circle class="d-dot" cx="576" cy="120" r="4"/><text x="576" y="72">Glimmer · Aug 10</text>
+        <line class="d-faint" x1="667" y1="120" x2="667" y2="98"/><circle class="d-dot" cx="667" cy="120" r="4"/><text x="670" y="94">Spark 1.3 · Sep 2</text>
+        <line class="d-faint" x1="825" y1="120" x2="825" y2="98"/><circle class="d-dot" cx="825" cy="120" r="4"/><text x="806" y="94">Wonder · Oct 12</text>
+        <line class="d-faint" x1="836" y1="120" x2="836" y2="76"/><circle class="d-dot" cx="836" cy="120" r="4"/><text x="836" y="72">Spark Open · Oct 15</text>
+        <line class="d-faint" x1="923" y1="120" x2="923" y2="98"/><circle class="d-dot" cx="923" cy="120" r="4"/><text x="914" y="94">Specialized · Nov 6</text>
+        <line class="d-faint" x1="935" y1="120" x2="935" y2="54"/><circle class="d-dot" cx="935" cy="120" r="4"/><text x="935" y="50">Ember · Nov 9</text>
+        <line class="d-faint" x1="1049" y1="120" x2="1049" y2="76"/><circle class="d-dot" cx="1049" cy="120" r="4"/><text x="1049" y="72">Ember 1.1 · Dec 8</text>
+      </g>
+      <!-- product: rows at y 158, 178, 198 -->
+      <g>
+        <line class="d-faint" x1="88" y1="120" x2="88" y2="146"/><text x="88" y="158" class="th">Meta AI app moves to Spark · Apr 8</text>
+        <line class="d-faint" x1="691" y1="120" x2="691" y2="146"/><circle class="d-dot2" cx="691" cy="120" r="5"/><text x="691" y="158" class="th hd">Muse app, US · Sep 8</text>
+        <line class="d-faint" x1="750" y1="120" x2="750" y2="166"/><circle class="d-dot2" cx="750" cy="120" r="4"/><text x="750" y="178" class="th">Connect · Sep 23</text>
+        <line class="d-faint" x1="860" y1="120" x2="860" y2="186"/><circle class="d-dot2" cx="860" cy="120" r="4"/><text x="860" y="198" class="th">Canada · by Oct 21</text>
+        <line class="d-faint" x1="884" y1="120" x2="884" y2="146"/><circle class="d-dot2" cx="884" cy="120" r="4"/><text x="870" y="158" class="th">Singapore · Oct 27</text>
+        <line class="d-faint" x1="923" y1="120" x2="923" y2="166"/><text x="905" y="178" class="th">Spaces, voice · Nov 6</text>
+        <line class="d-faint" x1="1030" y1="120" x2="1030" y2="146"/><circle class="d-dot2" cx="1030" cy="120" r="4"/><text x="1020" y="158" class="th">Charm · Dec 3</text>
+        <line class="d-faint" x1="1045" y1="120" x2="1045" y2="166"/><circle class="d-dot2" cx="1045" cy="120" r="4"/><text x="1045" y="178" class="th">EU · Dec 7</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Spark 1.3 shipped six days before the Muse app and reads like a spec for a consumer agent: confirm before consequential actions, resist prompt injection, use fewer tool calls. All dates from Meta posts except Canada, which comes from the 21 Oct earnings call. <span class="ev m">Meta</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============ RUNTIME ============ -->
+<div class="sec" id="runtime"><h2>Runtime and Sentinel</h2><p>The model proposes. A separate security domain decides.</p></div>
+
+<section class="panel">
+  <h3>One Linux machine per user, split into two security domains <span class="ev m">Meta</span></h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1040 462" role="img" aria-label="Architecture of the Muse Secure VM: an agent container proposes actions, and a separate security domain with Sentinel, a proxy and a credential vault controls everything that leaves the machine">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <!-- clients -->
+      <text x="10" y="32" class="mo">CLIENTS</text>
+      <rect class="d-box" x="10" y="44" width="160" height="34" rx="5"/><text x="20" y="66">Muse app (iOS, Android)</text>
+      <rect class="d-box" x="10" y="88" width="160" height="34" rx="5"/><text x="20" y="110">muse.ai web, Mac</text>
+      <rect class="d-box" x="10" y="132" width="160" height="34" rx="5"/><text x="20" y="154">WhatsApp</text>
+      <rect class="d-box" x="10" y="176" width="160" height="34" rx="5"/><text x="20" y="198">Apple Watch, CarPlay</text>
+      <rect class="d-box" x="10" y="220" width="160" height="34" rx="5"/><text x="20" y="242">Muse Charm</text>
+      <path class="d-line" d="M172 149 L218 149" marker-end="url(#a2)" marker-start="url(#a2)"/>
+      <text x="195" y="141" text-anchor="middle" class="sm mu">chat</text>
+      <!-- models -->
+      <rect class="d-unk" x="10" y="318" width="160" height="84" rx="5"/>
+      <text x="20" y="340" class="hd">Muse models</text>
+      <text x="20" y="358" class="sm">Spark (free default)</text>
+      <text x="20" y="373" class="sm">Wonder (paid tier)</text>
+      <text x="20" y="390" class="sm mu">hosting not disclosed</text>
+      <path class="d-line" d="M172 360 L218 360" marker-end="url(#a2)" marker-start="url(#a2)"/>
+      <text x="195" y="352" text-anchor="middle" class="sm mu">calls</text>
+      <!-- VM -->
+      <rect class="d-plain" x="220" y="14" width="560" height="436" rx="8"/>
+      <text x="236" y="38" class="hd">Muse Secure VM: one per user, Linux, persistent</text>
+      <!-- agent cell -->
+      <rect class="d-acc" x="236" y="52" width="250" height="386" rx="6"/>
+      <text x="250" y="73" class="hd ac">Agent cell</text>
+      <text x="250" y="88" class="sm">systemd-nspawn container, no real root</text>
+      <rect class="d-box" x="250" y="100" width="206" height="40" rx="5"/><text x="262" y="125">Hatch harness (agent loop)</text>
+      <rect class="d-box" x="250" y="152" width="206" height="40" rx="5"/><text x="262" y="177">Workspace files, MEMORY.md</text>
+      <rect class="d-box" x="250" y="204" width="206" height="40" rx="5"/><text x="262" y="229">Terminal + code execution</text>
+      <rect class="d-box" x="250" y="256" width="206" height="40" rx="5"/><text x="262" y="281">Browsing sub-agent (a11y tree)</text>
+      <rect class="d-box" x="250" y="308" width="206" height="40" rx="5"/><text x="262" y="333">Surrogate tokens only</text>
+      <rect class="d-box" x="250" y="360" width="206" height="40" rx="5"/><text x="262" y="385">Scheduled + event tasks</text>
+      <!-- security domain -->
+      <rect class="d-third" x="514" y="52" width="250" height="386" rx="6"/>
+      <text x="528" y="73" class="hd th">Security domain</text>
+      <text x="528" y="88" class="sm">host systemd units, Unix sockets</text>
+      <rect class="d-box" x="544" y="100" width="206" height="40" rx="5"/><text x="556" y="125" class="hd">Sentinel: allow / deny / ask</text>
+      <rect class="d-box" x="544" y="152" width="206" height="40" rx="5"/><text x="556" y="177">Forward proxy (inspects egress)</text>
+      <rect class="d-box" x="544" y="204" width="206" height="40" rx="5"/><text x="556" y="229">Credential vault (real tokens)</text>
+      <rect class="d-box" x="544" y="256" width="206" height="40" rx="5"/><text x="556" y="281">Chromium behind a broker</text>
+      <rect class="d-box" x="544" y="308" width="206" height="40" rx="5"/><text x="556" y="333">Input / output classifiers</text>
+      <rect class="d-box" x="544" y="360" width="206" height="40" rx="5"/><text x="556" y="385">eBPF taint tracking (kernel)</text>
+      <!-- cross arrows -->
+      <path class="d-line" d="M456 120 L542 120" marker-end="url(#a2)"/>
+      <text x="499" y="112" text-anchor="middle" class="sm">proposes</text>
+      <path class="d-line" d="M456 276 L542 276" marker-end="url(#a2)"/>
+      <text x="499" y="268" text-anchor="middle" class="sm">drives</text>
+      <path class="d-line" d="M647 204 L647 194" marker-end="url(#a2)"/>
+      <!-- outside -->
+      <text x="830" y="32" class="mo">OUTSIDE THE VM</text>
+      <rect class="d-box" x="830" y="44" width="200" height="34" rx="5"/><text x="842" y="66" class="hd">You: approve or deny</text>
+      <rect class="d-box" x="830" y="122" width="200" height="34" rx="5"/><text x="842" y="144">Connectors</text>
+      <rect class="d-box" x="830" y="166" width="200" height="34" rx="5"/><text x="842" y="188">Open web</text>
+      <rect class="d-box" x="830" y="210" width="200" height="34" rx="5"/><text x="842" y="232">Payments (Link by Stripe)</text>
+      <path class="d-line" d="M750 112 L792 112 L792 61 L828 61" marker-end="url(#a2)"/>
+      <text x="797" y="92" class="sm">ask</text>
+      <path class="d-line" d="M750 172 L808 172"/>
+      <path class="d-line" d="M808 139 L808 227"/>
+      <path class="d-line" d="M808 139 L828 139" marker-end="url(#a2)"/>
+      <path class="d-line" d="M808 183 L828 183" marker-end="url(#a2)"/>
+      <path class="d-line" d="M808 227 L828 227" marker-end="url(#a2)"/>
+      <text x="830" y="268" class="sm mu">All outbound traffic leaves through</text>
+      <text x="830" y="283" class="sm mu">the proxy. Real tokens are swapped</text>
+      <text x="830" y="298" class="sm mu">in at this boundary, so the model</text>
+      <text x="830" y="313" class="sm mu">only ever holds surrogates.</text>
+    </svg>
+    </div>
+    <figcaption>Meta's summary of the design: "two isolated security domains on one box, not an LLM powered agent with root." The source is a muse.ai security post, not Meta's engineering blog. Where the models themselves are hosted is not disclosed.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s7">
+  <h3>Security mechanisms, one line each <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Mechanism</th><th>What it does</th><th>Threat it answers</th></tr></thead>
+    <tbody>
+      <tr><td>Sentinel</td><td>Sole authority to grant an action. Answers allow, deny or ask, per connector policy. Grants can be one-time, per task, timed or permanent.</td><td>A fooled model acting on its own</td></tr>
+      <tr><td>Forward proxy</td><td>Every outbound request is inspected: hostname, method, path, decoded body.</td><td>Data exfiltration</td></tr>
+      <tr><td>Tainted egress</td><td>eBPF and Linux security hooks track data flow in the kernel. A process that has read user data loses automatic network approval.</td><td>Injected instructions leaking private data</td></tr>
+      <tr><td>Credential surrogates</td><td>A vault holds real OAuth tokens. The agent gets stand-ins that are swapped at the network edge.</td><td>Token theft through the model</td></tr>
+      <tr><td>Brokered browser</td><td>Real Chromium, but the sub-agent sees an accessibility-tree snapshot and cannot run JavaScript. You can watch or take over.</td><td>Malicious pages</td></tr>
+      <tr><td>Out-of-cell classifiers</td><td>Classifiers on model inputs and outputs run outside the container, plus an ensemble of prompt-injection classifiers on files and tool calls.</td><td>Agent disabling its own guard</td></tr>
+      <tr><td>Email hygiene</td><td>One-time passcodes and password-reset links are stripped from the email connector.</td><td>Account takeover</td></tr>
+      <tr><td>Per-purchase approval</td><td>Every transaction needs approval and uses a one-time card from Link by Stripe.</td><td>Unwanted spending</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Caveats: no published red-team rates or third-party audit. A Cloud Security Alliance note reports a Sentinel egress bypass by NebuSec on 20 Nov 2026 (unverified). CNBC reports user complaints about message access, which Meta disputes. <span class="ev t">3rd party</span></p>
+</section>
+
+<section class="panel s5">
+  <h3>Life of one action</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 460 300" role="img" aria-label="Five steps from a proposed action to an executed request">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g>
+        <rect class="d-acc" x="10" y="10" width="440" height="44" rx="5"/><text x="24" y="37"><tspan class="hd">1</tspan>  Model proposes: "send this email"</text>
+        <path class="d-line" d="M230 54 L230 68" marker-end="url(#a3)"/>
+        <rect class="d-third" x="10" y="70" width="440" height="44" rx="5"/><text x="24" y="97"><tspan class="hd">2</tspan>  Sentinel checks policy and taint state</text>
+        <path class="d-line" d="M230 114 L230 128" marker-end="url(#a3)"/>
+        <rect class="d-box" x="10" y="130" width="140" height="44" rx="5"/><text x="80" y="157" text-anchor="middle">allow</text>
+        <rect class="d-box" x="160" y="130" width="140" height="44" rx="5"/><text x="230" y="157" text-anchor="middle">ask you first</text>
+        <rect class="d-box" x="310" y="130" width="140" height="44" rx="5"/><text x="380" y="157" text-anchor="middle">deny</text>
+        <path class="d-line" d="M80 174 L80 188" marker-end="url(#a3)"/>
+        <path class="d-dash" d="M230 174 L230 181 L96 181"/>
+        <rect class="d-third" x="10" y="190" width="440" height="44" rx="5"/><text x="24" y="217"><tspan class="hd">3</tspan>  Proxy swaps the surrogate for the real token</text>
+        <path class="d-line" d="M230 234 L230 248" marker-end="url(#a3)"/>
+        <rect class="d-box" x="10" y="250" width="440" height="40" rx="5"/><text x="24" y="275"><tspan class="hd">4</tspan>  Request leaves the VM. Logged in the audit trail.</text>
+      </g>
+    </svg>
+    <figcaption>Approval is required whenever data leaves the VM after the agent has touched private data. Meta frames the risk as the "lethal trifecta": private data, untrusted content, external communication. <span class="ev m">Meta</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<div class="sec" id="tools"><h2>Tools and connectors</h2><p>What the agent can reach, and through what.</p></div>
+<section class="panel">
+  <div class="facts">
+    <div><b>339</b><span>connectors in the in-app directory on 10 Dec, per one catalog. 215 on 7 Dec, per two <span class="ev t">3rd party</span></span></div>
+    <div><b>16</b><span>sections in that connector directory <span class="ev t">3rd party</span></span></div>
+    <div><b>35</b><span>services Meta has named in its own posts. A lower bound, counted by hand <span class="ev m">Meta</span></span></div>
+    <div><b>13+</b><span>native tool namespaces holding 40 functions, in a leaked system prompt <span class="ev t">3rd party</span></span></div>
+    <div><b>57</b><span>built-in skills in 14 categories, per a workspace export <span class="ev t">3rd party</span></span></div>
+    <div><b>0</b><span>official counts. Meta says "dozens of partners" and points to app settings <span class="ev u">Not disclosed</span></span></div>
+  </div>
+</section>
+
+<section class="panel s6">
+  <h3>Connectors listed in the Muse directory, Sep to Dec 2026 <span class="ev t">3rd party</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 560 204" role="img" aria-label="Connector count rose from 39 on 21 September to 339 on 10 December 2026, according to third-party trackers">
+      <line class="d-faint" x1="44" y1="127.1" x2="540" y2="127.1"/><line class="d-faint" x1="44" y1="84.3" x2="540" y2="84.3"/><line class="d-faint" x1="44" y1="41.4" x2="540" y2="41.4"/>
+      <line class="d-line" x1="44" y1="170" x2="540" y2="170" style="stroke:var(--muted)"/>
+      <text x="38" y="174" text-anchor="end" class="mo">0</text><text x="38" y="131" text-anchor="end" class="mo">100</text><text x="38" y="88" text-anchor="end" class="mo">200</text><text x="38" y="45" text-anchor="end" class="mo">300</text>
+      <text x="44" y="188" class="mo">SEP 8</text><text x="167" y="188" text-anchor="middle" class="mo">OCT 1</text><text x="332" y="188" text-anchor="middle" class="mo">NOV 1</text><text x="492" y="188" text-anchor="middle" class="mo">DEC 1</text>
+      <polyline class="d-accline" points="113.3,153.3 156,145.1 342.7,141.7 406.7,132.3 465.3,81.3 524,77.9"/>
+      <polyline class="d-accline" points="524,77.9 534.7,25.6 540,24.7" style="stroke-dasharray:4 3"/>
+      <g style="fill:var(--accent);stroke:var(--panel);stroke-width:2">
+        <circle cx="113.3" cy="153.3" r="5"><title>21 Sep: 39 (PostFast tracker)</title></circle>
+        <circle cx="156" cy="145.1" r="5"><title>29 Sep: 58 confirmed, 18 more announced (PostFast tracker)</title></circle>
+        <circle cx="342.7" cy="141.7" r="5"><title>3 Nov: 66 connector programs found inside the VM (teardown)</title></circle>
+        <circle cx="406.7" cy="132.3" r="5"><title>15 Nov: 88 (in-app directory, Japanese account)</title></circle>
+        <circle cx="465.3" cy="81.3" r="5"><title>26 Nov: 207 and 208 (two catalogs)</title></circle>
+        <circle cx="524" cy="77.9" r="5"><title>7 Dec: 215 (two catalogs agree)</title></circle>
+        <circle cx="534.7" cy="25.6" r="5"><title>9 Dec: 337 in 16 sections (one catalog)</title></circle>
+        <circle cx="540" cy="24.7" r="5"><title>10 Dec: 339 (one catalog)</title></circle>
+      </g>
+      <text x="113" y="143" text-anchor="middle">39</text>
+      <text x="343" y="131" text-anchor="middle">66</text>
+      <text x="407" y="122" text-anchor="middle">88</text>
+      <text x="455" y="78" text-anchor="end">207</text>
+      <text x="514" y="71" text-anchor="end">215</text>
+      <text x="524" y="22" text-anchor="end">339</text>
+    </svg>
+    <figcaption>Counts come from different trackers, so read the trend, not the exact steps. The dashed jump from 215 to 337 on 9 December is recorded by one catalog only, and the directory varies by account and region. Hover a point for its source.</figcaption>
+  </figure>
+  <div class="tw" style="margin-top:10px"><table>
+    <thead><tr><th>How 208 connectors were built (26 Nov)</th><th class="n">Count</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Vendor-hosted MCP server</td><td class="n">111</td><td><span class="hb" style="--v:111"></span></td></tr>
+      <tr><td>Other API or local program</td><td class="n">61</td><td><span class="hb" style="--v:61"></span></td></tr>
+      <tr><td>Vendor's official MCP</td><td class="n">19</td><td><span class="hb" style="--v:19"></span></td></tr>
+      <tr><td>Built by Meta</td><td class="n">16</td><td><span class="hb" style="--v:16"></span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">So about 130 of 208 ride on MCP. Meta's own Muse posts never mention MCP; this is from a third-party export. One test entry is omitted.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Three ways Muse reaches a service</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 262" role="img" aria-label="Muse uses a built-in connector if one exists, otherwise writes a custom connector for services with an API, and falls back to the browser for everything else">
+      <defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="10" y="10" width="200" height="40" rx="5"/><text x="22" y="35" class="hd">Task needs a service</text>
+      <path class="d-line" d="M110 50 L110 78" marker-end="url(#a7)"/>
+      <rect class="d-plain" x="10" y="80" width="200" height="40" rx="20"/><text x="110" y="105" text-anchor="middle">Built-in connector?</text>
+      <path class="d-line" d="M210 100 L268 100" marker-end="url(#a7)"/><text x="239" y="93" text-anchor="middle" class="sm">yes</text>
+      <rect class="d-acc" x="270" y="80" width="240" height="40" rx="5"/><text x="282" y="105">Connector program + its skill</text>
+      <path class="d-line" d="M110 120 L110 148" marker-end="url(#a7)"/><text x="118" y="138" class="sm">no</text>
+      <rect class="d-plain" x="10" y="150" width="200" height="40" rx="20"/><text x="110" y="175" text-anchor="middle">Has an API, CLI or MCP?</text>
+      <path class="d-line" d="M210 170 L268 170" marker-end="url(#a7)"/><text x="239" y="163" text-anchor="middle" class="sm">yes</text>
+      <rect class="d-acc" x="270" y="150" width="240" height="40" rx="5"/><text x="282" y="175">Muse writes a custom connector</text>
+      <path class="d-line" d="M110 190 L110 232 L268 232" marker-end="url(#a7)"/><text x="118" y="212" class="sm">no</text>
+      <rect class="d-acc" x="270" y="212" width="240" height="40" rx="5"/><text x="282" y="237">Browser sub-agent does it by hand</text>
+    </svg>
+    <figcaption>All three paths still pass through Sentinel. Meta says Muse "can also write its own custom connectors" for services with APIs or CLIs, and does not review them. <span class="ev m">Meta</span></figcaption>
+  </figure>
+  <ul class="tight" style="margin-top:10px;font-size:13px">
+    <li><b>Permissions:</b> set per connector, revocable. Connector actions are classed read, write or sensitive write.</li>
+    <li><b>Skills:</b> "detailed instructions to Muse" written for each connector. Users can write their own in the VM. <span class="ev m">Meta</span></li>
+    <li><b>Developer program:</b> 1,500+ applications in under a week (Wang at Connect); portal at platform.muse.ai since 31 Oct. Number approved is not published.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h3>Connectors by category <span class="ev t">3rd party</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Category</th><th>Examples seen in the directory</th><th>Named by Meta</th></tr></thead>
+    <tbody>
+      <tr><td>Meta apps</td><td>Facebook, Instagram, Threads, Messenger, Instagram and Threads messages, Business Manager, Pages, ad accounts, Muse Mail</td><td>Instagram, Facebook Pages, ad accounts</td></tr>
+      <tr><td>Email, calendar, contacts</td><td>Gmail, Google Calendar, Outlook, Calendly, IMAP email, Superhuman, HEY</td><td>Email and calendar as categories</td></tr>
+      <tr><td>Files, docs, work</td><td>Google Docs, Drive, Sheets, Notion, GitHub, Box, Asana, Dropbox, Figma, Slack, Zoom, Linear, Airtable</td><td>Notion, Granola, GitHub, Box, Asana, Dropbox, Figma, Slack, Zoom</td></tr>
+      <tr><td>Payments and wallet</td><td>Link by Stripe, Shop Pay, PayPal, 1Password</td><td>All four</td></tr>
+      <tr><td>Commerce</td><td>Shopify catalogue and checkout, Walmart, Printify, Gumroad</td><td>Shopify, Walmart. Nine more retailers announced, not yet listed</td></tr>
+      <tr><td>Finance and business</td><td>Plaid, QuickBooks, Stripe, Klaviyo, Xero, Mercury, Gusto, HubSpot, Zendesk</td><td>QuickBooks, Stripe, Klaviyo, HighLevel</td></tr>
+      <tr><td>Health and fitness</td><td>Apple Health, Health Connect, Function Health, Peloton, Withings, Eight Sleep, Zocdoc</td><td>Health as a category</td></tr>
+      <tr><td>Smart home and devices</td><td>Philips Hue, Tessie, Android SMS, Tailscale</td><td>Smart home as a category</td></tr>
+      <tr><td>Travel, local, events</td><td>Duffel, OpenTable, Ticketmaster, Expedia, FlightAware, Luma</td><td>Expedia</td></tr>
+      <tr><td>Food and delivery</td><td>Instacart, DoorDash, Grubhub, Uber Courier, Gopuff</td><td>Instacart</td></tr>
+      <tr><td>Music, media, design</td><td>Spotify, Apple Music, Adobe, Canva, Runway, ElevenLabs</td><td>Canva</td></tr>
+      <tr><td>Developer and automation</td><td>GitHub, Vercel, Zapier, Replit, Cloudflare, IFTTT, Custom Connector</td><td>Custom connectors</td></tr>
+      <tr><td>Regional</td><td>Mercari (Japan), Grab (Singapore), Argos (UK), Carrefour (France), Rappi (Latin America), Careem (Middle East)</td><td>None</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">These 13 groups are my sorting of named connectors. The in-app directory itself reportedly has 16 sections, whose names I could not confirm.</p>
+</section>
+
+<section class="panel s6">
+  <h3>How many categories of tools? Three ways to count</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Counting by</th><th class="n">Count</th><th>What is in it</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Capabilities Meta describes</td><td class="n">10</td><td>Browser, terminal and code, artifacts, background work, sub-agents, notifications, payments, memory, side chats, Mac control</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Native tool namespaces</td><td class="n">13 to 19</td><td>40 functions fully listed in 13 namespaces; six more namespaces named without full lists</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Programs inside the VM</td><td class="n">3 classes</td><td>112 executables: 66 connector programs, 27 functional tools, 19 runtime parts</td><td><span class="ev t">3rd party</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Meta publishes no tool list and no category scheme. The namespace count comes from an undated leaked system prompt; the executable count comes from a teardown that relies on Muse describing itself.</p>
+  <h3 style="margin-top:16px">Native tool namespaces <span class="ev t">3rd party</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Namespace</th><th class="n">Functions</th><th>What they do</th></tr></thead>
+    <tbody>
+      <tr><td><code>muse</code></td><td class="n"><span class="pips" style="--n:10"></span>10</td><td>memory_search, memory_get, memory_explain, exec, read, write, edit, plus reply controls</td></tr>
+      <tr><td><code>hooks</code></td><td class="n"><span class="pips" style="--n:6"></span>6</td><td>Event triggers: add, update, remove, dry_run, enable, list</td></tr>
+      <tr><td><code>browser</code></td><td class="n"><span class="pips" style="--n:5"></span>5</td><td>open, search, browse, deep_research, lookup_citation_url</td></tr>
+      <tr><td><code>cron</code></td><td class="n"><span class="pips" style="--n:5"></span>5</td><td>Scheduled jobs: add, list, update, remove, view</td></tr>
+      <tr><td><code>chat</code></td><td class="n"><span class="pips" style="--n:4"></span>4</td><td>Side chats: create, list, read_messages, send_message</td></tr>
+      <tr><td><code>subagent</code></td><td class="n"><span class="pips" style="--n:2"></span>2</td><td>spawn, list. Children get a copy of context and cannot spawn their own</td></tr>
+      <tr><td><code>widget</code></td><td class="n"><span class="pips" style="--n:2"></span>2</td><td>create_html_widget, create_map_widget</td></tr>
+      <tr><td>Six singles</td><td class="n"><span class="pips" style="--n:6"></span>6</td><td>tool_search, worker, device, map, social (search), todo</td></tr>
+      <tr><td>Named, not listed</td><td class="n">?</td><td>artifact, shopping, idea, avatar, ui, phone (calls)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel s6">
+  <h3>What Meta says the agent can use <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tool</th><th>Meta's description</th></tr></thead>
+    <tbody>
+      <tr><td>Browser</td><td>"Real up-to-date Chromium based browser running behind a virtualization layer." A dedicated sub-agent drives it.</td></tr>
+      <tr><td>Terminal and code</td><td>A file system and terminal, so it can "write its own code and build the tools a task needs".</td></tr>
+      <tr><td>Artifacts and Spaces</td><td>Documents, PDFs, web pages, interactive artifacts; trackers, dashboards and games that update in the background.</td></tr>
+      <tr><td>Background work</td><td>Runs "on a schedule and in response to relevant events".</td></tr>
+      <tr><td>Sub-agents</td><td>"Swarms of subagents" working concurrently.</td></tr>
+      <tr><td>Notifications</td><td>Pings "only when something is meaningfully new or needs your input", with a proactivity dial.</td></tr>
+      <tr><td>Payments</td><td>One-time cards from Link by Stripe; Shop Pay and PayPal added later.</td></tr>
+      <tr><td>Memory</td><td>Memory files you can read and edit in Settings, plus a forget skill.</td></tr>
+      <tr><td>Side chats</td><td>A separate context per topic.</td></tr>
+      <tr><td>Mac</td><td>"Muse on Mac", governed by macOS privacy settings.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:16px">Built-in skills by category <span class="ev t">3rd party</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Category</th><th class="n">Skills</th><th>Category</th><th class="n">Skills</th></tr></thead>
+    <tbody>
+      <tr><td>Travel and local</td><td class="n"><span class="pips" style="--n:8"></span>8</td><td>Finance</td><td class="n"><span class="pips" style="--n:4"></span>4</td></tr>
+      <tr><td>Business</td><td class="n"><span class="pips" style="--n:6"></span>6</td><td>Health and fitness</td><td class="n"><span class="pips" style="--n:3"></span>3</td></tr>
+      <tr><td>Work and knowledge</td><td class="n"><span class="pips" style="--n:6"></span>6</td><td>Learning, customization</td><td class="n"><span class="pips" style="--n:3"></span>3</td></tr>
+      <tr><td>Shopping</td><td class="n"><span class="pips" style="--n:6"></span>6</td><td>Personal planning</td><td class="n"><span class="pips" style="--n:2"></span>2</td></tr>
+      <tr><td>Communication</td><td class="n"><span class="pips" style="--n:6"></span>6</td><td>Creation</td><td class="n"><span class="pips" style="--n:2"></span>2</td></tr>
+      <tr><td>Media</td><td class="n"><span class="pips" style="--n:5"></span>5</td><td>Home</td><td class="n"><span class="pips" style="--n:2"></span>2</td></tr>
+      <tr><td>Privacy (forget)</td><td class="n"><span class="pips" style="--n:1"></span>1</td><td>Writing</td><td class="n"><span class="pips" style="--n:1"></span>1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">55 skills in 14 categories plus 2 uncategorized, from workspace exports dated 30 Nov and 7 Dec. For comparison, the Meta AI app exposed 16 tools in 6 namespaces at Spark's launch (Simon Willison, 8 Apr).</p>
+</section>
+
+<!-- ============ MEMORY ============ -->
+<div class="sec" id="memory"><h2>Active Memory</h2><p>How Muse keeps track across very long, multi-topic histories.</p></div>
+<section class="panel s6">
+  <h3>What Meta has said <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Topic</th><th>Statement</th></tr></thead>
+    <tbody>
+      <tr><td>Active Memory</td><td>"Carrying important context about you across conversations and actively retrieving the details relevant to the task at hand." Introduced with Wonder, 12 Oct.</td></tr>
+      <tr><td>Where it lives</td><td>Files in your VM, such as <code>MEMORY.md</code>. You can read, edit, delete and download them. The VM is the system of record.</td></tr>
+      <tr><td>Forgetting</td><td>A forget skill searches memories and supporting files for "a specific person, topic or matter" and removes matches "to the best of its ability".</td></tr>
+      <tr><td>Context window</td><td>Since Spark 1.1 the model "can actively manage its context window of 1 million tokens": remember actions, retrieve from much earlier work, compact while keeping critical steps.</td></tr>
+      <tr><td>Topics</td><td>Side chats give each topic its own context. The same agent and memory carry across the app and WhatsApp.</td></tr>
+      <tr><td>Training targets</td><td>Specialized models were trained to tell temporary from permanent information, reason across time, and separate current from stale information.</td></tr>
+      <tr><td>Measured gain</td><td>90% vs 76% of tasks correctly using critical context; 2.4x less forgetting of critical information.</td></tr>
+      <tr><td>MemoryBench</td><td>Described only as "long-term contextual memory" in a chart caption. No method published.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel s6">
+  <h3>What teardowns found inside the VM <span class="ev t">3rd party</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Path</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>MEMORY.md</code></td><td>Short curated sheet of facts, preferences and commitments. Always in the prompt.</td></tr>
+      <tr><td><code>SOUL.md</code> <code>IDENTITY.md</code> <code>USER.md</code></td><td>Identity and user profile files, injected every turn with a partial people index and goals.</td></tr>
+      <tr><td><code>memory/</code> dated notes</td><td>Daily notes written during conversations.</td></tr>
+      <tr><td><code>memory/bank/</code></td><td>Derived memory, each item cited back to source lines.</td></tr>
+      <tr><td><code>memory/people/</code> <code>groups/</code></td><td>Relationship indexes.</td></tr>
+      <tr><td><code>dreams/</code></td><td>Nightly reflection notes. Not injected into prompts.</td></tr>
+      <tr><td><code>agents/</code></td><td>Raw session and sub-agent transcripts.</td></tr>
+      <tr><td>Postgres store</td><td>Chunks, 384-dimension embeddings, and a claims table with evidence, confidence and status.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">From independent workspace exports in September and November, partly based on Muse describing itself. Meta has confirmed only that memory is kept as files such as MEMORY.md. The layout may have changed since Wonder.</p>
+</section>
+
+<section class="panel">
+  <h3>Write path, stores and read path</h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1040 352" role="img" aria-label="Memory flow: conversation turns become daily notes and verified claims, which are stored in files, a claims table, a vector index and raw transcripts; on a new turn the model searches those stores, loads only the hits and prefers the current fact over stale ones">
+      <defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <text x="10" y="26" class="mo">WRITE</text>
+      <rect class="d-acc" x="10" y="36" width="236" height="52" rx="5"/><text x="22" y="58" class="hd">Turns across many topics</text><text x="22" y="76" class="sm">side chats: one context per topic</text>
+      <rect class="d-third" x="266" y="36" width="236" height="52" rx="5"/><text x="278" y="58" class="hd">Daily notes, written as you talk</text><text x="278" y="76" class="sm">one file per day in memory/</text>
+      <rect class="d-third" x="522" y="36" width="236" height="52" rx="5"/><text x="534" y="58" class="hd">Hourly check of new claims</text><text x="534" y="76" class="sm">each tied to its source messages</text>
+      <rect class="d-third" x="778" y="36" width="252" height="52" rx="5"/><text x="790" y="58" class="hd">Promote, or supersede the old</text><text x="790" y="76" class="sm">a newer claim replaces the older one</text>
+      <path class="d-line" d="M246 62 L264 62" marker-end="url(#a8)"/><path class="d-line" d="M502 62 L520 62" marker-end="url(#a8)"/><path class="d-line" d="M758 62 L776 62" marker-end="url(#a8)"/>
+      <!-- write bus -->
+      <path class="d-line" d="M384 88 L384 116"/><path class="d-line" d="M896 88 L896 116"/>
+      <path class="d-line" d="M104 116 L936 116"/>
+      <path class="d-line" d="M104 116 L104 144" marker-end="url(#a8)"/><path class="d-line" d="M520 116 L520 144" marker-end="url(#a8)"/><path class="d-line" d="M728 116 L728 144" marker-end="url(#a8)"/><path class="d-line" d="M936 116 L936 144" marker-end="url(#a8)"/>
+      <text x="10" y="134" class="mo">STORES</text>
+      <rect class="d-third" x="10" y="146" width="188" height="68" rx="5"/><text x="22" y="167" class="hd">Always in the prompt</text><text x="22" y="185" class="sm">MEMORY.md, identity files,</text><text x="22" y="200" class="sm">people index</text>
+      <rect class="d-acc" x="218" y="146" width="188" height="68" rx="5"/><text x="230" y="167" class="hd">Working context</text><text x="230" y="185" class="sm">up to 1M tokens; old turns</text><text x="230" y="200" class="sm">summarized, recent tail kept</text>
+      <rect class="d-third" x="426" y="146" width="188" height="68" rx="5"/><text x="438" y="167" class="hd">Claims table</text><text x="438" y="185" class="sm">evidence, confidence, status,</text><text x="438" y="200" class="sm">what supersedes what</text>
+      <rect class="d-third" x="634" y="146" width="188" height="68" rx="5"/><text x="646" y="167" class="hd">Vector index</text><text x="646" y="185" class="sm">384-dim embeddings of</text><text x="646" y="200" class="sm">note and chat chunks</text>
+      <rect class="d-third" x="842" y="146" width="188" height="68" rx="5"/><text x="854" y="167" class="hd">Raw transcripts</text><text x="854" y="185" class="sm">session and sub-agent logs,</text><text x="854" y="200" class="sm">kept in the VM</text>
+      <!-- read bus -->
+      <path class="d-line" d="M520 214 L520 246"/><path class="d-line" d="M728 214 L728 246"/><path class="d-line" d="M936 214 L936 246"/>
+      <path class="d-line" d="M433 246 L936 246"/>
+      <path class="d-line" d="M433 246 L433 282" marker-end="url(#a8)"/>
+      <text x="441" y="270" class="sm">hits</text>
+      <text x="10" y="274" class="mo">READ</text>
+      <rect class="d-box" x="10" y="284" width="155" height="52" rx="5"/><text x="20" y="306" class="hd">New turn or wake-up</text><text x="20" y="324" class="sm">chat, cron, event hook</text>
+      <rect class="d-acc" x="183" y="284" width="155" height="52" rx="5"/><text x="193" y="306" class="hd">Decide to look back</text><text x="193" y="324" class="sm">a trained behaviour</text>
+      <rect class="d-third" x="356" y="284" width="155" height="52" rx="5"/><text x="366" y="306" class="hd">memory_search</text><text x="366" y="324" class="sm">query the indexes</text>
+      <rect class="d-third" x="529" y="284" width="155" height="52" rx="5"/><text x="539" y="306" class="hd">memory_get</text><text x="539" y="324" class="sm">load only the hits</text>
+      <rect class="d-third" x="702" y="284" width="155" height="52" rx="5"/><text x="712" y="306" class="hd">memory_explain</text><text x="712" y="324" class="sm">source, superseded-by</text>
+      <rect class="d-acc" x="875" y="284" width="155" height="52" rx="5"/><text x="885" y="306" class="hd">Use the current fact</text><text x="885" y="324" class="sm">ignore the stale one</text>
+      <path class="d-line" d="M165 310 L181 310" marker-end="url(#a8)"/><path class="d-line" d="M338 310 L354 310" marker-end="url(#a8)"/><path class="d-line" d="M511 310 L527 310" marker-end="url(#a8)"/><path class="d-line" d="M684 310 L700 310" marker-end="url(#a8)"/><path class="d-line" d="M857 310 L873 310" marker-end="url(#a8)"/>
+    </svg>
+    </div>
+    <figcaption>Teal boxes are behaviours Meta has stated. Blue boxes come from third-party teardowns. The always-loaded sheet and the working context are already in the prompt, so only the three stores on the right are searched. A nightly reflection pass also writes notes that are never injected.</figcaption>
+  </figure>
+</section>
+
+<section class="panel guess s7">
+  <h3>How this likely scales to very long, multi-topic histories <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Problem</th><th>Likely mechanism</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Topics interleave in one thread</td><td>Retrieval is keyed by topic, person and time, not by position in the chat. Side chats split contexts; notes carry topic and entity tags so a search can filter.</td><td>Side chats and people indexes are reported. Tagging is my guess.</td></tr>
+      <tr><td>History outgrows 1M tokens</td><td>Rolling compaction. Old turns become a summary that keeps pointers (file paths, claim IDs), so detail can be fetched again on demand instead of staying loaded.</td><td>Meta: "compact while keeping critical steps". Pointers are my guess; MSL's Context Language Models paper treats context as an editable file.</td></tr>
+      <tr><td>Finding one detail from months ago</td><td>An agentic loop, not one-shot retrieval: the model writes several queries, vector search recalls candidates, it opens the source lines, then searches again if the answer is thin.</td><td>Three memory functions and a 384-dim index are reported. 384 dimensions suggests a small, cheap sentence encoder.</td></tr>
+      <tr><td>Facts change over time</td><td>Each claim has a date and a supersedes link. The retriever returns the newest link in the chain and the model is trained to trust it.</td><td>Supersedes field reported; current-versus-stale training stated by Meta.</td></tr>
+      <tr><td>Temporary versus permanent</td><td>Classified at write time. "In Paris this week" goes to a dated note and ages out. "Vegetarian" is promoted to MEMORY.md.</td><td>Training target stated by Meta. The routing rule is my guess.</td></tr>
+      <tr><td>False memories</td><td>A background job checks each new claim against the quoted source message before promoting it; memory_explain exposes provenance.</td><td>Hourly verification reported by one teardown.</td></tr>
+      <tr><td>Cost of always-loaded memory</td><td>Keep the injected sheet small and stable so it sits in the cached prompt prefix. Pull everything else on demand.</td><td>My guess from how agent serving is priced.</td></tr>
+      <tr><td>Sub-agents and background jobs</td><td>Children get a copy of context, work in isolation, and only their distilled result is written back to the parent's notes.</td><td>Copy-of-context reported. Distilled write-back is my guess.</td></tr>
+      <tr><td>What Active Memory adds</td><td>Mostly a learned policy: when to search, what to write down, how to weigh recency. The storage looks like plain files and a database that predate Wonder.</td><td>Files existed at launch on Spark; Meta ties Active Memory to Wonder training and reports gains on behaviour, not on storage.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess s5">
+  <h3>Two mechanisms, drawn small <span class="ev g">Guess</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 420 122" role="img" aria-label="Compaction replaces old turns with a short summary and pointers, freeing space while keeping the recent tail">
+      <text x="10" y="14" class="sm mu">before: every turn held in context</text>
+      <rect class="d-box" x="10" y="20" width="400" height="24" rx="3"/>
+      <path class="d-faint" d="M50 20V44M90 20V44M130 20V44M170 20V44M210 20V44M250 20V44M290 20V44M330 20V44M370 20V44"/>
+      <text x="10" y="72" class="sm mu">after: summary keeps pointers to files and claims</text>
+      <rect class="d-acc" x="10" y="78" width="118" height="26" rx="3"/><text x="69" y="95" text-anchor="middle" class="sm">summary + pointers</text>
+      <rect class="d-unk" x="132" y="78" width="154" height="26" rx="3"/><text x="209" y="95" text-anchor="middle" class="sm">freed</text>
+      <rect class="d-box" x="290" y="78" width="120" height="26" rx="3"/><text x="350" y="95" text-anchor="middle" class="sm">recent tail</text>
+    </svg>
+    <figcaption>Compaction. Meta states the ability; this layout is my sketch of it.</figcaption>
+  </figure>
+  <figure style="margin-top:14px">
+    <svg class="dg" viewBox="0 0 420 96" role="img" aria-label="A newer claim supersedes an older one, so retrieval returns the newer fact with a link back to the old one">
+      <defs><marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-unk" x="10" y="20" width="160" height="56" rx="5"/><text x="22" y="42" class="hd">Claim · March</text><text x="22" y="60" class="sm">"lives in Austin"</text>
+      <rect class="d-acc" x="250" y="20" width="160" height="56" rx="5"/><text x="262" y="42" class="hd">Claim · October</text><text x="262" y="60" class="sm">"moved to Denver"</text>
+      <path class="d-line" d="M250 48 L172 48" marker-end="url(#a9)"/><text x="210" y="40" text-anchor="middle" class="sm">supersedes</text>
+    </svg>
+    <figcaption>Supersede chain, with an invented example. Retrieval returns the October claim and can still explain what it replaced.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ MODELS ============ -->
+<div class="sec" id="models"><h2>Spark and Wonder</h2><p>Two rungs on one ladder of text-output agent models.</p></div>
+
+<section class="panel s7">
+  <h3>Side by side</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Muse Spark (1.3)</th><th>Muse Wonder</th></tr></thead>
+    <tbody>
+      <tr><td>Positioning</td><td>Efficient multimodal reasoning model</td><td>Frontier model for personal and professional agents</td></tr>
+      <tr><td>Released</td><td class="nw">8 Apr 2026; 1.3 on 2 Sep</td><td class="nw">12 Oct 2026</td></tr>
+      <tr><td>Input → output</td><td>Text, image, audio, video → text</td><td>Text, image, video, audio → text only</td></tr>
+      <tr><td>Context</td><td class="n">262k (1.0), 1M from 1.1</td><td class="n">1M tokens</td></tr>
+      <tr><td>API price per 1M tokens</td><td class="n">$1.25 in / $4.25 out</td><td class="n">$4 in / $20 out</td></tr>
+      <tr><td>Named abilities</td><td>Thought compression, sub-agent orchestration, computer use, self-managed context</td><td>Active Memory, Active Focus</td></tr>
+      <tr><td>In the Muse app</td><td>Default on the free tier</td><td>Paid tier since mid-October, per Zuckerberg</td></tr>
+      <tr><td>Weights</td><td>Closed. Open sibling: Spark Open (816B / 42B active)</td><td>Closed</td></tr>
+      <tr><td>Architecture, size, data</td><td><span class="ev u">Not disclosed</span></td><td><span class="ev u">Not disclosed</span></td></tr>
+      <tr><td>Known weak spot</td><td>Coding and long-horizon agents at launch (Meta's own words)</td><td>Visual and 3D spatial reasoning (model card)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Wonder's rollout status conflicts across sources: Zuckerberg said on 21 Oct that paid users have it "today"; guides updated 10 and 25 Nov said it had not rolled out. Which plan includes it is not published.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Who teaches whom <span class="ev m">Meta</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 430 262" role="img" aria-label="Larger Muse models are used to train smaller ones: Wonder Full trains Ember, Wonder trains the specialized product models, Spark trains Glimmer">
+      <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <text x="10" y="16" class="mo">TEACHER</text><text x="260" y="16" class="mo">STUDENT</text>
+      <rect class="d-acc" x="10" y="26" width="160" height="56" rx="5"/><text x="22" y="49" class="hd">Wonder Full</text><text x="22" y="67" class="sm">Muse Code only</text>
+      <rect class="d-acc" x="10" y="106" width="160" height="56" rx="5"/><text x="22" y="129" class="hd">Wonder</text><text x="22" y="147" class="sm">paid tier, API</text>
+      <rect class="d-acc" x="10" y="186" width="160" height="56" rx="5"/><text x="22" y="209" class="hd">Spark</text><text x="22" y="227" class="sm">free-tier default</text>
+      <rect class="d-box" x="260" y="26" width="160" height="56" rx="5"/><text x="272" y="49" class="hd">Ember</text><text x="272" y="67" class="sm">smallest, cheapest</text>
+      <rect class="d-box" x="260" y="106" width="160" height="56" rx="5"/><text x="272" y="129" class="hd">Specialized models</text><text x="272" y="147" class="sm">serve Muse + Meta AI</text>
+      <rect class="d-box" x="260" y="186" width="160" height="56" rx="5"/><text x="272" y="209" class="hd">Glimmer 30B</text><text x="272" y="227" class="sm">open, on-device</text>
+      <path class="d-line" d="M170 54 L258 54" marker-end="url(#a4)"/><text x="214" y="46" text-anchor="middle" class="sm">trains</text>
+      <path class="d-line" d="M170 134 L258 134" marker-end="url(#a4)"/><text x="214" y="126" text-anchor="middle" class="sm">trains</text>
+      <path class="d-line" d="M170 214 L258 214" marker-end="url(#a4)"/><text x="214" y="206" text-anchor="middle" class="sm">logit distill</text>
+    </svg>
+    <figcaption>The ladder is also the cost plan: frontier models teach cheaper ones, and the cheaper ones serve the free tier.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>Spark version history <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td>1.0</td><td class="nw">8 Apr</td><td>First Muse model. Tool use, visual chain of thought, multi-agent orchestration. Private API preview.</td></tr>
+      <tr><td>Contemplating</td><td class="nw">by 3 Jun</td><td>Parallel agents reason together at inference time. Meta AI only.</td></tr>
+      <tr><td>1.1</td><td class="nw">9 Jul</td><td>Main-agent and sub-agent roles, computer use, scripts over clicks, self-managed 1M context, public API.</td></tr>
+      <tr><td>1.2</td><td class="nw">5 Aug</td><td>Coding focus. Co-trained with the Muse Code harness. Earlier Spark generates and grades training environments.</td></tr>
+      <tr><td>1.3</td><td class="nw">2 Sep</td><td>Agent reliability: confirms before irreversible actions, asks clarifying questions, about 20% fewer tool calls and 25% fewer tokens.</td></tr>
+      <tr><td>Spark Open</td><td class="nw">15 Oct</td><td>Open weights. 816B total, 42B active, 1M context. Reported as a 256-expert mixture of experts <span class="ev t">3rd party</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel s6">
+  <h3>Artificial Analysis Intelligence Index, as reported by The Batch <span class="ev t">3rd party</span></h3>
+  <div class="key"><span><i></i>Muse models</span><span><i class="o"></i>Other lab</span></div>
+  <div class="bars" role="img" aria-label="Intelligence Index: Claude Opus 5.5 58, Muse Wonder Full 56, Muse Wonder 52, Muse Spark 1.3 48">
+    <div class="bar"><span>Claude Opus 5.5</span><div class="track"><div class="fill other" style="width:96.7%" title="Claude Opus 5.5: 58"></div></div><b>58</b></div>
+    <div class="bar"><span>Wonder Full</span><div class="track"><div class="fill" style="width:93.3%" title="Muse Wonder Full: 56"></div></div><b>56</b></div>
+    <div class="bar"><span>Wonder</span><div class="track"><div class="fill" style="width:86.7%" title="Muse Wonder: 52"></div></div><b>52</b></div>
+    <div class="bar"><span>Spark 1.3</span><div class="track"><div class="fill" style="width:80%" title="Muse Spark 1.3: 48"></div></div><b>48</b></div>
+  </div>
+  <div class="axis"><span></span><div><span>0</span><span>20</span><span>40</span><span>60</span></div><span></span></div>
+  <p class="note">Meta's headline comparisons use Wonder Full, which the app does not run. One secondary source gives Spark 1.3 a score of 61; it conflicts with this series and is left out.</p>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Meta's table, third-party transcription</th><th class="n">Wonder Full</th><th class="n">Wonder</th><th class="n">Opus 5.5</th></tr></thead>
+    <tbody>
+      <tr><td>MemoryBench (Meta internal)</td><td class="n">85.5</td><td class="n">85.6</td><td class="n">81.5</td></tr>
+      <tr><td>SWE-Marathon</td><td class="n">57.5</td><td class="n">53.1</td><td class="n">46.3</td></tr>
+      <tr><td>Terminal-Bench 4.0</td><td class="n">57.1</td><td class="n">52.0</td><td class="n">59.6</td></tr>
+      <tr><td>OSWorld V2.1 (partial)</td><td class="n">78.4</td><td class="n">72.6</td><td class="n">81.8</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Not checked against Meta's chart images. Meta's model card calls its runs of competitor models "best-effort".</p>
+</section>
+
+<section class="panel s4">
+  <h3>Thought compression <span class="ev m">Meta</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 300 150" role="img" aria-label="Schematic: thinking length rises, then compresses under a length penalty, then extends again">
+      <line class="d-line" x1="30" y1="120" x2="290" y2="120"/><line class="d-line" x1="30" y1="14" x2="30" y2="120"/>
+      <polyline class="d-accline" points="30,104 80,62 120,36 160,70 200,84 245,60 288,44"/>
+      <text x="62" y="30" class="sm">thinks longer</text>
+      <text x="150" y="104" class="sm">compresses</text>
+      <text x="226" y="40" class="sm">extends</text>
+      <text x="160" y="140" text-anchor="middle" class="mo">RL STEPS →</text>
+      <text x="14" y="70" class="mo" transform="rotate(-90 14 70)" text-anchor="middle">THINKING TOKENS</text>
+    </svg>
+    <figcaption>Schematic, not data. RL maximizes correctness minus a penalty on thinking time, so the model learns to reason in fewer tokens. Artificial Analysis measured 58M output tokens for its index against 157M for Claude Opus 4.6.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s4">
+  <h3>Contemplating mode <span class="ev m">Meta</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 300 150" role="img" aria-label="One question fans out to several agents reasoning in parallel, whose work is merged into one answer">
+      <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="6" y="58" width="62" height="34" rx="5"/><text x="37" y="79" text-anchor="middle" class="sm">question</text>
+      <rect class="d-acc" x="108" y="10" width="76" height="30" rx="5"/><text x="146" y="29" text-anchor="middle" class="sm">agent</text>
+      <rect class="d-acc" x="108" y="60" width="76" height="30" rx="5"/><text x="146" y="79" text-anchor="middle" class="sm">agent</text>
+      <rect class="d-acc" x="108" y="110" width="76" height="30" rx="5"/><text x="146" y="129" text-anchor="middle" class="sm">agent</text>
+      <rect class="d-unk" x="224" y="58" width="70" height="34" rx="5"/><text x="259" y="79" text-anchor="middle" class="sm">merge</text>
+      <path class="d-line" d="M68 70 L106 28" marker-end="url(#a5)"/><path class="d-line" d="M68 75 L106 75" marker-end="url(#a5)"/><path class="d-line" d="M68 80 L106 122" marker-end="url(#a5)"/>
+      <path class="d-line" d="M184 28 L222 68" marker-end="url(#a5)"/><path class="d-line" d="M184 75 L222 75" marker-end="url(#a5)"/><path class="d-line" d="M184 122 L222 82" marker-end="url(#a5)"/>
+    </svg>
+    <figcaption>Same Spark weights, more agents at inference time. The number of agents and how answers are merged are not disclosed. Documented for Meta AI, not for the Muse app.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s4">
+  <h3>Agent safety numbers <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Meta's own measurement</th><th class="n">Spark 1.0</th><th class="n">Spark 1.1</th></tr></thead>
+    <tbody>
+      <tr><td>Prompt-injection success (AgentDojo)</td><td class="n">11.7%</td><td class="n">0.7%</td></tr>
+      <tr><td>Harmful action rate (agentic misalignment)</td><td class="n">47.7%</td><td class="n">1.1%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Apollo Research found Spark 1.0 had the highest evaluation awareness it had observed. Meta measured it flagging evaluations in 19.8% of public benchmark samples against 2.0% of internal ones. For 1.3, Meta says only that injection resistance "is close to SOTA".</p>
+</section>
+
+<!-- ============ HELP ============ -->
+<div class="sec" id="help"><h2>How the models help the app</h2><p>Each app promise, and the model behaviour behind it.</p></div>
+
+<section class="panel">
+  <div class="tw"><table>
+    <thead><tr><th>App promise</th><th>Model capability behind it</th><th>Model</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>A free tier that Meta can afford</td><td>Thought compression; about 25% fewer tokens and 20% fewer tool calls in 1.3</td><td>Spark</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Does not buy or send without checking</td><td>Trained to confirm before consequential actions and to judge what is irreversible</td><td>Spark 1.3</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Survives hostile web pages and emails</td><td>Injection resistance in the model, layered under Sentinel and classifiers</td><td>Spark 1.1+</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Uses a browser and a terminal</td><td>Computer-use training; writes scripts when faster than clicking; batches actions</td><td>Spark 1.1+</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Works on several things at once</td><td>Trained as main agent that delegates to parallel sub-agents, and as a sub-agent that stays in scope</td><td>Spark 1.1+</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Long tasks without losing the thread</td><td>Self-managed 1M-token context: retain, retrieve, compact</td><td>Spark 1.1+</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Remembers you across conversations</td><td>Active Memory: carries context across conversations and retrieves what the task needs</td><td>Wonder, specialized</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Keeps going when blocked</td><td>Active Focus: tries alternatives, asks for clarification, checks in before important actions</td><td>Wonder</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Builds Spaces from a description</td><td>Code and artifact generation. Lineage from Meta AI's mini-games and websites is my inference</td><td>Spark, Wonder</td><td><span class="ev g">Guess</span></td></tr>
+      <tr><td>Talks and shows a face in real time</td><td>Speech-token voice model; distilled diffusion avatar, about 870 ms to first byte</td><td>Realtime Voice, Avatar</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Gets better on the free tier over time</td><td>Wonder trains the specialized models: 47% against 38% on Meta's internal index</td><td>Wonder → specialized</td><td><span class="ev m">Meta</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ GUESSES ============ -->
+<div class="sec" id="guesses"><h2>Guesses</h2><p>My inference from the public record. None of this is confirmed by Meta unless a row says so.</p></div>
+
+<section class="panel guess">
+  <h3>Likely training recipe <span class="ev g">Guess</span></h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 196" role="img" aria-label="Likely training pipeline: curate data, pre-train, mid-train on agent data, reinforcement learning, safety post-training, distill into product models, with a loop where an earlier model builds new training environments">
+      <defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-acc" x="10" y="34" width="150" height="76" rx="6"/><text x="22" y="58" class="hd">1 Curate data</text><text x="22" y="76" class="sm">filter for quality</text><text x="22" y="91" class="sm">and safety</text>
+      <rect class="d-acc" x="186" y="34" width="150" height="76" rx="6"/><text x="198" y="58" class="hd">2 Pre-train</text><text x="198" y="76" class="sm">rebuilt stack: model,</text><text x="198" y="91" class="sm">optimizer, data</text>
+      <rect class="d-guess" x="362" y="34" width="150" height="76" rx="6"/><text x="374" y="58" class="hd">3 Mid-train</text><text x="374" y="76" class="sm">long-context,</text><text x="374" y="91" class="sm">agent-heavy data</text>
+      <rect class="d-acc" x="538" y="34" width="150" height="76" rx="6"/><text x="550" y="58" class="hd">4 RL at scale</text><text x="550" y="76" class="sm">correctness minus</text><text x="550" y="91" class="sm">thinking-time penalty</text>
+      <rect class="d-acc" x="714" y="34" width="150" height="76" rx="6"/><text x="726" y="58" class="hd">5 Safety tuning</text><text x="726" y="76" class="sm">safety post-training,</text><text x="726" y="91" class="sm">alignment training</text>
+      <rect class="d-acc" x="890" y="34" width="150" height="76" rx="6"/><text x="902" y="58" class="hd">6 Distill</text><text x="902" y="76" class="sm">into cheaper</text><text x="902" y="91" class="sm">product models</text>
+      <path class="d-line" d="M160 72 L184 72" marker-end="url(#a6)"/><path class="d-line" d="M336 72 L360 72" marker-end="url(#a6)"/><path class="d-line" d="M512 72 L536 72" marker-end="url(#a6)"/><path class="d-line" d="M688 72 L712 72" marker-end="url(#a6)"/><path class="d-line" d="M864 72 L888 72" marker-end="url(#a6)"/>
+      <text x="85" y="24" text-anchor="middle" class="mo ac">STATED</text><text x="261" y="24" text-anchor="middle" class="mo ac">STATED</text><text x="437" y="24" text-anchor="middle" class="mo gu">GUESS</text><text x="613" y="24" text-anchor="middle" class="mo ac">STATED</text><text x="789" y="24" text-anchor="middle" class="mo ac">STATED</text><text x="965" y="24" text-anchor="middle" class="mo ac">STATED</text>
+      <path class="d-dash" d="M965 110 L965 150 L613 150 L613 112" marker-end="url(#a6)"/>
+      <text x="789" y="168" text-anchor="middle" class="sm">earlier model writes and grades new environments (stated for Spark 1.2)</text>
+    </svg>
+    </div>
+    <figcaption>Solid boxes are stages Meta has named for some Muse model. Stage 3 is stated only for the open Glimmer model; I assume the larger models use it too. What happens inside each stage is mostly my guess, set out below.</figcaption>
+  </figure>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Stage</th><th>What I think happens</th><th>Why I think so</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Architecture</td><td>Sparse mixture of experts, natively multimodal, with early fusion of image, audio and video tokens.</td><td>Spark Open has 816B total and 42B active parameters (about 5% active per token). Llama 4 was Meta's first MoE with early fusion.</td><td>Medium</td></tr>
+      <tr><td>Pre-training</td><td>Many small runs to fit a scaling law, then one large run with the best data mix and optimizer settings.</td><td>Meta says it fitted a scaling law to small models to claim 10x less compute than Llama 4 Maverick.</td><td>Medium</td></tr>
+      <tr><td>Mid-training</td><td>A long-context phase on agent transcripts, tool traces and multi-file code before any RL.</td><td>Named in the Glimmer recipe: "mid-training on longer-context agent-heavy data".</td><td>Medium</td></tr>
+      <tr><td>RL environments</td><td>Tens of thousands of sandboxed tasks: math and code with exact graders, browser and desktop tasks in mock sites, inbox and calendar simulations, shopping checkouts.</td><td>Meta reports pass@1 and pass@16 curves, harness co-training, computer use, and a 1,000-tool-call case study.</td><td>Medium</td></tr>
+      <tr><td>Reward shaping</td><td>Task success, minus thinking tokens, minus tool calls, plus rubric rewards from a judge model for asking before irreversible steps and for recovering from blockers.</td><td>Thinking-time penalty is stated. The 1.3 behaviours (fewer tool calls, confirmations) look like shaped rewards.</td><td>Low to medium</td></tr>
+      <tr><td>Harness diversity</td><td>The same task is run through several agent harnesses, including Muse Code and the app's Hatch, so behaviour does not overfit one tool format.</td><td>1.2 used rejection-sampled Muse Code trajectories; 1.3 trained "across a range of agent harnesses". Hatch inclusion is my guess.</td><td>Medium</td></tr>
+      <tr><td>Role training</td><td>Separate episodes where the model is the orchestrator and where it is a scoped sub-agent, possibly against copies of itself.</td><td>Stated for 1.1: trained as main agent and as sub-agent.</td><td>Medium to high</td></tr>
+      <tr><td>Memory training</td><td>Multi-session episodes with a simulated user whose facts change, scored on using the current fact and ignoring the stale one.</td><td>Specialized-models post: temporary against permanent information, reasoning across time, current against stale.</td><td>Medium</td></tr>
+      <tr><td>Distillation</td><td>Wonder generates trajectories and soft targets; product models learn from them, then get a short RL polish.</td><td>Glimmer recipe: logit distillation, on-policy distillation, then RL. Specialized models "trained using Muse Wonder".</td><td>Medium to high</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess s6">
+  <h3>Likely training data <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Bucket</th><th>Likely contents</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Web text and code</td><td>Public web, licensed corpora, open-source repositories.</td><td>Standard for the field. Meta says only that "data curation" improved.</td></tr>
+      <tr><td>Public Meta content</td><td>Public Facebook, Instagram and Threads posts, captions and Reels.</td><td>Meta's standing policy of training on public posts. Shopping mode and a search tool are grounded in this content.</td></tr>
+      <tr><td>Assistant interactions</td><td>Meta AI and Muse chats where the user has not opted out. Excludes chats containing emails or Instagram DMs.</td><td>Meta's EU post describes the opt-out and that exclusion <span class="ev m">Meta</span></td></tr>
+      <tr><td>Expert-written data</td><td>Physician-curated health data, and probably law, finance, math and coding experts through contractor networks.</td><td>"Over 1,000 physicians" is stated <span class="ev m">Meta</span>. The rest follows from Alexandr Wang's data-labelling background.</td></tr>
+      <tr><td>Synthetic agent tasks</td><td>Coding and computer-use environments written and graded by an earlier Muse model.</td><td>Stated for Spark 1.2 <span class="ev m">Meta</span>. Scale and non-coding domains are my guess.</td></tr>
+      <tr><td>Agent trajectories</td><td>Successful runs kept by rejection sampling, across several harnesses.</td><td>Stated for Spark 1.2 and 1.3 <span class="ev m">Meta</span></td></tr>
+      <tr><td>Screens and UI</td><td>Screenshots paired with accessibility trees, element coordinates, click targets.</td><td>The app's browser feeds an accessibility tree; a grounding tool returns points and boxes on a 0–1000 scale.</td></tr>
+      <tr><td>Adversarial data</td><td>Web pages, emails and files with planted instructions; jailbreak attempts; unsafe-action scenarios.</td><td>AgentDojo attack success fell from 11.7% to 0.7%. That needs training data.</td></tr>
+      <tr><td>Long-memory dialogues</td><td>Synthetic personas with months of multi-topic history, changing preferences and contradictions.</td><td>MemoryBench and the specialized-models skills imply matching training sets.</td></tr>
+      <tr><td>Teacher outputs</td><td>Wonder and Wonder Full reasoning traces and logits.</td><td>Stated teacher role <span class="ev m">Meta</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Meta has published no data composition, size or knowledge cutoff for any closed Muse model.</p>
+</section>
+
+<section class="panel guess s6">
+  <h3>Likely inference techniques <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Technique</th><th>What it buys</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Sparse expert activation</td><td>Compute per token scales with about 5% of the weights.</td><td>Stated for Spark Open; assumed for hosted Spark.</td></tr>
+      <tr><td>Thought compression</td><td>Fewer reasoning tokens per answer.</td><td>Stated <span class="ev m">Meta</span></td></tr>
+      <tr><td>Batched actions, scripts over clicks</td><td>Fewer model round trips per task.</td><td>Stated for Spark 1.1 <span class="ev m">Meta</span></td></tr>
+      <tr><td>Text-first browsing</td><td>An accessibility tree costs far fewer tokens than screenshots.</td><td>Mechanism stated as a security measure; the cost benefit is my reading.</td></tr>
+      <tr><td>Prefix and KV caching</td><td>An agent loop resends a long, mostly unchanged context. Caching it avoids recomputing it at every step.</td><td>A Meta inference lead described hierarchical KV caching and session-sticky routing for Llama-era serving.</td></tr>
+      <tr><td>Self-compaction</td><td>The model rewrites its own context to stay inside 1M tokens and keep the cached prefix stable.</td><td>Stated ability <span class="ev m">Meta</span>; cache interplay is my guess.</td></tr>
+      <tr><td>Split prefill and decode</td><td>Long prompts and token generation run on separately tuned pools.</td><td>Meta engineering post and talk, Llama era.</td></tr>
+      <tr><td>Tensor, context, expert parallelism</td><td>Under 350 ms to first token, under 25 ms per token.</td><td>Meta engineering post, Oct 2025, written for the Meta AI app.</td></tr>
+      <tr><td>Tiered routing</td><td>Spark by default, Wonder for paying users, distilled models where they suffice. Sub-agents may run on smaller models.</td><td>Tiering stated <span class="ev m">Meta</span>; sub-agent model choice is my guess.</td></tr>
+      <tr><td>Off-peak background work</td><td>Scheduled and non-urgent tasks run when GPUs are idle.</td><td>CFO named "better utilization of off-peak capacity" as a cost lever. The link to background tasks is mine.</td></tr>
+      <tr><td>Speculative decoding, 4-bit weights</td><td>Faster and smaller on-device inference.</td><td>Stated for Glimmer only <span class="ev m">Meta</span></td></tr>
+      <tr><td>Few-step distilled diffusion</td><td>Avatar video from 2 denoising evaluations per chunk instead of 120.</td><td>Stated <span class="ev m">Meta</span></td></tr>
+      <tr><td>Custom silicon</td><td>MTIA 450 and 500 chips aimed at generative inference in 2027.</td><td>Plan stated; no Muse link stated.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ INFRA ============ -->
+<div class="sec" id="infra"><h2>Infrastructure</h2><p>Training is documented in detail. Serving is not.</p></div>
+
+<section class="panel s7">
+  <h3>Prometheus, the cluster that trained Muse <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Figure</th></tr></thead>
+    <tbody>
+      <tr><td>Site</td><td>New Albany, Ohio. Phase one trained "the Muse family of foundational models, including Muse Wonder".</td></tr>
+      <tr><td>Scale</td><td>Hundreds of thousands of GPUs across interconnected buildings; about 1 million planned; roughly 1 GW in 2026.</td></tr>
+      <tr><td>Hardware</td><td>NVIDIA NVL72-class racks on an Ethernet back-end fabric running Meta's open-source FBOSS.</td></tr>
+      <tr><td>Goodput on Wonder runs</td><td class="n">&gt;85% pre-training, &gt;90% RL</td></tr>
+      <tr><td>Time between interruptions</td><td class="n">about 47,000 GPU-hours, later above 54,000</td></tr>
+      <tr><td>Fault tolerance</td><td>A faulty data-parallel replica is taken offline while the rest of the job continues.</td></tr>
+      <tr><td>2026 capital spending</td><td class="n">$135–145 billion guidance</td></tr>
+      <tr><td>Where Spark was trained</td><td><span class="ev u">Not disclosed</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel s5">
+  <h3>One training rack <span class="ev m">Meta</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 420 170" role="img" aria-label="A 72-GPU rack runs 64 GPUs as the working slice and keeps 8 as spares">
+      <g class="d-acc">
+        <rect x="10" y="10" width="20" height="20" rx="3"/><rect x="34" y="10" width="20" height="20" rx="3"/><rect x="58" y="10" width="20" height="20" rx="3"/><rect x="82" y="10" width="20" height="20" rx="3"/><rect x="106" y="10" width="20" height="20" rx="3"/><rect x="130" y="10" width="20" height="20" rx="3"/><rect x="154" y="10" width="20" height="20" rx="3"/><rect x="178" y="10" width="20" height="20" rx="3"/><rect x="202" y="10" width="20" height="20" rx="3"/><rect x="226" y="10" width="20" height="20" rx="3"/><rect x="250" y="10" width="20" height="20" rx="3"/><rect x="274" y="10" width="20" height="20" rx="3"/><rect x="298" y="10" width="20" height="20" rx="3"/><rect x="322" y="10" width="20" height="20" rx="3"/><rect x="346" y="10" width="20" height="20" rx="3"/><rect x="370" y="10" width="20" height="20" rx="3"/>
+        <rect x="10" y="34" width="20" height="20" rx="3"/><rect x="34" y="34" width="20" height="20" rx="3"/><rect x="58" y="34" width="20" height="20" rx="3"/><rect x="82" y="34" width="20" height="20" rx="3"/><rect x="106" y="34" width="20" height="20" rx="3"/><rect x="130" y="34" width="20" height="20" rx="3"/><rect x="154" y="34" width="20" height="20" rx="3"/><rect x="178" y="34" width="20" height="20" rx="3"/><rect x="202" y="34" width="20" height="20" rx="3"/><rect x="226" y="34" width="20" height="20" rx="3"/><rect x="250" y="34" width="20" height="20" rx="3"/><rect x="274" y="34" width="20" height="20" rx="3"/><rect x="298" y="34" width="20" height="20" rx="3"/><rect x="322" y="34" width="20" height="20" rx="3"/><rect x="346" y="34" width="20" height="20" rx="3"/><rect x="370" y="34" width="20" height="20" rx="3"/>
+        <rect x="10" y="58" width="20" height="20" rx="3"/><rect x="34" y="58" width="20" height="20" rx="3"/><rect x="58" y="58" width="20" height="20" rx="3"/><rect x="82" y="58" width="20" height="20" rx="3"/><rect x="106" y="58" width="20" height="20" rx="3"/><rect x="130" y="58" width="20" height="20" rx="3"/><rect x="154" y="58" width="20" height="20" rx="3"/><rect x="178" y="58" width="20" height="20" rx="3"/><rect x="202" y="58" width="20" height="20" rx="3"/><rect x="226" y="58" width="20" height="20" rx="3"/><rect x="250" y="58" width="20" height="20" rx="3"/><rect x="274" y="58" width="20" height="20" rx="3"/><rect x="298" y="58" width="20" height="20" rx="3"/><rect x="322" y="58" width="20" height="20" rx="3"/><rect x="346" y="58" width="20" height="20" rx="3"/><rect x="370" y="58" width="20" height="20" rx="3"/>
+        <rect x="10" y="82" width="20" height="20" rx="3"/><rect x="34" y="82" width="20" height="20" rx="3"/><rect x="58" y="82" width="20" height="20" rx="3"/><rect x="82" y="82" width="20" height="20" rx="3"/><rect x="106" y="82" width="20" height="20" rx="3"/><rect x="130" y="82" width="20" height="20" rx="3"/><rect x="154" y="82" width="20" height="20" rx="3"/><rect x="178" y="82" width="20" height="20" rx="3"/><rect x="202" y="82" width="20" height="20" rx="3"/><rect x="226" y="82" width="20" height="20" rx="3"/><rect x="250" y="82" width="20" height="20" rx="3"/><rect x="274" y="82" width="20" height="20" rx="3"/><rect x="298" y="82" width="20" height="20" rx="3"/><rect x="322" y="82" width="20" height="20" rx="3"/><rect x="346" y="82" width="20" height="20" rx="3"/><rect x="370" y="82" width="20" height="20" rx="3"/>
+      </g>
+      <g class="d-unk">
+        <rect x="10" y="118" width="20" height="20" rx="3"/><rect x="34" y="118" width="20" height="20" rx="3"/><rect x="58" y="118" width="20" height="20" rx="3"/><rect x="82" y="118" width="20" height="20" rx="3"/><rect x="106" y="118" width="20" height="20" rx="3"/><rect x="130" y="118" width="20" height="20" rx="3"/><rect x="154" y="118" width="20" height="20" rx="3"/><rect x="178" y="118" width="20" height="20" rx="3"/>
+      </g>
+      <text x="212" y="133">8 spares</text>
+      <text x="10" y="160" class="sm mu">64 working GPUs above, 8 held back in every 72-GPU rack</text>
+    </svg>
+    <figcaption>Spares inside each rack let a job swap out a failed GPU without stopping, which is part of how goodput stays above 85%.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>Serving: what is and is not known</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Question</th><th>Answer</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Cost</td><td>"Very compute-intensive to run". Target: more than 10x cheaper within a year.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Cost levers</td><td>Off-peak capacity, more efficient models, inference optimization.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Latency targets</td><td>Under 350 ms to first token, under 25 ms per token. Llama-era figures for Meta AI.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Avatar capacity</td><td>12 concurrent sessions per GB200 GPU, 448×768 at 25 fps.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Serving hardware and regions for Muse</td><td>Unknown.</td><td><span class="ev u">Not disclosed</span></td></tr>
+      <tr><td>VM fleet size, hypervisor, cost per user</td><td>Unknown.</td><td><span class="ev u">Not disclosed</span></td></tr>
+      <tr><td>Does Muse run on MTIA chips?</td><td>Never stated. MTIA 450 and 500 target mass deployment in 2027.</td><td><span class="ev u">Not disclosed</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel s6">
+  <h3>Privacy infrastructure next door <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>System</th><th>What it is</th><th>Link to Muse</th></tr></thead>
+    <tbody>
+      <tr><td>Private Processing</td><td>Confidential VMs (AMD SEV-SNP) with confidential NVIDIA GPUs, third-party relays, a public transparency log.</td><td>Backs Incognito Chat in WhatsApp and Meta AI, and AI glasses. Not named in Muse posts.</td></tr>
+      <tr><td>Muse Confidential VM</td><td>A VM encrypted under a key the user holds. Promised for "later this year" at launch.</td><td>Shipping status unconfirmed. Built on Private Processing is my guess <span class="ev g">Guess</span></td></tr>
+      <tr><td>Data separation</td><td>Muse "does not share conversations or VM data with Meta's ad systems".</td><td>Stated policy. An opt-in to connect Muse to ads personalization is planned.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ UNKNOWNS ============ -->
+<div class="sec" id="unknowns"><h2>Unknowns</h2><p>What to watch for, because Meta has not said.</p></div>
+
+<section class="panel">
+  <div class="cols2">
+    <ul class="tight">
+      <li>Architecture, parameter count, training data and knowledge cutoff of closed Spark and Wonder.</li>
+      <li>Which paid plan includes Wonder, and which Spark version the free tier runs.</li>
+      <li>How Active Memory is implemented beyond memory files in the VM.</li>
+      <li>MemoryBench, FocusBench and the Personal Superintelligence Index: named, never published.</li>
+      <li>Official counts of connectors, tools and skills.</li>
+    </ul>
+    <ul class="tight">
+      <li>Serving hardware, latency and cost per user for Muse.</li>
+      <li>Any independent security audit of Sentinel and the VM.</li>
+      <li>Muse Wonder's full safety report, still pending in late November.</li>
+      <li>Whether Muse Confidential VM and Muse on AI glasses have shipped.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<div class="sec" id="sources"><h2>Sources</h2><p>Primary sources first.</p></div>
+
+<section class="panel">
+  <div class="cols2">
+    <ul class="tight">
+      <li><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta Newsroom: Introducing Muse (8 Sep 2026)</a></li>
+      <li><a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">muse.ai: How We Built Safety Into Muse</a></li>
+      <li><a href="https://muse.ai/blog/how-we-designed-muse">muse.ai: How We Designed Muse</a></li>
+      <li><a href="https://muse.ai/security-and-privacy">muse.ai: Security and privacy</a></li>
+      <li><a href="https://ai.meta.com/blog/introducing-muse-spark-msl/">Meta AI: Introducing Muse Spark (8 Apr 2026)</a></li>
+      <li><a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Meta AI: Muse Spark 1.1 and the Meta Model API</a></li>
+      <li><a href="https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2">Meta research: Muse Code and Spark 1.2</a></li>
+      <li><a href="https://research.meta.ai/blog/introducing-muse-spark-1-3">Meta research: Muse Spark 1.3</a></li>
+      <li><a href="https://research.meta.ai/blog/muse-wonder">Meta research: Muse Wonder (12 Oct 2026)</a></li>
+      <li><a href="https://research.meta.ai/static/muse-wonder-model-card">Muse Wonder model card</a></li>
+      <li><a href="https://research.meta.ai/blog/specialized-models-for-muse-and-metaai">Meta research: Specialized models for Muse and Meta AI</a></li>
+      <li><a href="https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model">Meta research: Muse Glimmer</a></li>
+    </ul>
+    <ul class="tight">
+      <li><a href="https://research.meta.ai/blog/muse-spark-open">Meta research: Muse Spark Open</a></li>
+      <li><a href="https://research.meta.ai/blog/bringing-your-muse-to-life">Meta research: Realtime Voice and Avatar</a></li>
+      <li><a href="https://arxiv.org/abs/2606.12429">Muse Spark Safety &amp; Preparedness Report (arXiv 2606.12429)</a></li>
+      <li><a href="https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/">Meta Engineering: Inside Prometheus</a></li>
+      <li><a href="https://engineering.fb.com/2025/10/17/ai-research/scaling-llm-inference-innovations-tensor-parallelism-context-parallelism-expert-parallelism/">Meta Engineering: Scaling LLM inference</a></li>
+      <li><a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">Meta Q3 2026 earnings call transcript</a></li>
+      <li><a href="https://arxiv.org/abs/2609.37725">Context Language Models (arXiv 2609.37725)</a></li>
+      <li><a href="https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/">The Batch: Meta releases Wonder, opens Spark</a></li>
+      <li><a href="https://simonwillison.net/2026/Apr/8/muse-spark/">Simon Willison: Muse Spark tool teardown</a></li>
+      <li><a href="https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/">TechCrunch: Meta debuts its Muse AI agent</a></li>
+      <li><a href="https://artificialanalysis.ai/articles/muse-spark-everything-you-need-to-know">Artificial Analysis: Muse Spark</a></li>
+      <li><a href="https://postfa.st/blog/meta-muse-connectors-list">PostFast: Muse connectors tracker</a></li>
+      <li><a href="https://github.com/shingokmg/muse-connectors-jp">Muse Connectors JP: daily directory record</a></li>
+      <li><a href="https://mouse.dev/blog/muse-runtime-export/">mouse.dev: Muse runtime export teardown</a></li>
+      <li><a href="https://dev.to/cybergarage/inside-a-persistent-ai-agent-reading-muse-through-its-harness-59bd">cybergarage: reading Muse through its harness</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>Compiled 10 Dec 2026 from public sources. Facts were gathered by web research and not re-verified line by line against the live pages; some figures rest on third-party transcriptions. Rows marked Guess are inference and may be wrong.</footer>
+</div>
+</body>
+</html>
