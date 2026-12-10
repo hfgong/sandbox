@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meta Muse tech cheatsheet</title>
-<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, outside teardowns of the app and open weights, training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
+<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, outside teardowns and reverse engineering of the app and open weights, a comparison with Grok Bot and the leading Chinese agents and models (Doubao, Qwen, Kimi, DeepSeek, Manus, AutoGLM, MiMo, GLM), training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques, refined by what those rivals publish. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -133,6 +133,10 @@ svg.dg text.gu { fill: var(--guess); }
 .bar .fill:hover { filter: brightness(1.15); }
 .bar b { font-variant-numeric: tabular-nums; text-align: right; }
 .pips { display: inline-block; height: 9px; width: calc(var(--n) * 9px - 3px); margin-right: 7px; vertical-align: -1px; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px); }
+.pips.off { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 9px); }
+.pips.g { background: repeating-linear-gradient(90deg, var(--guess) 0 6px, transparent 6px 9px); margin-right: 3px; }
+.hb.o { background: var(--unknown); }
+.hb.g { background: repeating-linear-gradient(90deg, var(--guess) 0 4px, var(--guess-soft) 4px 7px); }
 .hb { display: inline-block; height: 10px; width: calc(var(--v) * 1.3px); background: var(--accent); border-radius: 0 3px 3px 0; vertical-align: -1px; }
 .axis { display: grid; grid-template-columns: 118px 1fr 34px; gap: 10px; font: 400 11px/1 var(--mono); color: var(--muted); margin-top: 4px; }
 .axis div { display: flex; justify-content: space-between; }
@@ -152,7 +156,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
 <header class="top">
   <div class="kicker">Reference card · public sources as of 10 Dec 2026</div>
   <h1>Meta Muse: the app, the models, and what makes it run</h1>
-  <p class="lede">Muse is Meta's personal AI agent app. It runs each user's agent on a private cloud computer, guarded by a second system called Sentinel, and it is driven by the Muse model family from Meta Superintelligence Labs. This card separates what Meta has published from what others report and from my own guesses.</p>
+  <p class="lede">Muse is Meta's personal AI agent app. It runs each user's agent on a private cloud computer, guarded by a second system called Sentinel, and it is driven by the Muse model family from Meta Superintelligence Labs. This card separates what Meta has published from what others report and from my own guesses, and uses what Grok Bot and the leading Chinese agents and models publish to sharpen those guesses.</p>
   <div class="legend" aria-label="Evidence legend">
     <b>Evidence</b>
     <span class="item"><span class="ev m">Meta</span> Meta's own posts, papers, model cards, earnings call</span>
@@ -173,6 +177,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <li><a href="#models">Spark + Wonder</a></li>
     <li><a href="#help">How models help</a></li>
     <li><a href="#teardowns">Outside teardowns</a></li>
+    <li><a href="#rivals">Rivals: Grok Bot + China</a></li>
     <li><a href="#guesses">Guesses: data, recipe, inference</a></li>
     <li><a href="#infra">Infrastructure</a></li>
     <li><a href="#unknowns">Unknowns</a></li>
@@ -873,9 +878,49 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td><a href="https://redis.io/blog/how-i-made-muse-less-forgetful/">Rowan Trollope</a>, Redis</td><td class="nw">23 Nov</td><td>16-question memory test on his own Muse</td><td>Built-in memory answered 10 of 16 correctly.</td><td><span class="ev t">Measured</span> n=16, vendor with a stake</td></tr>
       <tr><td><a href="https://huggingface.co/blog/meta-muse-spark-open">Hugging Face</a>, <a href="https://github.com/ggml-org/llama.cpp/pull/30616">llama.cpp</a>, <a href="https://www.sebastianraschka.com/blog/2026/muse-glimmer-30b-architecture-notes.html">Raschka</a></td><td class="nw">Aug–Oct</td><td>Reading the open weights and configs</td><td>Full architecture of Spark Open and Glimmer.</td><td><span class="ev t">Observed</span></td></tr>
       <tr><td>Leaked agent system prompt</td><td class="nw">undated</td><td>Prompt extraction posted to GitHub</td><td>40 tool functions in 13 namespaces, memory rules.</td><td><span class="ev l">Unverified</span></td></tr>
+      <tr><td><a href="https://simonwillison.net/2026/Apr/8/muse-spark/">Simon Willison</a></td><td class="nw">8 Apr</td><td>Asked the Meta AI assistant to list its tools</td><td>16 tools in the Meta AI app's harness, a different product from the Muse app. A Meta engineer confirmed them.</td><td><span class="ev u">Self-report</span> confirmed</td></tr>
+      <tr><td><a href="https://hindsight.ai/oss/blog/2026/09/28/meta-muse-agent-memory">Hindsight</a></td><td class="nw">28 Sep</td><td>Attached an outside memory service over MCP</td><td>Muse "has no lifecycle hook for automatic retain"; with an external store, recall happens only by tool call.</td><td><span class="ev t">Measured</span> anecdotal, vendor</td></tr>
+      <tr><td><a href="https://lesswrong.com/posts/TJGPL5FAk9sCioPbE/leaking-muse-s-charter-meta-s-model-spec">vigji, LessWrong</a></td><td class="nw">29 Oct</td><td>884 transcripts from Spark Open's reasoning</td><td>A reconstructed behaviour "Charter": priority ordering, how much latitude each principal gets.</td><td><span class="ev u">Self-report</span> aggregated</td></tr>
+      <tr><td><a href="https://www.apolloresearch.ai/science">Apollo Research</a></td><td class="nw">26 May</td><td>Pre-release safety evaluation</td><td>Spark showed "the highest rate of evaluation awareness we have observed to date". No rates published.</td><td><span class="ev t">Measured</span> undetailed</td></tr>
+      <tr><td>Connector catalogues (three trackers)</td><td class="nw">Sep–Dec</td><td>Daily records of the in-app directory</td><td>Connector counts over time, 57 system skills in 435 files, 130 of 208 connectors MCP-based.</td><td><span class="ev t">Observed</span> single accounts</td></tr>
     </tbody>
   </table></div>
   <p class="note">No academic paper, CVE or interpretability study on Muse was found. No teardown after Wonder's launch shows which model identifier serves free or paid users.</p>
+</section>
+
+<section class="panel s5">
+  <h3>How much to trust each method</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 440 262" role="img" aria-label="Evidence ladder with five rungs, from files read by two researchers at the top to anonymous leaks at the bottom">
+      <text x="6" y="14" class="mo">STRONGEST</text>
+      <rect class="d-acc" x="6" y="22" width="428" height="40" rx="5"/><text x="18" y="39" class="hd">Meta's own artifacts</text><text x="18" y="54" class="sm">open weights, configs, the Glimmer report, the bounty post</text>
+      <rect class="d-third" x="6" y="70" width="388" height="40" rx="5"/><text x="18" y="87" class="hd th">Files read by two or more people</text><text x="18" y="102" class="sm">VM exports, binary strings, database tables</text>
+      <rect class="d-third" x="6" y="118" width="338" height="40" rx="5"/><text x="18" y="135" class="hd th">One researcher's measurement</text><text x="18" y="150" class="sm">load tests, exploit chains, a 16-question memory test</text>
+      <rect class="d-unk" x="6" y="166" width="278" height="40" rx="5"/><text x="18" y="183" class="hd">The agent describing itself</text><text x="18" y="198" class="sm">twice contradicted by file evidence</text>
+      <rect class="d-unk" x="6" y="214" width="218" height="40" rx="5"/><text x="18" y="231" class="hd">Anonymous leaks, analyst checks</text><text x="18" y="246" class="sm">codenames, sizes, compute</text>
+      <text x="434" y="246" text-anchor="end" class="mo">WEAKEST</text>
+    </svg>
+    <figcaption>The main tool was not an exploit. Two researchers simply asked their own agent to zip its root filesystem and received 6.8 GB and 3.11 GB archives. Almost all of the runtime work dates from 10 September to 8 October, before Wonder shipped.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s7">
+  <h3>What Meta said back</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Finding</th><th>Meta's response</th><th>Read as</th></tr></thead>
+    <tbody>
+      <tr><td>Filesystem exports with prompts, skills and schema</td><td>Nat Friedman: "those are the files on the user's VM, this is intended behavior". Bounty reports were closed as out of scope.</td><td>Disputes the "leak" framing, not the authenticity</td></tr>
+      <tr><td>Workspace files that mirror OpenClaw</td><td>Friedman: "built from scratch" but "heavily inspired as a product by OpenClaw".</td><td>Confirmed</td></tr>
+      <tr><td>Hatch codename</td><td>"Hatch is our internal name for Muse in the codebase."</td><td>Confirmed</td></tr>
+      <tr><td>Slack, Dropbox, Canva, Klaviyo found in a 22 Sep export</td><td>Announced a week later in the small-business launch.</td><td>Confirmed by events</td></tr>
+      <tr><td>Mac dictation zero-day</td><td>Called it a local configuration issue, then silently removed the key within a day.</td><td>Fixed, severity disputed</td></tr>
+      <tr><td>Bug bounty totals</td><td>Over 630 submissions, 64 valid, about $1.2M paid.</td><td>Published by Meta</td></tr>
+      <tr><td>NebuSec browser-to-kernel chain</td><td>No statement. The author says it was patched before publication.</td><td>Silent</td></tr>
+      <tr><td>Signal messages read through notifications</td><td>"Isolated incidents."</td><td>Disputed</td></tr>
+      <tr><td>Forgetting is incomplete</td><td>Help text: forgetting is "best-effort"; Muse "may still remember" what it learned from deleted items.</td><td>Conceded, read second-hand</td></tr>
+      <tr><td>Gemma, gpt-oss and Qwen in training; Wonder's size</td><td>No confirmation or denial.</td><td>Silent</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section class="panel s6">
@@ -920,6 +965,193 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     </tbody>
   </table></div>
   <p class="note">Meta has not commented on the NebuSec work, and no CVEs or patch dates are public. The Cloud Security Alliance note cited earlier is a secondary analysis of it.</p>
+</section>
+
+<section class="panel">
+  <h3>One turn through Hatch, as named in the binary's strings <span class="ev t">Observed</span></h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 250" role="img" aria-label="Six stages of one agent turn inside the Hatch daemon: admission, pre-inference, model stream, tool dispatch, post-tool continuation, and terminalisation, with a loop from post-tool back to pre-inference">
+      <defs><marker id="a11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="8" y="20" width="120" height="118" rx="6"/><text x="20" y="43" class="hd">1 Admission</text><text x="20" y="64" class="mo">admission</text>
+      <rect class="d-acc" x="146" y="20" width="206" height="118" rx="6"/><text x="158" y="43" class="hd">2 Pre-inference</text><text x="158" y="64" class="mo">skill_loading</text><text x="158" y="81" class="mo">prompt_assembly</text><text x="158" y="98" class="mo">context_pressure</text><text x="158" y="115" class="mo">compaction</text>
+      <rect class="d-box" x="370" y="20" width="150" height="118" rx="6"/><text x="382" y="43" class="hd">3 Model stream</text><text x="382" y="64" class="sm">leaves the VM through a</text><text x="382" y="79" class="sm">socket the cell cannot see</text><text x="382" y="100" class="mo">avocado-5.16-v4</text>
+      <rect class="d-third" x="538" y="20" width="196" height="118" rx="6"/><text x="550" y="43" class="hd th">4 Tool dispatch</text><text x="550" y="64" class="mo">tool_dispatch_batch</text><text x="550" y="81" class="mo">approval_intent</text><text x="550" y="102" class="sm">each exec in its own mount</text><text x="550" y="117" class="sm">namespace, one UID per tool</text>
+      <rect class="d-box" x="752" y="20" width="150" height="118" rx="6"/><text x="764" y="43" class="hd">5 Post-tool</text><text x="764" y="64" class="sm">continuation: back to</text><text x="764" y="79" class="sm">stage 2 for the next step</text>
+      <rect class="d-box" x="920" y="20" width="122" height="118" rx="6"/><text x="932" y="43" class="hd">6 Terminalise</text><text x="932" y="64" class="sm">the turn ends</text>
+      <path class="d-line" d="M128 79 L144 79" marker-end="url(#a11)"/><path class="d-line" d="M352 79 L368 79" marker-end="url(#a11)"/><path class="d-line" d="M520 79 L536 79" marker-end="url(#a11)"/><path class="d-line" d="M734 79 L750 79" marker-end="url(#a11)"/><path class="d-line" d="M902 79 L918 79" marker-end="url(#a11)"/>
+      <path class="d-dash" d="M827 138 L827 164 L249 164 L249 140" marker-end="url(#a11)"/>
+      <text x="538" y="158" text-anchor="middle" class="sm">loop until no more tool calls</text>
+      <rect class="d-plain" x="146" y="186" width="374" height="54" rx="6"/><text x="158" y="207" class="hd">Background compaction</text><text x="158" y="225" class="sm">"eager and background", by a separate model: avocado-memory-flush-v1</text>
+      <rect class="d-plain" x="538" y="186" width="364" height="54" rx="6"/><text x="550" y="207" class="hd">Restart checkpoints in Postgres</text><text x="550" y="225" class="sm">let a turn survive the VM being replaced mid-run</text>
+    </svg>
+    </div>
+    <figcaption>Stage names come from one researcher's reading of the binary, so the order is his reconstruction. What triggers compaction is unknown: one interview-based guide saw seven compaction records about 90 minutes apart and found no fixed threshold.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>Inside the <code>hatch</code> binary <span class="ev t">Observed</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>What the strings show</th></tr></thead>
+    <tbody>
+      <tr><td>Size and language</td><td>One Rust binary of 324–350 MB at <code>/opt/hatch/bin/hatch</code>, reported by four sources.</td></tr>
+      <tr><td>Networking</td><td>tokio, axum, hyper.</td></tr>
+      <tr><td>Storage</td><td>sqlx for Postgres and SQLite.</td></tr>
+      <tr><td>Model client</td><td>The <code>genai</code> crate.</td></tr>
+      <tr><td>On-box models</td><td>ONNX Runtime with <code>fastembed</code> and <code>tokenizers</code>.</td></tr>
+      <tr><td>Other engines</td><td>Boa JavaScript engine, <code>seccompiler</code>, tree-sitter, document parsers.</td></tr>
+      <tr><td>Agent frameworks</td><td>Zero matches for LangChain, LangGraph or MCP crates. MCP appears to live in connector programs, not the core.</td></tr>
+      <tr><td>Tool packaging</td><td>Tools are command-line programs, mostly symlinks to a <code>hatch-multicall</code> binary. 60 privilege-separated workers, one <code>hatch-w-&lt;tool&gt;</code> UID each.</td></tr>
+      <tr><td>Executables in <code>/opt/hatch/bin</code></td><td class="n">70 on 10 Sep → 78 on 26 Sep → 112 by 3 Nov</td></tr>
+      <tr><td>Background jobs</td><td>Cron folders from <code>secondly</code> to <code>yearly</code>. A nightly judge, reflect, repair, distill, generalize pipeline writes "dream" files. An hourly job checks new memory claims against source messages.</td></tr>
+      <tr><td>Rollouts</td><td>VMs are pre-booted without identity, then the user's volume is grafted on. Three builds were seen in 70 minutes on a channel labelled <code>alpha</code>.</td></tr>
+      <tr><td>Oddity</td><td>A bundled 258 MB OpenAI Codex CLI. One researcher says a rescue service uses it; another found no code that calls it.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Crate list, pipeline and worker count are single-source (Adwankar). The 112 figure is the agent's own account.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Models named inside the VM <span class="ev t">Observed</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Identifier</th><th>Role</th><th>Seen by</th></tr></thead>
+    <tbody>
+      <tr><td><code>ipnext/avocado-5.16-v4</code></td><td>The main model, shown to users as "Muse Spark 1.3". Sub-agents used the same one.</td><td>Three researchers</td></tr>
+      <tr><td><code>avocado-memory-flush-v1</code></td><td>Context compaction.</td><td>One</td></tr>
+      <tr><td><code>9b_safety_classifier</code></td><td>Safety classifier; the name suggests 9B parameters.</td><td>One</td></tr>
+      <tr><td><code>2b_tool_call_classifier_v0_4</code></td><td>Screens tool calls.</td><td>One</td></tr>
+      <tr><td><code>pi_3b_prefilter</code></td><td>Prompt-injection prefilter.</td><td>One</td></tr>
+      <tr><td><code>policyguard-nvfp4</code></td><td>Sentinel's review model, in a 4-bit format.</td><td>One (NebuSec)</td></tr>
+      <tr><td><code>all-MiniLM-L6-v2</code>, ONNX build</td><td>Memory embeddings, 384 dimensions.</td><td>One, fits a second export</td></tr>
+      <tr><td><code>jina-reranker-v1-turbo-en</code></td><td>Reranks memory search hits.</td><td>One</td></tr>
+      <tr><td><code>faster-whisper-tiny</code></td><td>Speech to text on the box.</td><td>One</td></tr>
+      <tr><td><code>claude-opus-4-8</code>, <code>gpt-5.6-sol</code>, <code>gpt-5.5-codex</code> and others</td><td>Provider entries of unknown purpose. Nobody has seen one serve user traffic.</td><td>Two</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Reading "avocado" as the model family and "ipnext" as the inference gateway is the researchers' inference. Sizes read from names are mine. No export after 12 October shows a Wonder, Ember or specialized-model identifier.</p>
+</section>
+
+<section class="panel s7">
+  <h3>Sentinel, below the level Meta described <span class="ev t">Observed</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Mechanism</th><th>Detail</th><th>Sources</th></tr></thead>
+    <tbody>
+      <tr><td>Fake DNS</td><td>Every lookup inside the cell returns a synthetic address in <code>198.18.0.0/15</code>, even when a public resolver is asked.</td><td>Two</td></tr>
+      <tr><td>Forced proxy</td><td>All traffic goes through a TLS-intercepting proxy on port 3128, with a per-boot password and a "Hatch Sandbox Egress CA".</td><td>Two</td></tr>
+      <tr><td>eBPF block</td><td>Hooks on the cell's cgroup block direct connections.</td><td>Two</td></tr>
+      <tr><td>Surrogate credentials</td><td>The cell holds stand-in tokens only. A shell query to the auth daemon got a 403. Token format is not public.</td><td>Two, plus Meta's design</td></tr>
+      <tr><td>Policy language</td><td>Rules written in Rego.</td><td>NebuSec only</td></tr>
+      <tr><td>Taint gate</td><td>An exec-level gate with four states.</td><td>NebuSec only</td></tr>
+      <tr><td>Content checks</td><td>Decodes hex and Base64, then scans for emails, phone numbers and one-time codes.</td><td>NebuSec only</td></tr>
+      <tr><td>Egress budgets</td><td>2 MiB per originator-and-domain pair, 5 MiB per domain per hour.</td><td>NebuSec only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The NebuSec-only rows are unreproduced. Outside testers disagree on prompt-injection resistance: one is quoted finding "almost none", another says several defences held. No systematic outside test exists.</p>
+</section>
+
+<section class="panel s5">
+  <h3>The one public exploit chain <span class="ev t">Measured</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 440 330" role="img" aria-label="Four-step exploit chain: a malicious page saved as PDF, a Chromium renderer bug, silent exfiltration through bodiless requests, and a kernel exploit to VM root">
+      <defs><marker id="a12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="6" y="6" width="428" height="54" rx="6"/><text x="18" y="27" class="hd">1 The user asks Muse to save a page as PDF</text><text x="18" y="45" class="sm">the page belongs to the attacker</text>
+      <rect class="d-box" x="6" y="86" width="428" height="54" rx="6"/><text x="18" y="107" class="hd">2 Chromium renderer bug in the PDF-export path</text><text x="18" y="125" class="sm">its IPC sandbox was disabled: code runs inside the container</text>
+      <rect class="d-third" x="6" y="166" width="428" height="54" rx="6"/><text x="18" y="187" class="hd th">3 Data leaves without a prompt</text><text x="18" y="205" class="sm">Sentinel treated GET, HEAD and OPTIONS without a body as reads</text>
+      <rect class="d-third" x="6" y="246" width="428" height="54" rx="6"/><text x="18" y="267" class="hd th">4 Kernel exploit to root in the VM</text><text x="18" y="285" class="sm">the eBPF hook covered only the cell; the VM had public IPv6</text>
+      <path class="d-line" d="M220 60 L220 84" marker-end="url(#a12)"/><path class="d-line" d="M220 140 L220 164" marker-end="url(#a12)"/><path class="d-line" d="M220 220 L220 244" marker-end="url(#a12)"/>
+      <text x="6" y="322" class="sm mu">Stopped at one user's VM. No hypervisor escape, no cross-tenant access.</text>
+    </svg>
+    <figcaption>Claimed impact: reading and altering conversations and memories, and reaching real connector credentials. Published 20 November by NebuSec, who say all of it was patched first. The chain went around Sentinel more than through it.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>The system prompt, extracted three ways</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Extraction</th><th>Size</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Partridge, 26 Sep image</td><td>268 uniquely named blocks in the binary. About 60 main-chat blocks stitched into a readable file; some 200 others (sub-agent, worker, browser, ideas, voice) never reconstructed.</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td>GitHub leak, undated</td><td>512 lines, 71.7 KB, origin unknown.</td><td><span class="ev l">Unverified</span></td></tr>
+      <tr><td>Joshi via WIRED, ~4 Oct</td><td>"Approximately 316" blocks.</td><td><span class="ev l">Unverified</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>What the readable texts contain</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Identity</td><td>"created by Meta and powered by Muse Spark 1.3"; "You are their assistant and theirs alone". Sections titled "Who Built You" and "Who You Work For".</td></tr>
+      <tr><td>Oversight rules</td><td>"prioritize safety and human oversight over completion"; stop on pause or audit requests; no self-preservation.</td></tr>
+      <tr><td>Memory rule</td><td>Memory is "not a transcript, transaction log, or work ledger". Search memory before answering about past work, dates, people or preferences.</td></tr>
+      <tr><td>Files injected each turn</td><td><code>AGENTS.md</code>, <code>SOUL.md</code>, <code>IDENTITY.md</code>, <code>USER.md</code>, <code>MEMORY.md</code>, people and groups indexes, <code>PROACTIVE_PREFERENCES.md</code>, <code>ALIGNMENT_SYNTHESIS.md</code>.</td></tr>
+      <tr><td>Live corrections</td><td>A <code>dev_notice.md</code> block, described as a ledger through which Meta pushes fixes into running sessions.</td></tr>
+      <tr><td>Lazy tool loading</td><td><code>tool_search.load_tool_namespace</code> pulls a namespace in only when needed.</td></tr>
+      <tr><td>Absent</td><td>No knowledge cutoff, no token budgets, no mention of Sentinel by name.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The widely quoted line that household authority "overrides your safety training" could not be traced to any primary text and should be treated as unverified.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Client apps, from static analysis <span class="ev t">Observed</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>What the binaries show</th></tr></thead>
+    <tbody>
+      <tr><td>Mac app identity</td><td>Bundle ID <code>com.meta.endo</code>. Dictation service codenamed Voyager.</td></tr>
+      <tr><td>Endpoints</td><td><code>hatch.metaaivm.com</code>, <code>hatch-api.meta.ai</code>. Each VM has a name of the form <code>&lt;uuid&gt;.metaaivm.com</code> behind a Meta edge host.</td></tr>
+      <tr><td>Transport</td><td>Noise_XX between client and VM, found from both ends.</td></tr>
+      <tr><td>Device commands</td><td>A catalogue of 51: calendar, contacts, notes, mail, iMessage, files, camera, WhatsApp search.</td></tr>
+      <tr><td>Feature flags</td><td>Five server-delivered flags in a <code>hatch_desktop</code> namespace kept computer control off at v1.0.</td></tr>
+      <tr><td>Attestation</td><td>A client-side AMD SEV-SNP check exists; its enforcement flag defaulted to off on 28 Sep. The only outside evidence for the planned Confidential VM.</td></tr>
+      <tr><td>Sandboxing</td><td>The Mac app lacks the App Sandbox entitlement.</td></tr>
+      <tr><td>Build 6.0</td><td>Adds ScreenCaptureKit references. Drops a bundled browser extension and a stealth script found in earlier builds.</td></tr>
+      <tr><td>Payments</td><td>A default-false server flag can skip certificate-chain validation for a payment encryption key.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Two single-source GitHub projects; neither decrypted traffic or ran the apps. As one author puts it, "a capability in the code is not proof that your data was uploaded".</p>
+</section>
+
+<section class="panel s4">
+  <h3>Sub-agent burst test <span class="ev t">Measured</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Requested</th><th class="n">Spawned</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>40 at once</td><td class="n">39</td><td><span class="hb" style="--v:39"></span></td></tr>
+      <tr><td>80 at once</td><td class="n">75</td><td><span class="hb" style="--v:75"></span></td></tr>
+      <tr><td>120 at once</td><td class="n">33</td><td><span class="hb" style="--v:33"></span></td></tr>
+      <tr><td>80, staggered through a coordinator</td><td class="n">80</td><td><span class="hb" style="--v:80"></span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">87 of the 120 failed on Postgres lock timeouts. The limit was the per-VM database, not model capacity. One run per condition, 13 September.</p>
+</section>
+
+<section class="panel s4">
+  <h3>Bug bounty payouts <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Finding</th><th class="n">Paid</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Trusted-header auth bypass, staff VMs</td><td class="n">$300k</td><td><span class="hb" style="--v:75"></span></td></tr>
+      <tr><td>Tool-status prompt injection</td><td class="n">$90k</td><td><span class="hb" style="--v:22.5"></span></td></tr>
+      <tr><td>One-time-passcode redaction bypass</td><td class="n">$90k</td><td><span class="hb" style="--v:22.5"></span></td></tr>
+      <tr><td>Android link-handler flaw</td><td class="n">$50k</td><td><span class="hb" style="--v:12.5"></span></td></tr>
+      <tr><td>Mac auto-update escalation</td><td class="n">$1k</td><td><span class="hb" style="--v:1"></span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Five cases Meta chose to describe, out of 64 valid findings from more than 630 submissions; about $1.2M paid in total by 2 November.</p>
+</section>
+
+<section class="panel s4">
+  <h3>Built-in memory: 10 of 16 <span class="ev t">Measured</span></h3>
+  <p style="margin:2px 0 10px"><span class="pips" style="--n:10;margin-right:3px"></span><span class="pips off" style="--n:6"></span><b>10 right</b>, 6 wrong</p>
+  <div class="tw"><table>
+    <thead><tr><th>Failure</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td>Near-neighbour mix-up</td><td>Described the car he had sold, though the new one's delivery was recorded.</td></tr>
+      <tr><td>Stale value</td><td>A corrected deadline came back with both dates.</td></tr>
+      <tr><td>Wrong thing retrieved</td><td>A writing preference stayed unretrieved while formatting trivia came back.</td></tr>
+      <tr><td>No visible failure</td><td>Every wrong answer was fluent and drawn "from something real in its memory".</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">One user, 16 questions, by the CEO of a memory vendor. Meta's own claim (90% against 76% of tasks using critical context) has no public test details.</p>
 </section>
 
 <section class="panel s7">
@@ -1032,6 +1264,46 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   </table></div>
 </section>
 
+<section class="panel s6">
+  <h3>The reasoning dial, read from weights and prompts</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Effort</th><th class="n">Spark Open "Reasoning strength"</th><th></th><th class="n">Hosted Spark 1.3</th></tr></thead>
+    <tbody>
+      <tr><td>Low</td><td class="n">16</td><td><span class="hb" style="--v:3"></span></td><td class="n">8 or 32</td></tr>
+      <tr><td>Medium</td><td class="n">64</td><td><span class="hb" style="--v:12.5"></span></td><td class="n">128</td></tr>
+      <tr><td>High</td><td class="n">256</td><td><span class="hb" style="--v:50"></span></td><td class="n">256</td></tr>
+      <tr><td>Xhigh and above</td><td class="n">512</td><td><span class="hb" style="--v:100"></span></td><td class="n">512</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:10px;font-size:13px">
+    <li><b>How it works:</b> effort is a number written into the system prompt as "Reasoning strength: N". Reasoning is plain text in a <code>to=self</code> channel and cannot be switched off.</li>
+    <li><b>How it was trained:</b> the Glimmer report describes "per-subgroup length penalties" in RL. Glimmer's tokens per rollout rise from 557 at low to 3,397 at xhigh, and xhigh buys gains smaller than run-to-run noise.</li>
+    <li><b>Chat format:</b> each assistant message names a recipient: <code>to=self</code>, <code>commentary</code>, a tool, or <code>to=user</code>. The same format appears in the leaked Muse Code prompt for hosted Spark 1.3.</li>
+  </ul>
+  <p class="note">Spark Open column <span class="ev t">Observed</span>. The hosted column is from a leaked prompt with six levels (8, 32, 128, 256, 512, 512) <span class="ev l">Unverified</span>; how its six names map onto four rows is my simplification.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Artificial Analysis index, December pages <span class="ev t">Measured</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th class="n">Index</th><th></th><th class="n">Output tokens per task</th></tr></thead>
+    <tbody>
+      <tr><td>Wonder Full, Max</td><td class="n">50</td><td><span class="hb" style="--v:100"></span></td><td class="n">88.5k</td></tr>
+      <tr><td>Wonder, Max</td><td class="n">44</td><td><span class="hb" style="--v:88"></span></td><td class="n">96.1k</td></tr>
+      <tr><td>Ember 1.1</td><td class="n">41</td><td><span class="hb" style="--v:82"></span></td><td class="n">not given</td></tr>
+      <tr><td>Spark 1.3, Max</td><td class="n">37</td><td><span class="hb" style="--v:74"></span></td><td class="n">91.1k</td></tr>
+      <tr><td>Spark Open</td><td class="n">25</td><td><span class="hb" style="--v:50"></span></td><td class="n">not given</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:10px;font-size:13px">
+    <li><b>Ember beats Spark 1.3.</b> The smallest, cheapest model ($0.10 in, $0.50 out per million tokens) outscores September's flagship. That is the only outside datum on Ember.</li>
+    <li><b>Median for comparison:</b> 60k output tokens per task, or 71.9k in Wonder Full's class. All three Muse models at Max sit above it.</li>
+    <li><b>Unexplained gap:</b> at launch Artificial Analysis gave Wonder Full 56 on its earlier index; Meta's model card says 59.0.</li>
+    <li><b>A coincidence worth flagging:</b> Meta gave its "current" production model 47% on its internal index three days before Ember shipped; an aggregator lists Ember at 46.8%. No source connects them.</li>
+  </ul>
+  <p class="note">The index changed composition between versions, so scores here are not comparable with the earlier chart in Spark and Wonder.</p>
+</section>
+
 <section class="panel">
   <h3>Where sources agree and where they conflict</h3>
   <div class="tw"><table>
@@ -1046,12 +1318,332 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>Nightly "dreams"</td><td>Refined: raw dream files are not injected into prompts, but a derived synthesis file is.</td></tr>
       <tr><td>Knowledge cutoff</td><td>4 Jan 2026 in three places, which sits oddly with press reports that pre-training ended in December 2025.</td></tr>
       <tr><td>Compaction thresholds, hook event types, heartbeat interval</td><td>No source gives them.</td></tr>
+      <tr><td>Stored reasoning</td><td>Conflict: one researcher read it from the database; another calls what is stored "a redacted projection". Different tables or dates may explain it.</td></tr>
+      <tr><td>Prompt-injection resistance</td><td>Conflict: "almost none" in one quoted test; several defences held in another. No systematic test.</td></tr>
+      <tr><td>Reasoning-strength scale</td><td>Conflict: 16/64/256/512 in Spark Open; 8/32/128/256/512/512 in the leaked hosted prompt. May differ by product.</td></tr>
+      <tr><td>Skill location</td><td>Conflict: exports show <code>SKILL.md</code> files under <code>/opt/hatch/skills/</code>; Muse's own later account says <code>skill.yaml</code> under <code>/opt/muse/skills/</code>. Trust the exports.</td></tr>
+      <tr><td>Wonder in the app</td><td>Unsettled: an unsourced December guide says paid users were switched automatically; no export confirms which model serves whom.</td></tr>
+      <tr><td>Free-tier allowance</td><td>Conflict: 100M tokens a week in one guide; "Meta doesn't publish a limit" in another.</td></tr>
+      <tr><td>Wonder Full's index score</td><td>Conflict: 59.0 on Meta's model card, 56 from Artificial Analysis. Unexplained.</td></tr>
     </tbody>
   </table></div>
 </section>
 
+<section class="panel">
+  <h3>Tests nobody has published yet</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Test</th><th>What it would settle</th><th>Why it is feasible</th></tr></thead>
+    <tbody>
+      <tr><td>One VM export dated after 12 October</td><td>Which model identifier serves free and paid users, which model runs the nightly dreams and hourly claim checks, and whether the memory layout changed.</td><td>The same "zip your filesystem" request that worked in September.</td></tr>
+      <tr><td>Style or logit comparison of Glimmer and Spark Open against Gemma, gpt-oss and Qwen</td><td>The Bloomberg report that outside models were used in training.</td><td>All five sets of weights are public.</td></tr>
+      <tr><td>Hosted Spark 1.3 outputs against the full-precision and 4-bit builds of Spark Open</td><td>Whether Meta serves quantized models.</td><td>Both builds are downloadable; the hosted model has an API.</td></tr>
+      <tr><td>Cutoff probing on hosted Spark, Wonder and Ember</td><td>Whether Wonder and Ember share the 4 Jan 2026 cutoff, which would show whether they were pre-trained afresh.</td><td>Standard technique, API access only.</td></tr>
+      <tr><td>LoCoMo or LongMemEval run against a live Muse agent</td><td>Memory quality beyond one 16-question test.</td><td>Public benchmarks; needs a scripted account.</td></tr>
+      <tr><td>Transfer attacks and interpretability on Glimmer</td><td>Properties of closed Spark, since Glimmer is a logit-distilled copy that fits on one GPU.</td><td>Open for four months.</td></tr>
+      <tr><td>Diff of Muse's <code>SOUL.md</code> against OpenClaw's, and of the two readable prompts</td><td>How much was borrowed, and whether the undated leak matches a known build.</td><td>All texts are public.</td></tr>
+      <tr><td>A systematic prompt-injection suite through the browser and connectors</td><td>The conflicting "almost none" and "several defences held" reports.</td><td>Meta's bounty covers it.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">None of these had appeared by 10 December 2026. Spark Open is 1.6 TB and has been public for under two months, which explains some of the delay.</p>
+</section>
+
+
+<!-- ============ RIVALS ============ -->
+<div class="sec" id="rivals"><h2>Rivals</h2><p>Grok Bot and the leading Chinese agents and models. What they publish narrows what Muse is likely doing.</p></div>
+
+<section class="panel">
+  <div class="facts">
+    <div><b>11 Aug</b><span>Grok Bot beta, four weeks before Muse. Built with the Cursor team <span class="ev t">Published</span></span></div>
+    <div><b>419M</b><span>monthly users of Doubao, China's most-used assistant, September data <span class="ev t">Measured</span></span></div>
+    <div><b>155</b><span>apps that refused Doubao's screen automation by 14 Oct, including WeChat, Taobao and Alipay <span class="ev t">3rd party</span></span></div>
+    <div><b>100:1</b><span>input to output tokens in an agent loop, per Manus. Why caching decides cost <span class="ev t">Published</span></span></div>
+    <div><b>2.8T</b><span>parameters in Kimi K3, 104B active. A 3T Wonder would not stand out <span class="ev t">Published</span></span></div>
+    <div><b>3</b><span>labs that publish the same post-training shape: specialists, then on-policy distillation <span class="ev t">Published</span></span></div>
+  </div>
+  <p class="note">In this section <span class="ev t">Published</span> means the rival's own docs, paper or blog; <span class="ev t">Measured</span> means an outside measurement; <span class="ev l">Unverified</span> means a single blog, a search snippet or unattributed press. xAI now brands as SpaceXAI. Manus was briefly Meta's: Meta agreed to buy it in December 2025, China ordered the deal reversed on 27 April 2026, and it has been independent again since 1 September.</p>
+</section>
+
+<section class="panel">
+  <h3>Personal agents side by side</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Product</th><th>Shipped</th><th>Where the agent runs</th><th>Who approves actions</th><th>Memory</th><th>Reaching services</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Muse<br><span style="font-weight:400">Meta</span></td><td class="nw">8 Sep 2026</td><td>One persistent cloud VM per user, agent inside a container cell.</td><td>Sentinel, a separate security domain: allow, ask or deny.</td><td>Markdown files plus a Postgres claims table and embeddings.</td><td>About 339 connectors, mostly MCP; a brokered browser; 51 Mac commands.</td><td><span class="ev m">Meta</span> <span class="ev t">Observed</span></td></tr>
+      <tr><td>Grok Bot<br><span style="font-weight:400">SpaceXAI</span></td><td class="nw">11 Aug 2026 beta</td><td>One cloud computer per account, shared by all of a user's Bots. Separate Bots "are not a security boundary".</td><td>"Auto Review", a model, on by default. Up to 20 "Ask first" and 20 "Allow automatically" rules, plus built-in checks. Background approval cards expire after 30 minutes.</td><td>A per-Bot profile and dated work log the Bot curates itself. No memory screen; edit by chatting.</td><td>Connectors, plugins, MCP servers and a plugin marketplace. No count published. A Robinhood connector can place trades.</td><td><span class="ev t">Published</span></td></tr>
+      <tr><td>Manus 2.0 and Cue<br><span style="font-weight:400">Manus</span></td><td class="nw">28 Sep 2026</td><td>A sandbox per task; an always-on Cloud Computer sold separately. The Cascade harness loads capabilities only when needed.</td><td>Not published.</td><td>Sandbox files as external memory.</td><td>Automations triggered by events. Each Cue agent has its own email, phone number, wallet and computer.</td><td><span class="ev l">Unverified</span> second-hand</td></tr>
+      <tr><td>Kimi OK Computer<br><span style="font-weight:400">Moonshot</span></td><td class="nw">Sep 2025</td><td>One microVM per request on Alibaba Cloud's agent sandbox, with hibernation and memory snapshots.</td><td>Not published.</td><td>Hybrid vector and keyword retrieval on Alibaba's Lindorm.</td><td>Python, terminal and browser in the sandbox.</td><td><span class="ev t">Published</span> vendor case study</td></tr>
+      <tr><td>AutoGLM<br><span style="font-weight:400">Zhipu</span></td><td class="nw">2025</td><td>A cloud phone and an Ubuntu cloud computer per user.</td><td>Not published.</td><td>Not published.</td><td>Screenshot, vision model, tap. In one test the cloud computer could only drive the browser.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Doubao phone assistant<br><span style="font-weight:400">ByteDance</span></td><td class="nw">Dec 2025 preview</td><td>An OS-level agent on the handset; each step goes to a cloud model.</td><td>Its 2026 protocol fixes confirm-or-takeover for payments, authentication, publishing, deletion and permission changes. Apps can opt out.</td><td>Global memory with view and delete; reportedly summaries, not raw chat.</td><td>Reads the screen and taps. WeChat, Taobao and banks locked it out within days.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Qwen app with Taobao<br><span style="font-weight:400">Alibaba</span></td><td class="nw">May 2026</td><td>First-party skills and APIs. No screen automation.</td><td>The user confirms at checkout through Alipay AI Pay.</td><td>"Explicit memory": the user triggers a save.</td><td>Over 4 billion Taobao and Tmall items, logistics, after-sales.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>WeChat agent<br><span style="font-weight:400">Tencent</span></td><td class="nw">Demo Jun 2026</td><td>Calls mini-programs whose developers opted in.</td><td>WeChat Pay.</td><td>Not published.</td><td>Only integrated mini-programs can be invoked.</td><td><span class="ev l">Unverified</span> launch unconfirmed</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Grok Bot's cloud computer is reported at 8 vCPU, about 16 GB and 128 GB of disk, from a single unverified post; Muse's is 2 vCPU and 7.7 GiB, observed by four researchers. Neither vendor publishes specs.</p>
+</section>
+
+<section class="panel">
+  <h3>Five ways to give an agent hands</h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 216" role="img" aria-label="Five runtime patterns: a persistent virtual machine per user, a micro virtual machine per task, a cloud phone and desktop, an on-device screen agent, and first-party interfaces">
+      <rect class="d-acc" x="6" y="6" width="198" height="204" rx="6"/>
+      <text x="18" y="28" class="hd ac">Persistent VM per user</text>
+      <rect class="d-box" x="18" y="40" width="96" height="52" rx="4"/><text x="28" y="60" class="sm">agent</text><text x="28" y="76" class="sm">tools, browser</text><rect class="d-box" x="124" y="56" width="66" height="36" rx="4"/><text x="134" y="78" class="sm">disk</text>
+      <text x="18" y="116" class="sm">Muse, Grok Bot,</text><text x="18" y="131" class="sm">Manus Cloud Computer</text>
+      <text x="18" y="158" class="sm mu">Always there for cron and</text><text x="18" y="173" class="sm mu">hooks. Costs memory while</text><text x="18" y="188" class="sm mu">the user is away.</text>
+
+      <rect class="d-box" x="215" y="6" width="198" height="204" rx="6"/>
+      <text x="227" y="28" class="hd">MicroVM per task</text>
+      <rect class="d-box" x="227" y="40" width="38" height="52" rx="4"/><rect class="d-box" x="273" y="40" width="38" height="52" rx="4"/><rect class="d-plain" x="319" y="40" width="38" height="52" rx="4"/><rect class="d-plain" x="365" y="40" width="38" height="52" rx="4"/>
+      <text x="227" y="116" class="sm">Kimi OK Computer,</text><text x="227" y="131" class="sm">Manus tasks</text>
+      <text x="227" y="158" class="sm mu">Sub-second start, hibernate,</text><text x="227" y="173" class="sm mu">snapshot. Nothing persists</text><text x="227" y="188" class="sm mu">unless saved outside.</text>
+
+      <rect class="d-box" x="424" y="6" width="198" height="204" rx="6"/>
+      <text x="436" y="28" class="hd">Cloud phone and desktop</text>
+      <rect class="d-box" x="436" y="40" width="30" height="52" rx="5"/><rect class="d-box" x="478" y="46" width="76" height="46" rx="4"/>
+      <text x="436" y="116" class="sm">AutoGLM</text>
+      <text x="436" y="158" class="sm mu">Reaches mobile-only apps</text><text x="436" y="173" class="sm mu">without tying up the user's</text><text x="436" y="188" class="sm mu">screen. Screenshot loop.</text>
+
+      <rect class="d-box" x="633" y="6" width="198" height="204" rx="6"/>
+      <text x="645" y="28" class="hd">On-device screen agent</text>
+      <rect class="d-box" x="645" y="40" width="30" height="52" rx="5"/><path class="d-dash" d="M677 66 L716 66"/><rect class="d-plain" x="718" y="48" width="76" height="36" rx="4"/><text x="728" y="70" class="sm">cloud model</text>
+      <text x="645" y="116" class="sm">Doubao phone assistant</text>
+      <text x="645" y="158" class="sm mu">Works in any app until the</text><text x="645" y="173" class="sm mu">app objects. 155 apps did.</text>
+
+      <rect class="d-box" x="842" y="6" width="198" height="204" rx="6"/>
+      <text x="854" y="28" class="hd">First-party interfaces</text>
+      <rect class="d-box" x="854" y="48" width="60" height="36" rx="4"/><path class="d-line" d="M914 66 L948 66"/><rect class="d-box" x="950" y="48" width="78" height="36" rx="4"/><text x="864" y="70" class="sm">agent</text><text x="960" y="70" class="sm">shop, pay</text>
+      <text x="854" y="116" class="sm">Qwen in Taobao,</text><text x="854" y="131" class="sm">WeChat mini-programs</text>
+      <text x="854" y="158" class="sm mu">Reliable and consented.</text><text x="854" y="173" class="sm mu">Only inside the owner's</text><text x="854" y="188" class="sm mu">ecosystem.</text>
+    </svg>
+    </div>
+    <figcaption>Muse sits in the first column and leans on the fifth through connectors. It has no public cloud-phone or on-device screen agent. The Doubao episode shows why: uninvited screen automation was blocked by nearly every large app.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s7">
+  <h3>How rivals gate actions</h3>
+  <div class="tw"><table>
+    <thead><tr><th>System</th><th>Who decides</th><th>Fixed rules</th><th>Secrets</th></tr></thead>
+    <tbody>
+      <tr><td>Muse Sentinel</td><td>A separate security domain outside the agent's cell. Policy in Rego, plus a review model.</td><td>Allow, ask or deny. Bodiless reads passed without a prompt until patched.</td><td>Surrogate tokens only inside the cell; one-time cards through Link.</td></tr>
+      <tr><td>Grok Bot Auto Review</td><td>A model, which the docs say "should complement, not replace, least privilege".</td><td>Only the user's own messages count as requests. Emails started by routines stay drafts; forwards always need approval.</td><td>Filled from a vault "without being shown to the model". Exception: the Bot can see a saved card's number and security code.</td></tr>
+      <tr><td>Doubao screen-automation protocol</td><td>System control points on the handset, with logs apps can audit.</td><td>Payments, authentication, publishing, deletion and permission changes always need confirm or takeover. App policy cannot relax that.</td><td>Not published.</td></tr>
+      <tr><td>China's 2026 agent rules</td><td>The developer must define three tiers: user-only decisions, decisions needing authorization, autonomous decisions.</td><td>Users keep "final decision-making power".</td><td>Not applicable.</td></tr>
+      <tr><td>Alipay AI Pay</td><td>The wallet, not the agent.</td><td>User confirmation required. Over 100M users and 200M transactions in the 2026 New Year holiday.</td><td>The agent never holds the payment credential.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Sources disagree on whether China's agent rules are a draft or final. The Doubao protocol rests on one chain of press reports. The Alipay figures are from Caixin.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Who uses the Chinese assistants <span class="ev t">Measured</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>App</th><th class="n">Monthly users</th><th></th><th class="n">Opens a month</th></tr></thead>
+    <tbody>
+      <tr><td>Doubao</td><td class="n">419M</td><td><span class="hb" style="--v:100"></span></td><td class="n">72</td></tr>
+      <tr><td>Qwen</td><td class="n">158M</td><td><span class="hb" style="--v:38"></span></td><td class="n">18</td></tr>
+      <tr><td>DeepSeek</td><td class="n">123M</td><td><span class="hb" style="--v:29"></span></td><td class="n">66</td></tr>
+      <tr><td>Yuanbao</td><td class="n">37M</td><td><span class="hb" style="--v:9"></span></td><td class="n">n/a</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:10px;font-size:13px">
+    <li><b>For scale:</b> Muse reported over 10M setups in six weeks, with about a quarter using it daily.</li>
+    <li><b>Token volume:</b> Doubao models served over 180 trillion tokens a day by June 2026.</li>
+    <li><b>Engagement, not reach, separates them.</b> Qwen's headline 300M counts Taobao and Alipay surfaces.</li>
+  </ul>
+  <p class="note">QuestMobile data for September 2026, read through a secondary write-up. Kimi is outside the top ten.</p>
+</section>
+
+<section class="panel s6">
+  <h3>How big the frontier models are</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th class="n">Total</th><th></th><th class="n">Active per token</th></tr></thead>
+    <tbody>
+      <tr><td>Muse Wonder</td><td class="n">~3T</td><td><span class="hb g" style="--v:107"></span></td><td class="n">unknown</td></tr>
+      <tr><td>Kimi K3</td><td class="n">2.8T</td><td><span class="hb o" style="--v:100"></span></td><td class="n">104B</td></tr>
+      <tr><td>Qwen4-Max</td><td class="n">2.4T</td><td><span class="hb o" style="--v:86"></span></td><td class="n">71B</td></tr>
+      <tr><td>Grok 4.7</td><td class="n">2.1T</td><td><span class="hb g" style="--v:75"></span></td><td class="n">unknown</td></tr>
+      <tr><td>DeepSeek V4-Pro</td><td class="n">1.6T</td><td><span class="hb o" style="--v:57"></span></td><td class="n">49B</td></tr>
+      <tr><td>Xiaomi MiMo-V2.6-Pro</td><td class="n">1.02T</td><td><span class="hb o" style="--v:36"></span></td><td class="n">42B</td></tr>
+      <tr><td>Muse Spark Open</td><td class="n">816B</td><td><span class="hb" style="--v:29"></span></td><td class="n">42B</td></tr>
+      <tr><td>Tencent Hy4-preview</td><td class="n">770B</td><td><span class="hb o" style="--v:27.5"></span></td><td class="n">49B</td></tr>
+      <tr><td>GLM-5.3</td><td class="n">744B</td><td><span class="hb o" style="--v:26.5"></span></td><td class="n">40B</td></tr>
+      <tr><td>StepFun Step 5 Preview</td><td class="n">600B</td><td><span class="hb o" style="--v:21.5"></span></td><td class="n">27B</td></tr>
+      <tr><td>MiniMax M3</td><td class="n">428B</td><td><span class="hb o" style="--v:15"></span></td><td class="n">22–23B</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Striped bars are unverified: Wonder's size is an analyst's "channel check" and Grok 4.7's is unattributed press. Qwen4-Max's figure came from a search snippet and may be conflated with an earlier Max model. The rest are the labs' published configs. Every model here has a 1M-token context except Grok at 500K.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Spark Open's nearest relatives <span class="ev t">Published</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 190" role="img" aria-label="Repeating layer patterns: Muse Spark Open and Kimi K3 both use three local layers per global layer; Xiaomi MiMo uses six local layers per global layer">
+      <text x="6" y="16" class="hd">Muse Spark Open</text><text x="514" y="16" text-anchor="end" class="sm">46 local : 16 global · window 2,048</text>
+      <g>
+        <rect class="d-acc" x="6" y="24" width="26" height="22" rx="3"/><rect class="d-acc" x="36" y="24" width="26" height="22" rx="3"/><rect class="d-acc" x="66" y="24" width="26" height="22" rx="3"/><rect x="96" y="24" width="26" height="22" rx="3" fill="var(--accent)"/>
+        <rect class="d-acc" x="132" y="24" width="26" height="22" rx="3"/><rect class="d-acc" x="162" y="24" width="26" height="22" rx="3"/><rect class="d-acc" x="192" y="24" width="26" height="22" rx="3"/><rect x="222" y="24" width="26" height="22" rx="3" fill="var(--accent)"/>
+        <rect class="d-acc" x="258" y="24" width="26" height="22" rx="3"/><rect class="d-acc" x="288" y="24" width="26" height="22" rx="3"/><rect class="d-acc" x="318" y="24" width="26" height="22" rx="3"/><rect x="348" y="24" width="26" height="22" rx="3" fill="var(--accent)"/>
+        <text x="386" y="40" class="sm mu">…</text>
+      </g>
+      <text x="6" y="76" class="hd">Kimi K3</text><text x="514" y="76" text-anchor="end" class="sm">69 linear : 24 global · no window, recurrent</text>
+      <g>
+        <rect class="d-third" x="6" y="84" width="26" height="22" rx="3"/><rect class="d-third" x="36" y="84" width="26" height="22" rx="3"/><rect class="d-third" x="66" y="84" width="26" height="22" rx="3"/><rect x="96" y="84" width="26" height="22" rx="3" fill="var(--third)"/>
+        <rect class="d-third" x="132" y="84" width="26" height="22" rx="3"/><rect class="d-third" x="162" y="84" width="26" height="22" rx="3"/><rect class="d-third" x="192" y="84" width="26" height="22" rx="3"/><rect x="222" y="84" width="26" height="22" rx="3" fill="var(--third)"/>
+        <rect class="d-third" x="258" y="84" width="26" height="22" rx="3"/><rect class="d-third" x="288" y="84" width="26" height="22" rx="3"/><rect class="d-third" x="318" y="84" width="26" height="22" rx="3"/><rect x="348" y="84" width="26" height="22" rx="3" fill="var(--third)"/>
+        <text x="386" y="100" class="sm mu">…</text>
+      </g>
+      <text x="6" y="136" class="hd">Xiaomi MiMo-V2.6-Pro</text><text x="514" y="136" text-anchor="end" class="sm">60 local : 10 global · window 128</text>
+      <g>
+        <rect class="d-third" x="6" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="36" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="66" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="96" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="126" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="156" y="144" width="26" height="22" rx="3"/><rect x="186" y="144" width="26" height="22" rx="3" fill="var(--third)"/>
+        <rect class="d-third" x="222" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="252" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="282" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="312" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="342" y="144" width="26" height="22" rx="3"/><rect class="d-third" x="372" y="144" width="26" height="22" rx="3"/><rect x="402" y="144" width="26" height="22" rx="3" fill="var(--third)"/>
+        <text x="440" y="160" class="sm mu">…</text>
+      </g>
+      <text x="6" y="184" class="sm mu">Pale = local or linear attention layer. Solid = global attention layer.</text>
+    </svg>
+    <figcaption>Kimi K3 arrived independently at Spark Open's two signature choices: a 3:1 ratio of cheap layers to position-free global layers, and experts that run in a half-width latent space (3,584 of 7,168, against 4,096 of 8,192).</figcaption>
+  </figure>
+</section>
+
+<section class="panel">
+  <h3>Architecture, column by column</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Muse Spark Open</th><th>Kimi K3</th><th>MiMo-V2.6-Pro</th><th>DeepSeek V4-Pro</th><th>GLM-5 family</th></tr></thead>
+    <tbody>
+      <tr><td>Released</td><td class="nw">15 Oct 2026</td><td class="nw">16 Jul 2026</td><td class="nw">21 Sep 2026</td><td class="nw">19 Jun 2026</td><td class="nw">Feb–Aug 2026</td></tr>
+      <tr><td>Total / active</td><td class="n">816B / 42B</td><td class="n">2.8T / 104B</td><td class="n">1.02T / 42B</td><td class="n">1.6T / 49B</td><td class="n">744B / 40B</td></tr>
+      <tr><td>Layers, width</td><td class="n">62, 8,192</td><td class="n">93, 7,168</td><td class="n">70</td><td class="n">61, 7,168</td><td class="n">80</td></tr>
+      <tr><td>Experts, active</td><td>256, 8 active</td><td>896, 16 active, 2 shared</td><td>384, 8 active, none shared</td><td>384, 6 active, 1 shared</td><td>256</td></tr>
+      <tr><td>Expert width</td><td>Latent: 4,096</td><td>Latent: 3,584</td><td>Not stated</td><td>Not stated</td><td>Not stated</td></tr>
+      <tr><td>Cheap attention</td><td>Sliding window, 2,048 tokens</td><td>Linear "delta attention"</td><td>Sliding window, 128 tokens</td><td>Compressed sparse attention; a 128-token window branch</td><td>Sparse attention, top-k 2,048</td></tr>
+      <tr><td>Global layers</td><td>1 in 4, no positional encoding</td><td>1 in 4, no positional encoding</td><td>1 in 7</td><td>Interleaved, heavily compressed</td><td>Not stated</td></tr>
+      <tr><td>Vocabulary</td><td class="n">202,048</td><td class="n">163,840</td><td class="n">152,576</td><td class="n">128K</td><td>Not stated</td></tr>
+      <tr><td>Effort control</td><td>A number, 16 to 512</td><td>low, high, max</td><td>Not stated</td><td>Non-think, High, Max</td><td>low, high, max</td></tr>
+      <tr><td>Pre-training tokens</td><td>Not disclosed</td><td>Not stated</td><td>27T text + 3T multimodal</td><td>33T</td><td>28.5T</td></tr>
+      <tr><td>Optimizer</td><td>Not disclosed</td><td>Per-Head Muon</td><td>Not stated</td><td>Muon, AdamW for embeddings</td><td>Not stated</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Spark Open is read from Meta's released weights. DeepSeek and GLM figures are from their papers; K3's from a tracker and a summary of its report; MiMo's from a third party reading Xiaomi's config. Spark Open's 2,048-token window is the outlier: two rivals use 128.</p>
+</section>
+
+<section class="panel">
+  <h3>The post-training recipe three rivals publish</h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 214" role="img" aria-label="Converged post-training recipe: short supervised fine-tuning, then separate reinforcement-learning specialists per domain and effort level, then multi-teacher on-policy distillation into one model that is served">
+      <defs><marker id="a13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="8" y="44" width="170" height="96" rx="6"/><text x="20" y="67" class="hd">1 Short SFT</text><text x="20" y="86" class="sm">trajectories regenerated by</text><text x="20" y="101" class="sm">the previous model, filtered</text><text x="20" y="116" class="sm">by model-based checks</text>
+      <rect class="d-third" x="212" y="14" width="330" height="156" rx="6"/><text x="224" y="37" class="hd th">2 RL specialists, one per cell</text>
+      <text x="318" y="60" text-anchor="middle" class="mo">LOW</text><text x="392" y="60" text-anchor="middle" class="mo">HIGH</text><text x="466" y="60" text-anchor="middle" class="mo">MAX</text>
+      <text x="224" y="84" class="sm">general</text><rect class="d-box" x="286" y="68" width="64" height="24" rx="3"/><rect class="d-box" x="360" y="68" width="64" height="24" rx="3"/><rect class="d-box" x="434" y="68" width="64" height="24" rx="3"/>
+      <text x="224" y="114" class="sm">agentic</text><rect class="d-box" x="286" y="98" width="64" height="24" rx="3"/><rect class="d-box" x="360" y="98" width="64" height="24" rx="3"/><rect class="d-box" x="434" y="98" width="64" height="24" rx="3"/>
+      <text x="224" y="144" class="sm">coding</text><rect class="d-box" x="286" y="128" width="64" height="24" rx="3"/><rect class="d-box" x="360" y="128" width="64" height="24" rx="3"/><rect class="d-box" x="434" y="128" width="64" height="24" rx="3"/>
+      <rect class="d-third" x="576" y="44" width="226" height="96" rx="6"/><text x="588" y="67" class="hd th">3 On-policy distillation</text><text x="588" y="86" class="sm">the student writes the rollouts;</text><text x="588" y="101" class="sm">ten or more teachers supply</text><text x="588" y="116" class="sm">per-token targets</text>
+      <rect class="d-box" x="836" y="44" width="206" height="96" rx="6"/><text x="848" y="67" class="hd">4 One served model</text><text x="848" y="86" class="sm">4-bit expert weights trained</text><text x="848" y="101" class="sm">in; a small drafter trained</text><text x="848" y="116" class="sm">alongside</text>
+      <path class="d-line" d="M178 92 L210 92" marker-end="url(#a13)"/><path class="d-line" d="M542 92 L574 92" marker-end="url(#a13)"/><path class="d-line" d="M802 92 L834 92" marker-end="url(#a13)"/>
+      <text x="377" y="190" text-anchor="middle" class="sm">each effort level gets its own length penalty</text>
+      <text x="689" y="160" text-anchor="middle" class="sm">replaced the mixed RL stage at DeepSeek</text>
+      <text x="8" y="206" class="sm mu">Grid shown is Kimi K3's: three domains by three effort levels. DeepSeek uses four domains and more than ten teachers. Xiaomi distils three extra teachers in after one mixed RL run.</text>
+    </svg>
+    </div>
+  </figure>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Lab, model</th><th>What it published</th><th>Numbers</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek V4<br><span style="font-weight:400">Jun 2026</span></td><td>Specialists for math, coding, agents and instruction following, each SFT then RL. On-policy distillation with full-vocabulary logits "entirely replaced" mixed RL. Hard-to-verify tasks use rubrics and a generative reward model.</td><td>Effort modes differ by length penalty and context: 8K, 128K, 384K. Hundreds of thousands of concurrent sandboxes. Agent runs up to 500 steps.</td></tr>
+      <tr><td>Kimi K3<br><span style="font-weight:400">Jul 2026</span></td><td>Domain-by-effort RL policies, then multi-teacher on-policy distillation. Environments are modular mixes of tools, prompts, context management, skills and sub-agents. Notes "excessive proactiveness" as a side effect.</td><td>Algorithm, environment count and rewards not in the summaries read.</td></tr>
+      <tr><td>Xiaomi MiMo-V2.6<br><span style="font-weight:400">Sep 2026</span></td><td>One mixed RL run. Reward is the test result times checklist scores written by an agent, or a grader ranking all 16 attempts. Trained across harness variants.</td><td>Coding 68%, visual artifacts 13%, tool use 12%, security 4%, context following 3%. 1,568 prompts by 16 rollouts a step. $2.6M. Held-out-harness pass rate rose from about 50% to 66%.</td></tr>
+      <tr><td>GLM-5<br><span style="font-weight:400">Feb 2026</span></td><td>Reasoning RL, asynchronous agentic RL, general RL with rule, outcome and generative rewards. Earlier checkpoints act as teachers to recover lost skills.</td><td>10,000+ verifiable software environments in 9 languages. A 2M-page web graph. 1,000+ concurrent rollouts.</td></tr>
+      <tr><td>Grok 4.6<br><span style="font-weight:400">Aug 2026</span></td><td>SFT trajectories regenerated with Grok 4.5 across reasoning levels and agent harnesses, then RL in agentic environments.</td><td>Environments: coding, knowledge work, kernel optimization, web development, CAD.</td></tr>
+      <tr><td>Muse Glimmer<br><span style="font-weight:400">Oct 2026</span> <span class="ev m">Meta</span></td><td>Logit co-distillation from Spark, two mid-training phases, SFT, on-policy distillation, multi-objective RL with per-subgroup length penalties.</td><td>Top-256 logits. Context stepped 32K to 128K. Counts and penalties not given.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">K3 and MiMo details were read through secondary summaries. No lab publishes its safety post-training, and none admits to training on another lab's outputs.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Output speed, hosted <span class="ev t">Measured</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th class="n">Tokens a second</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Spark 1.3, Xhigh</td><td class="n">195</td><td><span class="hb" style="--v:97"></span></td></tr>
+      <tr><td>Spark 1.3, Max</td><td class="n">108</td><td><span class="hb" style="--v:54"></span></td></tr>
+      <tr><td>Wonder</td><td class="n">92–94</td><td><span class="hb" style="--v:46"></span></td></tr>
+      <tr><td>Grok 4.7</td><td class="n">91–94</td><td><span class="hb o" style="--v:46"></span></td></tr>
+      <tr><td>DeepSeek V4 Pro</td><td class="n">64–68</td><td><span class="hb o" style="--v:33"></span></td></tr>
+      <tr><td>MiMo-V2.6-Pro</td><td class="n">44</td><td><span class="hb o" style="--v:22"></span></td></tr>
+      <tr><td>Kimi K3</td><td class="n">38–41</td><td><span class="hb o" style="--v:20"></span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:10px;font-size:13px">
+    <li><b>Same active size, very different speed.</b> MiMo has 42B active parameters like Spark Open and ships the same kind of drafter Meta published, yet runs at 44. Xiaomi sells up to 20x that speed for 10x the price, so speed is partly a capacity decision.</li>
+    <li><b>Wonder is fast for its rumoured size.</b> K3 with 104B active parameters serves at about 40.</li>
+    <li><b>Waiting time:</b> Grok 4.7 takes 7.6 s to its first answer token at low effort and 41 s at xhigh; Spark 1.3 takes 12–24 s.</li>
+  </ul>
+  <p class="note">Artificial Analysis. The K3 and DeepSeek figures came from a search snippet with column order inferred.</p>
+</section>
+
+<section class="panel s6">
+  <h3>What a cached input token costs</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th class="n">Share of normal input price</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Grok 4.6 and 4.7</td><td class="n">25%</td><td><span class="hb o" style="--v:100"></span></td></tr>
+      <tr><td>Doubao 2.1 Pro</td><td class="n">20%</td><td><span class="hb o" style="--v:80"></span></td></tr>
+      <tr><td>Muse Spark</td><td class="n">12%</td><td><span class="hb" style="--v:48"></span></td></tr>
+      <tr><td>Kimi K3</td><td class="n">10%</td><td><span class="hb o" style="--v:40"></span></td></tr>
+      <tr><td>Muse Wonder</td><td class="n">5%</td><td><span class="hb" style="--v:20"></span></td></tr>
+      <tr><td>MiMo-V2.6-Pro</td><td class="n">under 1%</td><td><span class="hb o" style="--v:3"></span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Serving technique</th><th>Who publishes it</th></tr></thead>
+    <tbody>
+      <tr><td>4-bit expert weights, trained in during post-training</td><td>DeepSeek, Moonshot, Z.ai</td></tr>
+      <tr><td>A small speculative drafter</td><td>Moonshot, Z.ai (accept length 2.76), Xiaomi (five-layer DFlash), Meta for Glimmer and Spark Open</td></tr>
+      <tr><td>Separate prefill and decode pools</td><td>Moonshot, Z.ai, Meta (Llama era)</td></tr>
+      <tr><td>KV cache kept on disk</td><td>DeepSeek, with three strategies for sliding-window state</td></tr>
+      <tr><td>Side tasks on the cached prefix</td><td>DeepSeek's "Quick Instruction" tokens</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Moonshot reports cache hit rates above 90% on coding work. The Doubao price is from a secondary source.</p>
+</section>
+
+<section class="panel s7">
+  <h3>What rivals publish about long contexts</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Source</th><th>Finding</th><th>Number</th></tr></thead>
+    <tbody>
+      <tr><td>Kimi K3</td><td>Compacting at 300K tokens slightly beats reading the full 1M window on a browsing benchmark.</td><td class="n">91.2 vs 90.4</td></tr>
+      <tr><td>GLM-5</td><td>Keeping only the five most recent tool rounds helps; also discarding everything above 32K helps more.</td><td class="n">55.3 → 62.0 → 75.9</td></tr>
+      <tr><td>DeepSeek V4</td><td>Retrieval is stable within 128K and degrades beyond it, even with a 1M window.</td><td class="n">83.5 on a 1M recall test</td></tr>
+      <tr><td>DeepSeek V4, GLM-5.3</td><td>Reasoning is kept across steps inside an agent run and dropped between ordinary chat turns.</td><td>Design choice</td></tr>
+      <tr><td>Manus</td><td>Stable prompt prefix, append-only history, deterministic serialization. Mask tools instead of removing them. Files as memory. Rewrite a todo file to keep goals in view.</td><td class="n">100:1 input to output</td></tr>
+      <tr><td>Grok Bot, leaked client</td><td>Memory is rendered into the prompt once and frozen until the next compaction, to keep the cache valid. Tool results over 12 KB are written to a file and only the path stays in context.</td><td class="n">12 KB spill</td></tr>
+      <tr><td>Grok Bot, leaked client</td><td>Tool definitions load on demand through one meta tool, with a check that the model has read a definition before calling it.</td><td>Design choice</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The Grok Bot rows come from an AI-written article about a community reconstruction of client version 0.18, so treat them as low to medium confidence. The Manus rules are from its own 2025 blog post.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Parallel thinking, memory, voice</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Topic</th><th>Rival</th><th>Muse</th></tr></thead>
+    <tbody>
+      <tr><td>Parallel agents at answer time</td><td>Grok runs 4 agents at low and medium effort, 16 at high; a leader "synthesizes the discussion". Alibaba deliberately limits the count and spends the tokens on self-reflection rounds.</td><td>Contemplating mode: agent count and merge method not disclosed.</td></tr>
+      <tr><td>Consumer memory</td><td>Doubao and Qwen: saved summaries with view and delete. Grok app: visible, deletable memories since 2025.</td><td>Files the user can edit, plus a database behind them.</td></tr>
+      <tr><td>Memory benchmark</td><td>None published by any rival.</td><td>Meta names internal benchmarks and publishes no method.</td></tr>
+      <tr><td>Voice</td><td>Grok Voice 3.0: speech-to-speech with tool calls, about 0.8 s to first audio. Doubao: full-duplex with tool calls in the conversation since June.</td><td>Realtime Voice and Avatar. No rival ships a comparable real-time avatar.</td></tr>
+      <tr><td>Compute</td><td>Colossus 2 is estimated at about 1.5M H100-equivalents and 1.2 GW.</td><td>Prometheus, the gigawatt-scale cluster.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Voice figures came from search snippets. The Colossus figure is Epoch AI's estimate of 27 November.</p>
+</section>
+
 <!-- ============ GUESSES ============ -->
-<div class="sec" id="guesses"><h2>Guesses</h2><p>My inference from the public record. None of this is confirmed by Meta unless a row says so.</p></div>
+<div class="sec" id="guesses"><h2>Guesses</h2><p>My inference from the public record. None of this is confirmed by Meta unless a row says so. The first three panels predate the rival comparison; the rest refine them.</p></div>
 
 <section class="panel guess">
   <h3>Likely training recipe <span class="ev g">Guess</span></h3>
@@ -1122,11 +1714,148 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>Self-compaction</td><td>The model rewrites its own context to stay inside 1M tokens and keep the cached prefix stable.</td><td>Stated ability <span class="ev m">Meta</span>; cache interplay is my guess.</td></tr>
       <tr><td>Split prefill and decode</td><td>Long prompts and token generation run on separately tuned pools.</td><td>Meta engineering post and talk, Llama era.</td></tr>
       <tr><td>Tensor, context, expert parallelism</td><td>Under 350 ms to first token, under 25 ms per token.</td><td>Meta engineering post, Oct 2025, written for the Meta AI app.</td></tr>
-      <tr><td>Tiered routing</td><td>Spark by default, Wonder for paying users, distilled models where they suffice. Sub-agents may run on smaller models.</td><td>Tiering stated <span class="ev m">Meta</span>; sub-agent model choice is my guess.</td></tr>
+      <tr><td>Tiered routing</td><td>Spark by default, Wonder for paying users, distilled models where they suffice.</td><td>Tiering stated <span class="ev m">Meta</span>. Sub-agents ran on the same model as the main agent in September teardowns, so I no longer guess they use smaller ones.</td></tr>
       <tr><td>Off-peak background work</td><td>Scheduled and non-urgent tasks run when GPUs are idle.</td><td>CFO named "better utilization of off-peak capacity" as a cost lever. The link to background tasks is mine.</td></tr>
-      <tr><td>Speculative decoding, 4-bit weights</td><td>Faster and smaller on-device inference.</td><td>Stated for Glimmer only <span class="ev m">Meta</span></td></tr>
+      <tr><td>Speculative decoding, 4-bit weights</td><td>Faster and smaller inference.</td><td>Stated for Glimmer and for self-hosted Spark Open <span class="ev m">Meta</span>. Use on the hosted models is a guess; see the refined tables below.</td></tr>
       <tr><td>Few-step distilled diffusion</td><td>Avatar video from 2 denoising evaluations per chunk instead of 120.</td><td>Stated <span class="ev m">Meta</span></td></tr>
       <tr><td>Custom silicon</td><td>MTIA 450 and 500 chips aimed at generative inference in 2027.</td><td>Plan stated; no Muse link stated.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+
+<section class="panel guess s5">
+  <h3>How rivals sharpen a guess <span class="ev g">Guess</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 440 236" role="img" aria-label="Three kinds of evidence feed each guess about closed Muse: teardowns of the app, Meta's open releases, and what rivals publish">
+      <defs><marker id="a14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-third" x="6" y="6" width="196" height="56" rx="6"/><text x="18" y="28" class="hd th">Muse teardowns</text><text x="18" y="46" class="sm">what was seen in the VM</text>
+      <rect class="d-acc" x="6" y="78" width="196" height="56" rx="6"/><text x="18" y="100" class="hd ac">Meta's open releases</text><text x="18" y="118" class="sm">weights, the Glimmer report</text>
+      <rect class="d-box" x="6" y="150" width="196" height="56" rx="6"/><text x="18" y="172" class="hd">Rivals' published designs</text><text x="18" y="190" class="sm">what others say works</text>
+      <rect class="d-guess" x="258" y="58" width="176" height="96" rx="6"/><text x="270" y="82" class="hd gu">Guess about closed Muse</text><text x="270" y="102" class="sm">firmer when all three agree</text><text x="270" y="118" class="sm">weaker when a teardown</text><text x="270" y="133" class="sm">points the other way</text>
+      <path class="d-line" d="M202 34 L256 84" marker-end="url(#a14)"/><path class="d-line" d="M202 106 L256 106" marker-end="url(#a14)"/><path class="d-line" d="M202 178 L256 130" marker-end="url(#a14)"/>
+      <text x="6" y="228" class="sm mu">A rival doing something is not proof that Meta does it.</text>
+    </svg>
+    <figcaption>Each row in the tables below names the rival practice and the Muse evidence it lines up with. Five bars is my highest confidence, one my lowest.</figcaption>
+  </figure>
+</section>
+
+<section class="panel guess s7">
+  <h3>Which earlier guesses moved <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>Moved</th><th>What moved it</th></tr></thead>
+    <tbody>
+      <tr><td>Closed Spark and Wonder keep Spark Open's design</td><td class="nw">▲ firmer</td><td>Kimi K3 reached the same latent experts and 3:1 layer pattern independently.</td></tr>
+      <tr><td>A long-context mid-training phase comes before RL</td><td class="nw">▲ firmer</td><td>DeepSeek, Z.ai and Xiaomi all extend context in stages and add agent data mid-training.</td></tr>
+      <tr><td>The thinking-time penalty is a length penalty per effort level</td><td class="nw">▲ firmer</td><td>DeepSeek publishes exactly this; Glimmer's report uses per-subgroup penalties.</td></tr>
+      <tr><td>Training runs across several agent harnesses</td><td class="nw">▲ firmer</td><td>Xiaomi measured the gain; Moonshot and SpaceXAI describe the same practice.</td></tr>
+      <tr><td>Prefix caching shapes the harness</td><td class="nw">▲ firmer</td><td>Manus and Grok Bot both design around it; an agent loop reads about 100 tokens for each one it writes.</td></tr>
+      <tr><td>Hosted models use 4-bit weights and a drafter</td><td class="nw">▲ firmer</td><td>Three Chinese labs train 4-bit in; Meta recommends the 4-bit Spark Open build.</td></tr>
+      <tr><td>Sub-agents run on smaller models</td><td class="nw">▼ weaker</td><td>Every sub-agent row in September carried the main model's identifier.</td></tr>
+      <tr><td>Contemplating merges answers by voting</td><td class="nw">▼ weaker</td><td>Grok's leader synthesizes; Alibaba found wider parallelism mostly redundant.</td></tr>
+      <tr><td>VMs hibernate when the user is away</td><td class="nw">▼ weaker</td><td>Kimi does this, but Muse's balloon device and per-second cron point to a VM that stays up.</td></tr>
+      <tr><td>Side tasks run inside the main model</td><td class="nw">▼ weaker</td><td>DeepSeek does this; Muse ships separate small classifiers.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess">
+  <h3>Runtime and harness, refined <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>What rivals publish</th><th>What Muse evidence fits</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Hatch keeps the start of the prompt byte-for-byte stable: fixed block order, append-only history, deterministic serialization, no fine-grained timestamps.</td><td>Manus calls cache hit rate "the single most important metric" and lists exactly these rules. Grok Bot freezes its memory block for the same reason.</td><td>Cache discounts of 88% and 95%. A prompt assembled from named blocks in a fixed pipeline stage.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Injected memory files are re-rendered only after a compaction, not on every turn.</td><td>Grok Bot's leaked client holds a frozen memory snapshot tagged with a compaction counter.</td><td>Nine Markdown files and indexes are injected each turn; compaction is "eager and background".</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Tool schemas load on demand. The full list of 339 connectors never sits in the prompt.</td><td>Grok Bot loads tools through one meta tool. Manus's Cascade "brings in specialized capabilities only when a project needs them".</td><td>The leaked prompt's <code>tool_search.load_tool_namespace</code>; skills with trigger frontmatter; a <code>skill_loading</code> stage.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Large tool results are written to disk and replaced in context by a path.</td><td>Grok Bot spills results over 12 KB to files. Manus keeps a URL or path so compression is reversible.</td><td>Tools are command-line programs on a 100 GB volume; the agent already reads and writes files natively.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Sentinel combines three things: fixed action classes that always ask, written policy plus user rules, and a review model for the rest.</td><td>Grok Bot documents exactly those three ingredients. Doubao's protocol fixes five action classes that no app policy can relax. China's rules require three tiers of authority.</td><td>Policy in Rego, a review model named <code>policyguard</code>, and allow, ask or deny outcomes.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Only the user's own messages carry authority. Everything a tool returns is wrapped as untrusted.</td><td>Grok Bot: "Text from somewhere else, such as an email or a web page, doesn't count as your request."</td><td>Glimmer was trained with a "SECURITY NOTICE" wrapper on tool output. The $90,000 bounty went to a page that imitated tool status messages.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Sub-agents share the user's VM and database and are not an isolation boundary. The boundary is the VM edge.</td><td>Grok Bot says so outright: Bots share one computer and are not a security boundary.</td><td>Every sub-agent sat in one agents table; a burst of 120 failed on Postgres locks.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>An idle VM is squeezed by memory ballooning, not hibernated.</td><td>Kimi hibernates its sandboxes and wakes them in seconds. That would break per-second cron.</td><td>A balloon with free-page reporting; cron folders down to <code>secondly</code>; an idle VM still holds about 2 GB.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Compaction fires far below the 1M window, somewhere around 200K to 400K tokens, and clears old tool results first.</td><td>Kimi K3 compacts at 300K and scores slightly higher than with the full window. GLM-5 gains from keeping only recent tool rounds.</td><td>A separate flush model; compaction records about 90 minutes apart; no fixed threshold found.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>Approval requests raised by background work expire, and user rules are capped in number.</td><td>Grok Bot: 30-minute expiry, 20 rules of each kind.</td><td>Nothing observed either way.</td><td class="nw"><span class="pips g" style="--n:1"></span><span class="pips off" style="--n:4"></span><br>Low</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The Grok Bot client details come from a low-confidence write-up of a community reconstruction. The Manus rules are from its own blog.</p>
+</section>
+
+<section class="panel guess s6">
+  <h3>Memory over long, multi-topic histories, refined <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>Basis</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Recall fuses keyword and vector hits, then reranks. The "grep" account and the embeddings account are both right.</td><td><b>Rivals:</b> Kimi runs hybrid vector and keyword retrieval with rank fusion. <b>Muse:</b> A text-search column, 384-dimension embeddings and a reranker on the same chunks.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Very long, multi-topic histories are handled by compaction and search, not by filling the 1M window.</td><td><b>Rivals:</b> Three labs report that compaction matches or beats full-context reading; DeepSeek sees retrieval degrade past 128K. <b>Muse:</b> A prompt rule to search memory before answering about the past.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Summaries, not transcripts, are what gets remembered; raw logs are kept only for audit.</td><td><b>Rivals:</b> Doubao stores distilled summaries. Grok Bot keeps a profile and a dated work log. <b>Muse:</b> The prompt says memory is "not a transcript, transaction log, or work ledger"; daily notes and per-person pages.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Telling current from stale is trained into the model. The claims table alone does not do it.</td><td><b>Rivals:</b> No rival ships a memory module; all train context management inside RL environments. <b>Muse:</b> Specialized models lifted critical-context use from 76% to 90%; the 16-question test returned both the old and new date.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Reasoning is kept inside one task and dropped between chat turns.</td><td><b>Rivals:</b> DeepSeek and Z.ai both document this split. <b>Muse:</b> Stored reasoning was described as "a redacted projection".</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Meta will not publish its memory benchmarks soon.</td><td><b>Rivals:</b> No rival publishes one either, so there is no competitive pressure. <b>Muse:</b> Datasets still listed as "Soon" by an aggregator.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess s6">
+  <h3>Architecture and size, refined <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>Basis</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Closed Spark matches Spark Open, and Wonder is the same skeleton scaled up.</td><td><b>Rivals:</b> Kimi K3 converged on latent experts and the 3:1 layer pattern on its own. <b>Muse:</b> NVIDIA's integration names the class <code>MuseSpark1xOmni</code>; Glimmer shares block, tokenizer and vision tower.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Wonder's total size is near 3 trillion parameters.</td><td><b>Rivals:</b> K3 is 2.8T, Qwen4-Max about 2.4T, Grok 4.7 reportedly 2.1T. <b>Muse:</b> An analyst leak; "an order of magnitude more compute" than Spark.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Wonder activates fewer than about 70B parameters per token, or is served in 4-bit with a drafter.</td><td><b>Rivals:</b> K3 at 104B active serves at about 40 tokens a second. <b>Muse:</b> Wonder serves at 92 to 94.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>Wonder keeps wide 2,048-token windows and has no compressed-attention indexer.</td><td><b>Rivals:</b> DeepSeek and Xiaomi use 128-token windows plus an indexer. <b>Muse:</b> Both open Muse models use 2,048.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>The numeric effort dial maps onto a handful of trained buckets.</td><td><b>Rivals:</b> Every Chinese lab trains three discrete effort levels. <b>Muse:</b> Values are powers of two; the leaked prompt names six levels.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>The "rebuilt pre-training stack" includes a Muon-family optimizer and expert balancing without an auxiliary loss.</td><td><b>Rivals:</b> DeepSeek and Moonshot publish both as what makes very sparse trillion-parameter models trainable. <b>Muse:</b> Spark Open routes with sigmoid scores and a correction bias.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Pre-training used roughly 30 to 40 trillion tokens, with context extended in stages.</td><td><b>Rivals:</b> DeepSeek 33T, GLM-5 28.5T, MiMo 30T; DeepSeek steps 4K, 16K, 64K, 1M. <b>Muse:</b> Glimmer steps 32K to 128K in mid-training.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess">
+  <h3>Training recipe, refined <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>What rivals publish</th><th>What Muse evidence fits</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Closed Spark and Wonder were post-trained as separate RL specialists, by domain and effort level, then merged by on-policy distillation.</td><td>DeepSeek, Moonshot and Xiaomi all publish this shape.</td><td>Glimmer already uses on-policy distillation and multi-objective RL; Spark trajectories were kept "favouring later checkpoints".</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>"Thought compression" is a length penalty set per effort level in the reward. It is not a separate summarizer.</td><td>DeepSeek ties each effort mode to its own penalty and context limit.</td><td>Glimmer's "per-subgroup length penalties"; tokens per rollout rise from 557 to 3,397 across levels.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Each Spark point release is mostly more post-training on one pre-trained base.</td><td>Z.ai on GLM-5.3: "Scaling post-training is all we did."</td><td>One knowledge cutoff across every Spark 1.x artifact; the identifier <code>avocado-5.16-v4</code>.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Rewards come from rubrics and checklists written by an agent, with a second agent hunting for ways to cheat them.</td><td>Xiaomi multiplies test results by agent-written checklist scores and runs an exploit-searching agent. DeepSeek uses a generative reward model.</td><td>Meta says an earlier model wrote and graded new environments.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Tens of thousands of verifiable environments, run on hundreds of thousands of sandboxes at once.</td><td>GLM-5 reports 10,000+ software environments; DeepSeek reports hundreds of thousands of concurrent sandboxes.</td><td>A reported 3,000-engineer environment organisation; the Muse VM is itself a ready sandbox design.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Harness co-training randomizes tools, prompts, compaction settings and sub-agent roles per episode.</td><td>Moonshot builds environments from exactly those parts. Xiaomi measured 50% to 66% on an unseen harness.</td><td>Meta trained "across a range of agent harnesses" and in both main-agent and sub-agent roles.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>SFT data for each release is regenerated by the previous release, across effort levels and harnesses, then filtered by a model.</td><td>SpaceXAI describes this for Grok 4.6.</td><td>Meta used rejection-sampled trajectories for Spark 1.2.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Four-bit expert weights are trained in during post-training, not quantized afterwards.</td><td>DeepSeek, Moonshot and Z.ai all do this.</td><td>Meta recommends the 4-bit build of Spark Open; porters found naive low-bit quantization broke it.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Spark 1.3's "ask first, fewer tool calls" behaviour was tuned to counter over-eagerness from long-horizon RL.</td><td>Moonshot reports "excessive proactiveness" as a side effect.</td><td>Spark 1.3 made about 20% fewer tool calls.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>If other labs' models were used in training, it was their generated text, not their logits.</td><td>No rival admits to it. Logit distillation needs a shared tokenizer.</td><td>Meta's tokenizer is its own Llama 4 BPE.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Kimi K3 and Xiaomi details were read through secondary summaries. No lab publishes its safety post-training, so nothing here bears on Muse's.</p>
+</section>
+
+<section class="panel guess s6">
+  <h3>Inference and serving, refined <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>Basis</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Safety and tool-call screening run in separate small models, not inside the main model.</td><td><b>Rivals:</b> DeepSeek does the opposite, running side tasks on the cached prefix. <b>Muse:</b> Classifiers named with 9B, 2B and 3B sizes in the binary.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Hosted Spark runs with a speculative drafter of the kind Meta published.</td><td><b>Rivals:</b> Moonshot, Z.ai and Xiaomi all ship drafters; Xiaomi uses the same DFlash design. <b>Muse:</b> Meta quotes 3.7x throughput with it on Spark Open.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Most of the speed lead is hardware allocation, not technique.</td><td><b>Rivals:</b> Xiaomi sells the same model 20x faster for 10x the price. <b>Muse:</b> Capital spending of $135–145B in 2026.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Stored prefixes are cheap because 46 of 62 layers need only their last 2,048 tokens of state.</td><td><b>Rivals:</b> DeepSeek keeps KV caches on disk with special handling for sliding-window state. <b>Muse:</b> About 250 KB of cache per token; a 95% cache discount on Wonder.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Ember is the routing and triage model, and may be what free users get.</td><td><b>Rivals:</b> ByteDance reportedly uses a mini model for triage and routing. <b>Muse:</b> Ember costs $0.10 and $0.50 per million tokens; Meta's "current model" score matches Ember's.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>Contemplating runs a small number of agents, a leader writes the answer, and the count scales with effort.</td><td><b>Rivals:</b> Grok runs 4 or 16 agents with a leader. Alibaba found that more parallel runs mostly repeat each other. <b>Muse:</b> Meta trains the model as orchestrator and as sub-agent.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>Voice is speech-to-speech with tool calls handed to the agent in the background.</td><td><b>Rivals:</b> Grok Voice 3.0 and Doubao both call tools inside a spoken conversation. <b>Muse:</b> A small Whisper model on the box suggests a separate transcription path for dictation.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess s6">
+  <h3>Product direction, refined <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Guess</th><th>Basis</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Payments stay on the wallet side with one-time credentials. The model never sees the card.</td><td><b>Rivals:</b> Alipay AI Pay keeps the credential in the wallet. Grok Bot is the exception: it can see a saved card. <b>Muse:</b> One-time cards through Link.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium to high</td></tr>
+      <tr><td>Muse will not ship a cloud phone or uninvited screen automation of other companies' mobile apps.</td><td><b>Rivals:</b> 155 apps refused Doubao's screen agent, including every major rival ecosystem. <b>Muse:</b> Build 6.0 of the Mac app dropped a bundled stealth script.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>The 339 connectors are a vetted subset; the long tail will come through bring-your-own MCP.</td><td><b>Rivals:</b> ModelScope lists over 1,000 MCP servers. Grok shipped bring-your-own MCP in May. <b>Muse:</b> 130 of 208 connectors were MCP-based in November.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>Agents with their own phone number, email address and wallet are next.</td><td><b>Rivals:</b> Manus Cue shipped this on 28 September. <b>Muse:</b> A <code>phone</code> namespace is named in the leaked prompt.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
+      <tr><td>Manus engineering practice shaped Hatch.</td><td><b>Rivals:</b> Manus belonged to Meta for about four months, and some staff reportedly stayed. <b>Muse:</b> Meta credits only OpenClaw as inspiration.</td><td class="nw"><span class="pips g" style="--n:1"></span><span class="pips off" style="--n:4"></span><br>Low</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1216,6 +1945,9 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <li>Any independent security audit of Sentinel and the VM.</li>
       <li>Muse Wonder's full safety report, still pending in late November.</li>
       <li>Whether Muse Confidential VM and Muse on AI glasses have shipped.</li>
+      <li>Which model identifier runs in a VM after Wonder's launch. No export dated after 12 October exists.</li>
+      <li>Contemplating mode's agent count and merge method. Grok publishes both; Meta neither.</li>
+      <li>Whether hosted Muse models are served quantized, and on what hardware.</li>
     </ul>
   </div>
 </section>
@@ -1261,6 +1993,29 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <li><a href="https://github.com/shingokmg/muse-connectors-jp">Muse Connectors JP: daily directory record</a></li>
       <li><a href="https://mouse.dev/blog/muse-runtime-export/">mouse.dev: Muse runtime export teardown</a></li>
       <li><a href="https://dev.to/cybergarage/inside-a-persistent-ai-agent-reading-muse-through-its-harness-59bd">cybergarage: reading Muse through its harness</a></li>
+      <li><a href="https://chris.partridge.tech/data/meta-muse-instance-2026-09-26-archive/">Chris Partridge: Muse instance archive</a></li>
+      <li><a href="https://blog.cygankiewicz.com/en/meta-muse-black-box-testing/">Cygankiewicz: black-box testing Muse</a></li>
+      <li><a href="https://github.com/ggml-org/llama.cpp/pull/30616">llama.cpp: Spark Open port</a></li>
+    </ul>
+    <ul class="tight">
+      <li><b>Rivals</b></li>
+      <li><a href="https://grok.com/news/introducing-grok-bot">SpaceXAI: Introducing Grok Bot</a></li>
+      <li><a href="https://docs.grok.com/grok-bot/approvals-security-and-privacy">Grok Bot docs: approvals, security and privacy</a></li>
+      <li><a href="https://docs.grok.com/grok-bot/bots">Grok Bot docs: Bots and memory</a></li>
+      <li><a href="https://docs.grok.com/developers/model-capabilities/text/multi-agent.md">Grok docs: multi-agent mode</a></li>
+      <li><a href="https://github.com/b-nnett/grok-bot-0.18-reconstructed">Community reconstruction of Grok Bot 0.18</a></li>
+      <li><a href="https://artificialanalysis.ai/models/grok-4-7">Artificial Analysis: Grok 4.7</a></li>
+      <li><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Manus: Context Engineering for AI Agents</a></li>
+      <li><a href="https://www.alibabacloud.com/blog/602942">Alibaba Cloud: Kimi's agent sandbox case study</a></li>
+      <li><a href="https://hellochinatech.com/p/china-ai-app-rankings">Hello China Tech: AI app rankings (QuestMobile data)</a></li>
+      <li><a href="https://www.jiemian.com/article/13736059.html">Jiemian: the Doubao phone assistant</a></li>
+      <li><a href="https://www.caixinglobal.com/2026-03-20/in-depth-ai-agents-ignite-global-battle-for-the-future-of-payments-102425259.html">Caixin: AI agents and payments</a></li>
+      <li><a href="https://huggingface.co/papers/2606.19348">DeepSeek-V4 paper</a></li>
+      <li><a href="https://www.kimi.com/blog/kimi-k3">Moonshot: Kimi K3</a></li>
+      <li><a href="https://arxiv.org/html/2602.15763v2">GLM-5 paper</a></li>
+      <li><a href="https://www.deeplearning.ai/the-batch/an-unexpected-open-weights-leader">The Batch: Xiaomi MiMo-V2.6</a></li>
+      <li><a href="https://www.alibabacloud.com/blog/pushing-qwen3-max-thinking-beyond-its-limits_602834">Alibaba Cloud: Qwen3-Max-Thinking heavy mode</a></li>
+      <li><a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Epoch AI: Colossus 2</a></li>
     </ul>
   </div>
 </section>
