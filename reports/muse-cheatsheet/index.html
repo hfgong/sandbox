@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meta Muse tech cheatsheet</title>
-<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
+<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, outside teardowns of the app and open weights, training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,11 +12,13 @@
 /* Layout idea: a lab reference card. Full-width panels on a 12-column grid, each one a table or a diagram,
    with one evidence chip vocabulary (Meta / 3rd party / Guess / Not disclosed) carried through every row. */
 :root {
-  --bg: #eef2f1;
+  color-scheme: light;
+  --bg: #ffffff;
+  --wash: #f4f6f7;
   --panel: #ffffff;
   --ink: #15212a;
   --muted: #56646e;
-  --line: #d3dbde;
+  --line: #cfd8dc;
   --accent: #0b6f6c;
   --accent-soft: #dcefec;
   --third: #3555ad;
@@ -28,40 +30,6 @@
   --display: "Archivo", "Arial Narrow", Arial, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0e1418;
-    --panel: #162026;
-    --ink: #e5ecef;
-    --muted: #9babb4;
-    --line: #2a3840;
-    --accent: #55c7c0;
-    --accent-soft: #123734;
-    --third: #93abf5;
-    --third-soft: #1b274a;
-    --guess: #f0aa57;
-    --guess-soft: #38290f;
-    --unknown: #98a1a8;
-    --unknown-soft: #232d33;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0e1418;
-  --panel: #162026;
-  --ink: #e5ecef;
-  --muted: #9babb4;
-  --line: #2a3840;
-  --accent: #55c7c0;
-  --accent-soft: #123734;
-  --third: #93abf5;
-  --third-soft: #1b274a;
-  --guess: #f0aa57;
-  --guess-soft: #38290f;
-  --unknown: #98a1a8;
-  --unknown-soft: #232d33;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 56px; }
@@ -88,6 +56,7 @@ h1 { font: 800 clamp(30px, 4.4vw, 50px)/1.02 var(--display); font-stretch: 78%; 
 .ev.m { background: var(--accent); color: var(--panel); border: 1px solid var(--accent); }
 .ev.t { background: var(--third-soft); color: var(--third); border: 1px solid var(--third); }
 .ev.g { background: var(--guess-soft); color: var(--guess); border: 1px dashed var(--guess); }
+.ev.l { background: var(--panel); color: var(--unknown); border: 1px dashed var(--unknown); }
 .ev.u { background: var(--unknown-soft); color: var(--unknown); border: 1px solid var(--unknown); }
 
 /* nav */
@@ -135,7 +104,7 @@ svg.dg { display: block; width: 100%; height: auto; color: var(--ink); font-fami
 svg.dg.fixed { min-width: 820px; }
 figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; max-width: 95ch; }
 .d-box { fill: var(--panel); stroke: currentColor; stroke-width: 1.2; }
-.d-plain { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.d-plain { fill: var(--wash); stroke: var(--line); stroke-width: 1.2; }
 .d-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
 .d-third { fill: var(--third-soft); stroke: var(--third); stroke-width: 1.3; }
 .d-guess { fill: var(--guess-soft); stroke: var(--guess); stroke-width: 1.3; stroke-dasharray: 5 4; }
@@ -187,7 +156,8 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   <div class="legend" aria-label="Evidence legend">
     <b>Evidence</b>
     <span class="item"><span class="ev m">Meta</span> Meta's own posts, papers, model cards, earnings call</span>
-    <span class="item"><span class="ev t">3rd party</span> press, reviewers, independent testers</span>
+    <span class="item"><span class="ev t">3rd party</span> press, reviewers, testers; also <span class="ev t">Observed</span> and <span class="ev t">Measured</span></span>
+    <span class="item"><span class="ev l">Unverified</span> leaks and second-hand claims</span>
     <span class="item"><span class="ev g">Guess</span> my inference, not confirmed anywhere</span>
     <span class="item"><span class="ev u">Not disclosed</span> Meta has not said</span>
   </div>
@@ -202,6 +172,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <li><a href="#memory">Active Memory</a></li>
     <li><a href="#models">Spark + Wonder</a></li>
     <li><a href="#help">How models help</a></li>
+    <li><a href="#teardowns">Outside teardowns</a></li>
     <li><a href="#guesses">Guesses: data, recipe, inference</a></li>
     <li><a href="#infra">Infrastructure</a></li>
     <li><a href="#unknowns">Unknowns</a></li>
@@ -640,9 +611,9 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td><code>memory/</code> dated notes</td><td>Daily notes written during conversations.</td></tr>
       <tr><td><code>memory/bank/</code></td><td>Derived memory, each item cited back to source lines.</td></tr>
       <tr><td><code>memory/people/</code> <code>groups/</code></td><td>Relationship indexes.</td></tr>
-      <tr><td><code>dreams/</code></td><td>Nightly reflection notes. Not injected into prompts.</td></tr>
+      <tr><td><code>dreams/</code></td><td>Nightly reflection notes. The raw files are not injected into prompts; a derived synthesis file is.</td></tr>
       <tr><td><code>agents/</code></td><td>Raw session and sub-agent transcripts.</td></tr>
-      <tr><td>Postgres store</td><td>Chunks, 384-dimension embeddings, and a claims table with evidence, confidence and status.</td></tr>
+      <tr><td>Postgres store</td><td>Chunks, 384-dimension embeddings (all-MiniLM-L6-v2, with a Jina reranker), and a claims table with evidence, confidence and status.</td></tr>
     </tbody>
   </table></div>
   <p class="note">From independent workspace exports in September and November, partly based on Muse describing itself. Meta has confirmed only that memory is kept as files such as MEMORY.md. The layout may have changed since Wonder.</p>
@@ -685,7 +656,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <path class="d-line" d="M165 310 L181 310" marker-end="url(#a8)"/><path class="d-line" d="M338 310 L354 310" marker-end="url(#a8)"/><path class="d-line" d="M511 310 L527 310" marker-end="url(#a8)"/><path class="d-line" d="M684 310 L700 310" marker-end="url(#a8)"/><path class="d-line" d="M857 310 L873 310" marker-end="url(#a8)"/>
     </svg>
     </div>
-    <figcaption>Teal boxes are behaviours Meta has stated. Blue boxes come from third-party teardowns. The always-loaded sheet and the working context are already in the prompt, so only the three stores on the right are searched. A nightly reflection pass also writes notes that are never injected.</figcaption>
+    <figcaption>Teal boxes are behaviours Meta has stated. Blue boxes come from third-party teardowns. The always-loaded sheet and the working context are already in the prompt, so only the three stores on the right are searched. A nightly reflection pass also writes notes; only a derived synthesis of them is injected.</figcaption>
   </figure>
 </section>
 
@@ -696,7 +667,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <tbody>
       <tr><td>Topics interleave in one thread</td><td>Retrieval is keyed by topic, person and time, not by position in the chat. Side chats split contexts; notes carry topic and entity tags so a search can filter.</td><td>Side chats and people indexes are reported. Tagging is my guess.</td></tr>
       <tr><td>History outgrows 1M tokens</td><td>Rolling compaction. Old turns become a summary that keeps pointers (file paths, claim IDs), so detail can be fetched again on demand instead of staying loaded.</td><td>Meta: "compact while keeping critical steps". Pointers are my guess; MSL's Context Language Models paper treats context as an editable file.</td></tr>
-      <tr><td>Finding one detail from months ago</td><td>An agentic loop, not one-shot retrieval: the model writes several queries, vector search recalls candidates, it opens the source lines, then searches again if the answer is thin.</td><td>Three memory functions and a 384-dim index are reported. 384 dimensions suggests a small, cheap sentence encoder.</td></tr>
+      <tr><td>Finding one detail from months ago</td><td>An agentic loop, not one-shot retrieval: the model writes several queries, vector search recalls candidates, it opens the source lines, then searches again if the answer is thin.</td><td>Three memory functions and a 384-dim index are reported. One teardown names the encoder: all-MiniLM-L6-v2, a small sentence model, plus a reranker.</td></tr>
       <tr><td>Facts change over time</td><td>Each claim has a date and a supersedes link. The retriever returns the newest link in the chain and the model is trained to trust it.</td><td>Supersedes field reported; current-versus-stale training stated by Meta.</td></tr>
       <tr><td>Temporary versus permanent</td><td>Classified at write time. "In Paris this week" goes to a dated note and ages out. "Vegetarian" is promoted to MEMORY.md.</td><td>Training target stated by Meta. The routing rule is my guess.</td></tr>
       <tr><td>False memories</td><td>A background job checks each new claim against the quoted source message before promoting it; memory_explain exposes provenance.</td><td>Hourly verification reported by one teardown.</td></tr>
@@ -880,6 +851,205 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   </table></div>
 </section>
 
+<!-- ============ TEARDOWNS ============ -->
+<div class="sec" id="teardowns"><h2>Outside teardowns</h2><p>What independent researchers found by opening up the app, the VM and the open weights.</p></div>
+
+<section class="panel">
+  <h3>Who looked, how, and what they found</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Who</th><th>Date</th><th>Method</th><th>Main finding</th><th>Reliability</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://rohanadwankar.github.io/posts/sandbox2.html">Rohan Adwankar</a></td><td class="nw">10 Sep</td><td>Shell and <code>strings</code> inside his own VM</td><td>VM specs, disk layout, the <code>hatch</code> binary, 194 Postgres tables, the embedding encoder. The deepest runtime teardown.</td><td><span class="ev t">Observed</span> specs corroborated</td></tr>
+      <tr><td><a href="https://blog.cygankiewicz.com/en/meta-muse-black-box-testing/">Cygankiewicz</a></td><td class="nw">13 Sep</td><td>Black-box load tests</td><td>A burst of 120 sub-agent spawns failed 72.5% of the time with database lock timeouts. Depth-2 spawning worked.</td><td><span class="ev t">Measured</span> single source</td></tr>
+      <tr><td>Patrick Wardle</td><td class="nw">21 Sep</td><td>Mac client analysis</td><td>A macOS zero-day through an undocumented dictation setting. Meta hotfixed it within a day. No CVE.</td><td><span class="ev t">Observed</span> fixed by Meta</td></tr>
+      <tr><td><a href="https://mouse.dev/blog/muse-runtime-export/">Peter James</a>, Chris Partridge</td><td class="nw">22–27 Sep</td><td>Workspace exports and archives</td><td>Memory file layout, claims table, about 68 skills, a prompt assembled from 268 named blocks.</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td><a href="https://github.com/barkleesanders/muse-endo-teardown">barkleesanders</a>, <a href="https://github.com/mahdi-salmanzade/meta-muse-teardown">mahdi-salmanzade</a></td><td class="nw">Sep–Oct</td><td>Static analysis of the Mac app</td><td>App codename Endo. Service hostnames, a Noise_XX transport, 51 device commands, flags that kept computer use off at v1.0.</td><td><span class="ev t">Observed</span> static only</td></tr>
+      <tr><td>Karan Joshi, via WIRED</td><td class="nw">~4 Oct</td><td>Prompt and database extraction</td><td>About 316 prompt blocks, 195 tables, and provider routing entries for other labs' models.</td><td><span class="ev l">Unverified</span> read second-hand</td></tr>
+      <tr><td><a href="https://404media.co/meta-rushed-to-fix-muse-vm-escape-vulnerability-immediately-before-launch">404 Media</a></td><td class="nw">5 Oct</td><td>Anonymous internal sources</td><td>A pre-launch scramble to fix VM escape flaws.</td><td><span class="ev l">Unverified</span> leak</td></tr>
+      <tr><td><a href="https://github.com/nano-muse/nanoMuse">nanoMuse</a> (arXiv 2610.08699)</td><td class="nw">6 Oct</td><td>Open-source reimplementation</td><td>Copies the Sentinel-style gate, readable Markdown memory and a heartbeat file. Memory with provenance is still on its roadmap.</td><td><span class="ev t">Observed</span> code is public</td></tr>
+      <tr><td><a href="https://muse.ai/blog/securing-muse">Meta, "Securing Muse"</a></td><td class="nw">2 Nov</td><td>Bug bounty report</td><td>64 valid findings, about $1.2M paid. Includes a $300,000 authentication bypass on pre-release VMs and a $90,000 prompt injection that imitated tool status messages.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td><a href="https://dev.to/cybergarage/inside-a-persistent-ai-agent-reading-muse-through-its-harness-59bd">cybergarage</a></td><td class="nw">13 Nov</td><td>Asking Muse to describe its own harness</td><td>112 executables, a compactions table, differing accounts of the compaction trigger.</td><td><span class="ev u">Self-report</span></td></tr>
+      <tr><td><a href="https://nebusec.ai/research/inside-meta-muse/">NebuSec</a></td><td class="nw">20 Nov</td><td>Lab exploit chain</td><td>The only public end-to-end compromise, confined to one user's VM. Details below.</td><td><span class="ev t">Observed</span> single source, Meta silent</td></tr>
+      <tr><td><a href="https://redis.io/blog/how-i-made-muse-less-forgetful/">Rowan Trollope</a>, Redis</td><td class="nw">23 Nov</td><td>16-question memory test on his own Muse</td><td>Built-in memory answered 10 of 16 correctly.</td><td><span class="ev t">Measured</span> n=16, vendor with a stake</td></tr>
+      <tr><td><a href="https://huggingface.co/blog/meta-muse-spark-open">Hugging Face</a>, <a href="https://github.com/ggml-org/llama.cpp/pull/30616">llama.cpp</a>, <a href="https://www.sebastianraschka.com/blog/2026/muse-glimmer-30b-architecture-notes.html">Raschka</a></td><td class="nw">Aug–Oct</td><td>Reading the open weights and configs</td><td>Full architecture of Spark Open and Glimmer.</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td>Leaked agent system prompt</td><td class="nw">undated</td><td>Prompt extraction posted to GitHub</td><td>40 tool functions in 13 namespaces, memory rules.</td><td><span class="ev l">Unverified</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">No academic paper, CVE or interpretability study on Muse was found. No teardown after Wonder's launch shows which model identifier serves free or paid users.</p>
+</section>
+
+<section class="panel s6">
+  <h3>The VM, as seen from inside <span class="ev t">Observed</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 292" role="img" aria-label="The Muse VM is a Cloud Hypervisor guest with 2 virtual CPUs and 7.7 gigabytes of memory, holding a container cell and three disks, of which only the encrypted home volume persists">
+      <rect class="d-plain" x="6" y="6" width="508" height="280" rx="8"/>
+      <text x="18" y="28" class="hd">Cloud Hypervisor on KVM · 2 vCPU · 7.7 GiB</text>
+      <rect class="d-box" x="18" y="40" width="300" height="234" rx="6"/>
+      <text x="30" y="61" class="hd">Ubuntu guest</text>
+      <rect class="d-acc" x="30" y="72" width="276" height="104" rx="5"/>
+      <text x="42" y="93" class="hd ac">systemd-nspawn cell</text>
+      <text x="42" y="112" class="sm">container root maps to UID 131072</text>
+      <text x="42" y="128" class="sm">hatch daemon: 327 MB Rust binary</text>
+      <text x="42" y="144" class="sm">Postgres: 194 tables in 17 schemas</text>
+      <text x="42" y="160" class="sm">staged turn pipeline, background compaction</text>
+      <rect class="d-third" x="30" y="186" width="276" height="76" rx="5"/>
+      <text x="42" y="207" class="hd th">Sentinel side</text>
+      <text x="42" y="226" class="sm">intercepting proxy on port 3128</text>
+      <text x="42" y="242" class="sm">fake-IP DNS, eBPF hook on the cell's cgroup</text>
+      <text x="332" y="54" class="mo">DISKS</text>
+      <rect class="d-box" x="332" y="62" width="170" height="58" rx="5"/><text x="344" y="84" class="hd">/</text><text x="344" y="102" class="sm">read-only btrfs root</text>
+      <rect class="d-box" x="332" y="130" width="170" height="58" rx="5"/><text x="344" y="152" class="hd">/opt/hatch</text><text x="344" y="170" class="sm">dm-verity squashfs</text>
+      <rect class="d-acc" x="332" y="198" width="170" height="64" rx="5"/><text x="344" y="220" class="hd">/home/hatch</text><text x="344" y="238" class="sm">100 GB, LUKS2 encrypted</text><text x="344" y="253" class="sm">the only part that persists</text>
+    </svg>
+    <figcaption>The VM is replaced at every rollout, with about 40 seconds of downtime, and the home volume is re-attached. So "persistent" means the data volume, not the machine. Teardowns say Ubuntu 24.04; Meta's posts say Debian, which may describe the container image.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>Security findings</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Finding</th><th>Detail</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>NebuSec exploit chain</td><td>A Chromium bug in the PDF-export path, then silent exfiltration, then a kernel exploit to root inside the VM.</td><td>Reported patched before publication</td></tr>
+      <tr><td>Sentinel read loophole</td><td>GET, HEAD and OPTIONS requests without a body were treated as reads and could leave without a prompt.</td><td>Reported patched</td></tr>
+      <tr><td>Taint tracking coverage</td><td>The eBPF hook covered only the container's cgroup, and the VM had a public IPv6 address.</td><td>Reported patched</td></tr>
+      <tr><td>Trusted-header bypass</td><td>Authentication bypass on pre-release VMs. $300,000 bounty.</td><td>Fixed <span class="ev m">Meta</span></td></tr>
+      <tr><td>Tool-status injection</td><td>Prompt injection that imitated tool status messages. $90,000 bounty.</td><td>Fixed <span class="ev m">Meta</span></td></tr>
+      <tr><td>Mac dictation endpoint</td><td>Zero-day through an undocumented settings key.</td><td>Hotfixed in a day</td></tr>
+      <tr><td>Sub-agent burst</td><td>120 simultaneous spawns: 72.5% failed with lock timeouts.</td><td>Unknown</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Meta has not commented on the NebuSec work, and no CVEs or patch dates are public. The Cloud Security Alliance note cited earlier is a secondary analysis of it.</p>
+</section>
+
+<section class="panel s7">
+  <h3>Spark Open, read from the released weights <span class="ev t">Observed</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>What the files show</th></tr></thead>
+    <tbody>
+      <tr><td>Depth and width</td><td class="n">62 layers, hidden size 8,192</td></tr>
+      <tr><td>Experts</td><td>"Latent MoE": 256 experts per layer, 8 active per token, running in a pooled 4,096-wide space.</td></tr>
+      <tr><td>Attention pattern</td><td>Three sliding-window layers (2,048 tokens, rotary positions), then one global layer with no positional encoding. 128 query heads share 16 key-value heads.</td></tr>
+      <tr><td>Stabilizers</td><td>Gated attention, QK-norm, learned residual gates.</td></tr>
+      <tr><td>Vision and audio</td><td>A 1.8B-parameter Perception Encoder. An attention-free convolutional audio tower at 12.5 tokens per second.</td></tr>
+      <tr><td>Memory cost</td><td class="n">About 250 KB of KV cache per token</td></tr>
+      <tr><td>Tokenizer</td><td>Named "Llama 4 BPE": 200,000 base entries plus 2,048 special tokens.</td></tr>
+      <tr><td>Chat format</td><td>Harmony-style channels: <code>to=self</code> for reasoning, <code>commentary</code>, <code>to=user</code>.</td></tr>
+      <tr><td>Reasoning control</td><td>A numeric "reasoning strength" (16, 64, 256, 512). It cannot be switched off.</td></tr>
+      <tr><td>Knowledge cutoff</td><td class="n">4 Jan 2026, in the sample system prompt</td></tr>
+      <tr><td>Data sources on the card</td><td>Lists "Meta products" and "synthetic generation" among them.</td></tr>
+      <tr><td>Glimmer 30B, for contrast</td><td>Same block design but dense: 52 layers, hidden size 6,656, 32 query heads sharing 2 key-value heads.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The gated config files could not be read directly; values come from the public model card, the Transformers documentation and integration pull requests. Whether closed Spark 1.3 matches this is not confirmed. Implementers found that low-bit quantization caused output loops until the latent projections and attention gate were kept at 8 bits.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Two patterns in the weights <span class="ev t">Observed</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 420 96" role="img" aria-label="Layers repeat in groups of four: three sliding-window attention layers followed by one global attention layer">
+      <text x="10" y="14" class="sm mu">layer stack, first 16 of 62</text>
+      <g class="d-box">
+        <rect x="10" y="22" width="20" height="34" rx="3"/><rect x="34" y="22" width="20" height="34" rx="3"/><rect x="58" y="22" width="20" height="34" rx="3"/>
+        <rect x="110" y="22" width="20" height="34" rx="3"/><rect x="134" y="22" width="20" height="34" rx="3"/><rect x="158" y="22" width="20" height="34" rx="3"/>
+        <rect x="210" y="22" width="20" height="34" rx="3"/><rect x="234" y="22" width="20" height="34" rx="3"/><rect x="258" y="22" width="20" height="34" rx="3"/>
+        <rect x="310" y="22" width="20" height="34" rx="3"/><rect x="334" y="22" width="20" height="34" rx="3"/><rect x="358" y="22" width="20" height="34" rx="3"/>
+      </g>
+      <g style="fill:var(--accent);stroke:var(--accent)">
+        <rect x="82" y="22" width="20" height="34" rx="3"/><rect x="182" y="22" width="20" height="34" rx="3"/><rect x="282" y="22" width="20" height="34" rx="3"/><rect x="382" y="22" width="20" height="34" rx="3"/>
+      </g>
+      <rect class="d-box" x="10" y="72" width="12" height="12" rx="2"/><text x="28" y="83" class="sm">local window, 2,048 tokens</text>
+      <rect x="210" y="72" width="12" height="12" rx="2" style="fill:var(--accent)"/><text x="228" y="83" class="sm">global, whole context</text>
+    </svg>
+    <figcaption>Three local layers for every global one. Only a quarter of layers pay the full cost of a 1M-token context.</figcaption>
+  </figure>
+  <figure style="margin-top:14px">
+    <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="Of 256 experts in a layer, 8 are active for each token">
+      <defs><pattern id="pg" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" rx="1" fill="var(--unknown-soft)" stroke="var(--unknown)" stroke-width="0.6"/></pattern></defs>
+      <rect x="10" y="10" width="128" height="128" fill="url(#pg)"/>
+      <g style="fill:var(--accent)">
+        <rect x="27" y="19" width="6" height="6" rx="1"/><rect x="91" y="27" width="6" height="6" rx="1"/><rect x="51" y="51" width="6" height="6" rx="1"/><rect x="115" y="59" width="6" height="6" rx="1"/><rect x="19" y="83" width="6" height="6" rx="1"/><rect x="75" y="91" width="6" height="6" rx="1"/><rect x="107" y="115" width="6" height="6" rx="1"/><rect x="43" y="123" width="6" height="6" rx="1"/>
+      </g>
+      <text x="158" y="40" class="hd">256 experts per layer</text>
+      <text x="158" y="60">8 fire for each token</text>
+      <text x="158" y="92" class="sm mu">816B parameters stored,</text>
+      <text x="158" y="107" class="sm mu">42B used per token, about 5%</text>
+    </svg>
+    <figcaption>Which eight experts fire is illustrative. The counts are from the model card.</figcaption>
+  </figure>
+</section>
+
+<section class="panel">
+  <h3>The one published recipe: Muse Glimmer 30B <span class="ev m">Meta</span></h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 138" role="img" aria-label="Glimmer training recipe: pre-training by distillation from Spark logits, two-phase mid-training with growing context, supervised fine-tuning, on-policy distillation, then multi-objective reinforcement learning">
+      <defs><marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-acc" x="10" y="20" width="190" height="96" rx="6"/><text x="22" y="44" class="hd">1 Pre-train</text><text x="22" y="62" class="sm">match Spark's top-256 logits</text><text x="22" y="77" class="sm">for the first 95% of steps,</text><text x="22" y="92" class="sm">plain next-token loss after;</text><text x="22" y="107" class="sm">then average checkpoints</text>
+      <rect class="d-acc" x="222" y="20" width="190" height="96" rx="6"/><text x="234" y="44" class="hd">2 Mid-train</text><text x="234" y="62" class="sm">two phases on agent-heavy</text><text x="234" y="77" class="sm">data; context window</text><text x="234" y="92" class="sm">stepped from 32K to 128K</text>
+      <rect class="d-acc" x="434" y="20" width="190" height="96" rx="6"/><text x="446" y="44" class="hd">3 Supervised tuning</text><text x="446" y="62" class="sm">SFT on curated examples</text>
+      <rect class="d-acc" x="646" y="20" width="190" height="96" rx="6"/><text x="658" y="44" class="hd">4 On-policy distillation</text><text x="658" y="62" class="sm">the student acts on its</text><text x="658" y="77" class="sm">own outputs; Spark is</text><text x="658" y="92" class="sm">the teacher</text>
+      <rect class="d-acc" x="858" y="20" width="182" height="96" rx="6"/><text x="870" y="44" class="hd">5 Multi-objective RL</text><text x="870" y="62" class="sm">a separate length penalty</text><text x="870" y="77" class="sm">for each task subgroup</text>
+      <path class="d-line" d="M200 68 L220 68" marker-end="url(#a10)"/><path class="d-line" d="M412 68 L432 68" marker-end="url(#a10)"/><path class="d-line" d="M624 68 L644 68" marker-end="url(#a10)"/><path class="d-line" d="M836 68 L856 68" marker-end="url(#a10)"/>
+    </svg>
+    </div>
+    <figcaption>From the Glimmer technical report (arXiv 2610.24628), the only Muse training recipe Meta has written down. It also describes synthetic Docker "universes" for agent data, reports dense-versus-MoE ablations, and ships a 5-layer speculative-decoding drafter. Outside commentators extrapolate from this to closed Spark and Wonder; Meta has not confirmed that those follow the same steps.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>Measured on the hosted models <span class="ev t">Measured</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th class="n">Output speed</th><th class="n">Time to first answer token</th><th class="n">Cache discount</th></tr></thead>
+    <tbody>
+      <tr><td>Spark 1.3</td><td class="n">108 tok/s at Max, 195 at Xhigh</td><td class="n">24 s / 12 s</td><td class="n">88%</td></tr>
+      <tr><td>Wonder</td><td class="n">92–94 tok/s</td><td class="n">25 s at Max, 12 s at High</td><td class="n">95%</td></tr>
+      <tr><td>Spark Open, third-party hosts</td><td class="n">209 tok/s</td><td class="n">9 s</td><td class="n">n/a</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:10px;font-size:13px">
+    <li><b>Thought compression fades at high effort.</b> Spark 1.0 used about 58M output tokens on the Artificial Analysis index against 120–157M for peers. Spark 1.3 at Max uses 91.1k output tokens per task against a 60k median, and Wonder is also above the median.</li>
+    <li><b>Deep cache discounts</b> fit the guess that prefix caching matters for long agent loops.</li>
+    <li><b>Memory test:</b> 10 of 16 personal questions right. Failures were a near-neighbour mix-up (the sold car, not the new one), a stale value after a correction, turns never written down, and wrong answers delivered fluently.</li>
+    <li><b>Usage limits:</b> Power is reported at 500M Muse tokens a week and Maximum at 3B. The free tier is put at about 100M, with sources disagreeing on where that figure comes from.</li>
+  </ul>
+  <p class="note">Speeds and discounts from Artificial Analysis. No independent Muse score exists on public long-term-memory benchmarks such as LoCoMo or LongMemEval.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Leaks and analyst claims <span class="ev l">Unverified</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Claim</th><th>Source</th><th>Meta's response</th></tr></thead>
+    <tbody>
+      <tr><td>Spark's internal codename is Avocado. The app reported the model id <code>ipnext/avocado-5.16-v4</code> behind "Muse Spark 1.3".</td><td>Three independent teardowns, September</td><td>None. This one is observed, not leaked.</td></tr>
+      <tr><td>Avocado was trained using outputs of Gemma, gpt-oss and Qwen.</td><td>Bloomberg, 10 Dec 2025, read second-hand</td><td>No confirmation or denial found. No outside fingerprint test exists.</td></tr>
+      <tr><td>"Watermelon" used an order of magnitude more compute than Avocado.</td><td>Business Insider, quoting Alexandr Wang</td><td>Declined to comment</td></tr>
+      <tr><td>Wonder has about 3 trillion parameters, with 4–5x growth per generation.</td><td>FundaAI, unnamed channel checks</td><td>None</td></tr>
+      <tr><td>About 3,000 engineers build RL tasks and environments in-house.</td><td>SemiAnalysis, 9 Jul 2026</td><td>None</td></tr>
+      <tr><td>The harness holds routing entries for Claude, OpenAI, Azure, Kimi and Fireworks.</td><td>Karan Joshi via WIRED, read second-hand</td><td>None</td></tr>
+      <tr><td>Muse is "heavily inspired as a product by OpenClaw". Users found matching workspace file names and a near-identical SOUL.md.</td><td>Nat Friedman's own post, 22 Sep</td><td>Confirmed by Friedman: "built from scratch"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel">
+  <h3>Where sources agree and where they conflict</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Topic</th><th>Agreement or conflict</th></tr></thead>
+    <tbody>
+      <tr><td>VM specs, disk layout, proxy and DNS design</td><td>Agree across several independent teardowns.</td></tr>
+      <tr><td>Skills and tables</td><td>Agree: about 67–68 skills and 194–195 tables in September. Later exports show 57 system skills.</td></tr>
+      <tr><td>Prompt block count</td><td>Conflict: 268 in one archive, about 316 in another. Roughly 200 blocks have never been reconstructed publicly.</td></tr>
+      <tr><td>Can sub-agents spawn sub-agents?</td><td>Conflict: the leaked prompt says no; a load test ran two levels deep.</td></tr>
+      <tr><td>How memory is searched</td><td>Conflict: the Redis test describes unscored passages found "usually using grep"; an export shows a 384-dimension embeddings table, an all-MiniLM-L6-v2 encoder and a Jina reranker.</td></tr>
+      <tr><td>Kernel</td><td>Conflict: stock in one teardown, custom in another, on different dates.</td></tr>
+      <tr><td>Nightly "dreams"</td><td>Refined: raw dream files are not injected into prompts, but a derived synthesis file is.</td></tr>
+      <tr><td>Knowledge cutoff</td><td>4 Jan 2026 in three places, which sits oddly with press reports that pre-training ended in December 2025.</td></tr>
+      <tr><td>Compaction thresholds, hook event types, heartbeat interval</td><td>No source gives them.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ============ GUESSES ============ -->
 <div class="sec" id="guesses"><h2>Guesses</h2><p>My inference from the public record. None of this is confirmed by Meta unless a row says so.</p></div>
 
@@ -906,15 +1076,15 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   <div class="tw" style="margin-top:12px"><table>
     <thead><tr><th>Stage</th><th>What I think happens</th><th>Why I think so</th><th>Confidence</th></tr></thead>
     <tbody>
-      <tr><td>Architecture</td><td>Sparse mixture of experts, natively multimodal, with early fusion of image, audio and video tokens.</td><td>Spark Open has 816B total and 42B active parameters (about 5% active per token). Llama 4 was Meta's first MoE with early fusion.</td><td>Medium</td></tr>
+      <tr><td>Architecture</td><td>Closed Spark matches Spark Open: 62 layers, 256 experts with 8 active, three local attention layers per global one.</td><td>Spark Open's released weights show this design, and it is reported to share a base with Spark 1.3. Wonder is probably the same design, larger.</td><td>Medium to high</td></tr>
       <tr><td>Pre-training</td><td>Many small runs to fit a scaling law, then one large run with the best data mix and optimizer settings.</td><td>Meta says it fitted a scaling law to small models to claim 10x less compute than Llama 4 Maverick.</td><td>Medium</td></tr>
-      <tr><td>Mid-training</td><td>A long-context phase on agent transcripts, tool traces and multi-file code before any RL.</td><td>Named in the Glimmer recipe: "mid-training on longer-context agent-heavy data".</td><td>Medium</td></tr>
+      <tr><td>Mid-training</td><td>A long-context phase on agent transcripts, tool traces and multi-file code before any RL.</td><td>The Glimmer report describes two mid-training phases with context stepped from 32K to 128K.</td><td>Medium</td></tr>
       <tr><td>RL environments</td><td>Tens of thousands of sandboxed tasks: math and code with exact graders, browser and desktop tasks in mock sites, inbox and calendar simulations, shopping checkouts.</td><td>Meta reports pass@1 and pass@16 curves, harness co-training, computer use, and a 1,000-tool-call case study.</td><td>Medium</td></tr>
       <tr><td>Reward shaping</td><td>Task success, minus thinking tokens, minus tool calls, plus rubric rewards from a judge model for asking before irreversible steps and for recovering from blockers.</td><td>Thinking-time penalty is stated. The 1.3 behaviours (fewer tool calls, confirmations) look like shaped rewards.</td><td>Low to medium</td></tr>
       <tr><td>Harness diversity</td><td>The same task is run through several agent harnesses, including Muse Code and the app's Hatch, so behaviour does not overfit one tool format.</td><td>1.2 used rejection-sampled Muse Code trajectories; 1.3 trained "across a range of agent harnesses". Hatch inclusion is my guess.</td><td>Medium</td></tr>
       <tr><td>Role training</td><td>Separate episodes where the model is the orchestrator and where it is a scoped sub-agent, possibly against copies of itself.</td><td>Stated for 1.1: trained as main agent and as sub-agent.</td><td>Medium to high</td></tr>
       <tr><td>Memory training</td><td>Multi-session episodes with a simulated user whose facts change, scored on using the current fact and ignoring the stale one.</td><td>Specialized-models post: temporary against permanent information, reasoning across time, current against stale.</td><td>Medium</td></tr>
-      <tr><td>Distillation</td><td>Wonder generates trajectories and soft targets; product models learn from them, then get a short RL polish.</td><td>Glimmer recipe: logit distillation, on-policy distillation, then RL. Specialized models "trained using Muse Wonder".</td><td>Medium to high</td></tr>
+      <tr><td>Distillation</td><td>Wonder generates trajectories and soft targets; product models learn from them, then get a short RL polish.</td><td>Glimmer report: match the teacher's top-256 logits, then on-policy distillation, then RL. Specialized models "trained using Muse Wonder".</td><td>Medium to high</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -924,11 +1094,11 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   <div class="tw"><table>
     <thead><tr><th>Bucket</th><th>Likely contents</th><th>Basis</th></tr></thead>
     <tbody>
-      <tr><td>Web text and code</td><td>Public web, licensed corpora, open-source repositories.</td><td>Standard for the field. Meta says only that "data curation" improved.</td></tr>
+      <tr><td>Web text and code</td><td>Public web, licensed corpora, open-source repositories.</td><td>Standard for the field. The Spark Open card lists "Meta products" and "synthetic generation" among sources.</td></tr>
       <tr><td>Public Meta content</td><td>Public Facebook, Instagram and Threads posts, captions and Reels.</td><td>Meta's standing policy of training on public posts. Shopping mode and a search tool are grounded in this content.</td></tr>
       <tr><td>Assistant interactions</td><td>Meta AI and Muse chats where the user has not opted out. Excludes chats containing emails or Instagram DMs.</td><td>Meta's EU post describes the opt-out and that exclusion <span class="ev m">Meta</span></td></tr>
       <tr><td>Expert-written data</td><td>Physician-curated health data, and probably law, finance, math and coding experts through contractor networks.</td><td>"Over 1,000 physicians" is stated <span class="ev m">Meta</span>. The rest follows from Alexandr Wang's data-labelling background.</td></tr>
-      <tr><td>Synthetic agent tasks</td><td>Coding and computer-use environments written and graded by an earlier Muse model.</td><td>Stated for Spark 1.2 <span class="ev m">Meta</span>. Scale and non-coding domains are my guess.</td></tr>
+      <tr><td>Synthetic agent tasks</td><td>Coding and computer-use environments written and graded by an earlier Muse model.</td><td>Stated for Spark 1.2 <span class="ev m">Meta</span>. The Glimmer report describes synthetic Docker "universes". Scale is my guess.</td></tr>
       <tr><td>Agent trajectories</td><td>Successful runs kept by rejection sampling, across several harnesses.</td><td>Stated for Spark 1.2 and 1.3 <span class="ev m">Meta</span></td></tr>
       <tr><td>Screens and UI</td><td>Screenshots paired with accessibility trees, element coordinates, click targets.</td><td>The app's browser feeds an accessibility tree; a grounding tool returns points and boxes on a 0–1000 scale.</td></tr>
       <tr><td>Adversarial data</td><td>Web pages, emails and files with planted instructions; jailbreak attempts; unsafe-action scenarios.</td><td>AgentDojo attack success fell from 11.7% to 0.7%. That needs training data.</td></tr>
@@ -936,7 +1106,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>Teacher outputs</td><td>Wonder and Wonder Full reasoning traces and logits.</td><td>Stated teacher role <span class="ev m">Meta</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note">Meta has published no data composition, size or knowledge cutoff for any closed Muse model.</p>
+  <p class="note">Meta has published no data composition or size for any closed Muse model. A knowledge cutoff of 4 Jan 2026 appears in the open releases. An unverified press report says outputs of other labs' open models were used; see Outside teardowns.</p>
 </section>
 
 <section class="panel guess s6">
@@ -944,11 +1114,11 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   <div class="tw"><table>
     <thead><tr><th>Technique</th><th>What it buys</th><th>Basis</th></tr></thead>
     <tbody>
-      <tr><td>Sparse expert activation</td><td>Compute per token scales with about 5% of the weights.</td><td>Stated for Spark Open; assumed for hosted Spark.</td></tr>
+      <tr><td>Sparse expert activation</td><td>Compute per token scales with about 5% of the weights. Mostly local attention keeps 1M-token contexts affordable.</td><td>Observed in Spark Open; assumed for hosted Spark.</td></tr>
       <tr><td>Thought compression</td><td>Fewer reasoning tokens per answer.</td><td>Stated <span class="ev m">Meta</span></td></tr>
       <tr><td>Batched actions, scripts over clicks</td><td>Fewer model round trips per task.</td><td>Stated for Spark 1.1 <span class="ev m">Meta</span></td></tr>
       <tr><td>Text-first browsing</td><td>An accessibility tree costs far fewer tokens than screenshots.</td><td>Mechanism stated as a security measure; the cost benefit is my reading.</td></tr>
-      <tr><td>Prefix and KV caching</td><td>An agent loop resends a long, mostly unchanged context. Caching it avoids recomputing it at every step.</td><td>A Meta inference lead described hierarchical KV caching and session-sticky routing for Llama-era serving.</td></tr>
+      <tr><td>Prefix and KV caching</td><td>An agent loop resends a long, mostly unchanged context. Caching it avoids recomputing it at every step.</td><td>A Meta inference lead described hierarchical KV caching for Llama-era serving. Measured cache discounts of 88–95% on the API fit this.</td></tr>
       <tr><td>Self-compaction</td><td>The model rewrites its own context to stay inside 1M tokens and keep the cached prefix stable.</td><td>Stated ability <span class="ev m">Meta</span>; cache interplay is my guess.</td></tr>
       <tr><td>Split prefill and decode</td><td>Long prompts and token generation run on separately tuned pools.</td><td>Meta engineering post and talk, Llama era.</td></tr>
       <tr><td>Tensor, context, expert parallelism</td><td>Under 350 ms to first token, under 25 ms per token.</td><td>Meta engineering post, Oct 2025, written for the Meta AI app.</td></tr>
@@ -1081,6 +1251,12 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <li><a href="https://simonwillison.net/2026/Apr/8/muse-spark/">Simon Willison: Muse Spark tool teardown</a></li>
       <li><a href="https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/">TechCrunch: Meta debuts its Muse AI agent</a></li>
       <li><a href="https://artificialanalysis.ai/articles/muse-spark-everything-you-need-to-know">Artificial Analysis: Muse Spark</a></li>
+      <li><a href="https://rohanadwankar.github.io/posts/sandbox2.html">Rohan Adwankar: What's in a Muse?</a></li>
+      <li><a href="https://nebusec.ai/research/inside-meta-muse/">NebuSec: Inside Meta Muse</a></li>
+      <li><a href="https://muse.ai/blog/securing-muse">muse.ai: Securing Muse</a></li>
+      <li><a href="https://huggingface.co/blog/meta-muse-spark-open">Hugging Face: Muse Spark Open</a></li>
+      <li><a href="https://arxiv.org/abs/2610.24628">Muse Glimmer 30B technical report (arXiv 2610.24628)</a></li>
+      <li><a href="https://redis.io/blog/how-i-made-muse-less-forgetful/">Redis: memory test of Muse</a></li>
       <li><a href="https://postfa.st/blog/meta-muse-connectors-list">PostFast: Muse connectors tracker</a></li>
       <li><a href="https://github.com/shingokmg/muse-connectors-jp">Muse Connectors JP: daily directory record</a></li>
       <li><a href="https://mouse.dev/blog/muse-runtime-export/">mouse.dev: Muse runtime export teardown</a></li>
