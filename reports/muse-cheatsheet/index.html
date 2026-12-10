@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meta Muse tech cheatsheet</title>
-<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, outside teardowns and reverse engineering of the app and open weights, a comparison with Grok Bot and the leading Chinese agents and models (Doubao, Qwen, Kimi, DeepSeek, Manus, AutoGLM, MiMo, GLM), training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques, refined by what those rivals publish. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
+<meta name="claude:search" content="A one-page visual cheatsheet on Meta's Muse personal AI agent app and the Muse model family (Spark, Wonder and siblings), as of December 2026. Dense reference tables and SVG diagrams cover the secure VM runtime, Sentinel, tools and connectors, Active Memory, outside teardowns and reverse engineering of the app and open weights, a comparison with Grok Bot and the leading Chinese agents and models (Doubao, Qwen, Kimi, DeepSeek, Manus, AutoGLM, MiMo, GLM), training infrastructure, and clearly labelled guesses about training data, training recipe and inference techniques, refined by what those rivals publish. Ends with an outside proposal for a 2027 roadmap: daily-user goals, country rollout, quality targets such as order success rate, a 10x cost goal and a monetization plan. Every row is tagged as stated by Meta, third-party, guess or not disclosed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <span class="item"><span class="ev m">Meta</span> Meta's own posts, papers, model cards, earnings call</span>
     <span class="item"><span class="ev t">3rd party</span> press, reviewers, testers; also <span class="ev t">Observed</span> and <span class="ev t">Measured</span></span>
     <span class="item"><span class="ev l">Unverified</span> leaks and second-hand claims</span>
-    <span class="item"><span class="ev g">Guess</span> my inference, not confirmed anywhere</span>
+    <span class="item"><span class="ev g">Guess</span> my inference, not confirmed anywhere; <span class="ev g">Proposal</span> a target I would set, not Meta's plan</span>
     <span class="item"><span class="ev u">Not disclosed</span> Meta has not said</span>
   </div>
 </header>
@@ -179,6 +179,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <li><a href="#teardowns">Outside teardowns</a></li>
     <li><a href="#rivals">Rivals: Grok Bot + China</a></li>
     <li><a href="#guesses">Guesses: data, recipe, inference</a></li>
+    <li><a href="#roadmap">2027 roadmap (proposal)</a></li>
     <li><a href="#infra">Infrastructure</a></li>
     <li><a href="#unknowns">Unknowns</a></li>
     <li><a href="#sources">Sources</a></li>
@@ -1856,6 +1857,260 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>The 339 connectors are a vetted subset; the long tail will come through bring-your-own MCP.</td><td><b>Rivals:</b> ModelScope lists over 1,000 MCP servers. Grok shipped bring-your-own MCP in May. <b>Muse:</b> 130 of 208 connectors were MCP-based in November.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
       <tr><td>Agents with their own phone number, email address and wallet are next.</td><td><b>Rivals:</b> Manus Cue shipped this on 28 September. <b>Muse:</b> A <code>phone</code> namespace is named in the leaked prompt.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low to medium</td></tr>
       <tr><td>Manus engineering practice shaped Hatch.</td><td><b>Rivals:</b> Manus belonged to Meta for about four months, and some staff reportedly stayed. <b>Muse:</b> Meta credits only OpenClaw as inspiration.</td><td class="nw"><span class="pips g" style="--n:1"></span><span class="pips off" style="--n:4"></span><br>Low</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+
+<!-- ============ ROADMAP ============ -->
+<div class="sec" id="roadmap"><h2>2027 roadmap</h2><p>An outside proposal: the goals I would set for Muse in 2027. This is not Meta's plan.</p></div>
+
+<section class="panel">
+  <h3>The public starting point</h3>
+  <div class="facts">
+    <div><b>10M+</b><span>agents set up in the US and Canada in six weeks, as of 21 Oct <span class="ev m">Meta</span></span></div>
+    <div><b>~2.5M</b><span>daily users then, from Meta's "about 25% use it daily". Derived, not stated</span></div>
+    <div><b>31</b><span>countries live by 10 Dec: US, Canada, Singapore, the EU's 27, and the UK per press</span></div>
+    <div><b>&gt;$200</b><span>average purchase; over a quarter of weekly users shop <span class="ev m">Meta</span></span></div>
+    <div><b>&gt;10x</b><span>cost-efficiency gain Meta expects "in the next year" <span class="ev m">Meta</span></span></div>
+    <div><b>$20 / $100</b><span>Power and Maximum plans a month. Merchant-paid fees are planned <span class="ev m">Meta</span></span></div>
+  </div>
+  <p class="note">Everything below this panel is marked <span class="ev g">Proposal</span>: targets and plans I would set from the outside, built on the public facts above, the teardown findings and what rivals publish. Meta has disclosed no daily-user count, no reliability metric, no cost per user and no revenue for Muse, so every "today" figure that is not chipped as Meta or Measured is my assumption. Zuckerberg gave the reasons the rollout is staged: compute cost and connector work in each market.</p>
+</section>
+
+<section class="panel guess s5">
+  <h3>Daily users: 50M by December 2027 <span class="ev g">Proposal</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 250" role="img" aria-label="Proposed daily active users by quarter: 5 million at end of 2026, then 9, 16, 30 and 50 million through 2027">
+      <path class="d-faint" d="M40 200 L510 200"/><path class="d-faint" d="M40 140 L510 140"/><path class="d-faint" d="M40 80 L510 80"/><path class="d-faint" d="M40 20 L510 20"/>
+      <text x="34" y="204" text-anchor="end" class="sm mu">0</text><text x="34" y="144" text-anchor="end" class="sm mu">20M</text><text x="34" y="84" text-anchor="end" class="sm mu">40M</text><text x="34" y="24" text-anchor="end" class="sm mu">60M</text>
+      <rect x="62" y="185" width="56" height="15" rx="2" fill="var(--unknown)"/><text x="90" y="178" text-anchor="middle" class="hd">5M</text><text x="90" y="218" text-anchor="middle" class="sm">Q4 2026</text><text x="90" y="232" text-anchor="middle" class="sm mu">estimate</text>
+      <rect x="154" y="173" width="56" height="27" rx="2" fill="var(--guess)"/><text x="182" y="166" text-anchor="middle" class="hd">9M</text><text x="182" y="218" text-anchor="middle" class="sm">Q1</text>
+      <rect x="246" y="152" width="56" height="48" rx="2" fill="var(--guess)"/><text x="274" y="145" text-anchor="middle" class="hd">16M</text><text x="274" y="218" text-anchor="middle" class="sm">Q2</text>
+      <rect x="338" y="110" width="56" height="90" rx="2" fill="var(--guess)"/><text x="366" y="103" text-anchor="middle" class="hd">30M</text><text x="366" y="218" text-anchor="middle" class="sm">Q3</text>
+      <rect x="430" y="50" width="56" height="150" rx="2" fill="var(--guess)"/><text x="458" y="43" text-anchor="middle" class="hd">50M</text><text x="458" y="218" text-anchor="middle" class="sm">Q4 2027</text>
+    </svg>
+    <figcaption>Ten times the base in four quarters, matching the pace of Meta's own 10x cost goal: users can only grow as fast as cost per user falls. Stretch goal: 100M, if the WhatsApp-first tier lands in India and Brazil by mid-year.</figcaption>
+  </figure>
+</section>
+
+<section class="panel guess s7">
+  <h3>Growth goals <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Metric</th><th class="n">End 2026</th><th class="n">End 2027 goal</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Daily active users</td><td class="n">~5M, my estimate</td><td class="n">50M; stretch 100M</td><td>2.5M in two countries in October, before the EU, UK and Singapore. Doubao shows the ceiling for one large market: 419M monthly users.</td></tr>
+      <tr><td>Weekly active users</td><td class="n">not disclosed</td><td class="n">110M</td><td>Weekly users are the base Meta quotes for shopping.</td></tr>
+      <tr><td>Agents set up</td><td class="n">10M+ in October</td><td class="n">250M</td><td>Holds daily use at 20% of setups, a little under today's 25% as the audience broadens.</td></tr>
+      <tr><td>Countries</td><td class="n">31</td><td class="n">60+</td><td>See the rollout waves below.</td></tr>
+      <tr><td>Languages with full voice</td><td class="n">not disclosed</td><td class="n">30</td><td>Needed for Japan, Korea, India, Brazil, Indonesia and the Gulf.</td></tr>
+      <tr><td>Opens per user per month</td><td class="n">not disclosed</td><td class="n">60+</td><td>Doubao 72, DeepSeek 66, Qwen 18. Engagement, not reach, is what separates them.</td></tr>
+      <tr><td>Share of weekly users who shop</td><td class="n">over 25%</td><td class="n">30%</td><td>Already the top use case.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Region, December 2027</th><th class="n">Daily users</th><th></th><th>Product tier</th></tr></thead>
+    <tbody>
+      <tr><td>US and Canada</td><td class="n">14M</td><td><span class="hb g" style="--v:70"></span></td><td>Full agent, own VM</td></tr>
+      <tr><td>EU and UK</td><td class="n">10M</td><td><span class="hb g" style="--v:50"></span></td><td>Full agent, own VM</td></tr>
+      <tr><td>India</td><td class="n">8M</td><td><span class="hb g" style="--v:40"></span></td><td>WhatsApp-first light tier</td></tr>
+      <tr><td>Brazil, Mexico, rest of Latin America</td><td class="n">8M</td><td><span class="hb g" style="--v:40"></span></td><td>WhatsApp-first light tier</td></tr>
+      <tr><td>Japan, Korea, Singapore, Australia, New Zealand</td><td class="n">5M</td><td><span class="hb g" style="--v:25"></span></td><td>Full agent, own VM</td></tr>
+      <tr><td>Indonesia, Southeast Asia, Gulf states</td><td class="n">5M</td><td><span class="hb g" style="--v:25"></span></td><td>Mixed</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess">
+  <h3>The year on one page <span class="ev g">Proposal</span></h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 372" role="img" aria-label="Roadmap grid with five lanes (markets, product, quality, cost, revenue) across the four quarters of 2027">
+      <text x="233" y="16" text-anchor="middle" class="mo">Q1 2027</text><text x="463" y="16" text-anchor="middle" class="mo">Q2</text><text x="693" y="16" text-anchor="middle" class="mo">Q3</text><text x="923" y="16" text-anchor="middle" class="mo">Q4</text>
+      <text x="8" y="58" class="hd">Markets</text><text x="8" y="128" class="hd">Product</text><text x="8" y="198" class="hd">Quality</text><text x="8" y="268" class="hd">Cost</text><text x="8" y="338" class="hd">Revenue</text>
+
+      <rect class="d-guess" x="120" y="26" width="222" height="60" rx="5"/><text x="130" y="46" class="sm">Australia, New Zealand.</text><text x="130" y="61" class="sm">Glasses support in the US.</text>
+      <rect class="d-guess" x="350" y="26" width="222" height="60" rx="5"/><text x="360" y="46" class="sm">Japan, South Korea.</text><text x="360" y="61" class="sm">Local shops and payment partners first.</text>
+      <rect class="d-guess" x="580" y="26" width="222" height="60" rx="5"/><text x="590" y="46" class="sm">India, Brazil, Mexico, Indonesia</text><text x="590" y="61" class="sm">on a WhatsApp-first light tier,</text><text x="590" y="76" class="sm">with UPI and Pix payments.</text>
+      <rect class="d-guess" x="810" y="26" width="232" height="60" rx="5"/><text x="820" y="46" class="sm">Gulf states, rest of Latin America,</text><text x="820" y="61" class="sm">Southeast Asia. 60+ countries.</text>
+
+      <rect class="d-guess" x="120" y="96" width="222" height="60" rx="5"/><text x="130" y="116" class="sm">Confidential VM and 1Password ship.</text><text x="130" y="131" class="sm">Efficient Wonder becomes the</text><text x="130" y="146" class="sm">free default.</text>
+      <rect class="d-guess" x="350" y="96" width="222" height="60" rx="5"/><text x="360" y="116" class="sm">Checkout through merchant APIs,</text><text x="360" y="131" class="sm">not the browser, at the top 50 US</text><text x="360" y="146" class="sm">merchants. Muse email address.</text>
+      <rect class="d-guess" x="580" y="96" width="222" height="60" rx="5"/><text x="590" y="116" class="sm">Agent phone number. Household</text><text x="590" y="131" class="sm">and team Muses with shared,</text><text x="590" y="146" class="sm">permissioned memory.</text>
+      <rect class="d-guess" x="810" y="96" width="232" height="60" rx="5"/><text x="820" y="116" class="sm">Post-Wonder model in paid tiers.</text><text x="820" y="131" class="sm">Third-party skills marketplace.</text>
+
+      <rect class="d-guess" x="120" y="166" width="222" height="60" rx="5"/><text x="130" y="186" class="sm">Public reliability scorecard.</text><text x="130" y="201" class="sm">Order read-back check before pay.</text><text x="130" y="216" class="sm">Sub-agent burst failures fixed.</text>
+      <rect class="d-guess" x="350" y="166" width="222" height="60" rx="5"/><text x="360" y="186" class="sm">Memory v2: superseded facts</text><text x="360" y="201" class="sm">filtered at read time. Scores on a</text><text x="360" y="216" class="sm">public memory benchmark.</text>
+      <rect class="d-guess" x="580" y="166" width="222" height="60" rx="5"/><text x="590" y="186" class="sm">VM updates with no downtime.</text><text x="590" y="201" class="sm">Verified forgetting within 24 hours.</text>
+      <rect class="d-guess" x="810" y="166" width="232" height="60" rx="5"/><text x="820" y="186" class="sm">Independent audit of Sentinel</text><text x="820" y="201" class="sm">published. Order success at 96%.</text>
+
+      <rect class="d-guess" x="120" y="236" width="222" height="60" rx="5"/><text x="130" y="256" class="hd gu">Cost index 65</text><text x="130" y="272" class="sm">Small-model routing for easy turns.</text>
+      <rect class="d-guess" x="350" y="236" width="222" height="60" rx="5"/><text x="360" y="256" class="hd gu">40</text><text x="360" y="272" class="sm">Cache hit rate above 90%.</text><text x="360" y="287" class="sm">4-bit serving with a drafter.</text>
+      <rect class="d-guess" x="580" y="236" width="222" height="60" rx="5"/><text x="590" y="256" class="hd gu">20</text><text x="590" y="272" class="sm">Dormant VMs hibernate.</text><text x="590" y="287" class="sm">Background work moves off-peak.</text>
+      <rect class="d-guess" x="810" y="236" width="232" height="60" rx="5"/><text x="820" y="256" class="hd gu">10 or less</text><text x="820" y="272" class="sm">Custom inference chips start.</text>
+
+      <rect class="d-guess" x="120" y="306" width="222" height="60" rx="5"/><text x="130" y="326" class="sm">Regional prices, annual plans,</text><text x="130" y="341" class="sm">a lower-priced entry plan.</text>
+      <rect class="d-guess" x="350" y="306" width="222" height="60" rx="5"/><text x="360" y="326" class="sm">Merchant-paid transaction fees</text><text x="360" y="341" class="sm">go live in the US.</text>
+      <rect class="d-guess" x="580" y="306" width="222" height="60" rx="5"/><text x="590" y="326" class="sm">Muse for Business plan.</text><text x="590" y="341" class="sm">Fees extend to the EU and Japan.</text>
+      <rect class="d-guess" x="810" y="306" width="232" height="60" rx="5"/><text x="820" y="326" class="sm">Sponsored offers pilot: labelled,</text><text x="820" y="341" class="sm">opt-in, ranked separately.</text>
+    </svg>
+    </div>
+    <figcaption>Cost index: serving cost per daily user, with end of 2026 set to 100. Items Meta has already promised without a date are placed in Q1: Confidential VM, 1Password, glasses support and a more efficient Wonder. The Muse email address was announced as "soon" in September. The rest is my sequencing.</figcaption>
+  </figure>
+</section>
+
+<section class="panel guess s7">
+  <h3>Rollout waves and entry conditions <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Wave</th><th>Markets</th><th>Ready when</th><th>Why this order</th></tr></thead>
+    <tbody>
+      <tr><td>Live</td><td>US, Canada, Singapore, UK, EU</td><td>Done.</td><td>High revenue per user; English first.</td></tr>
+      <tr><td>Q1</td><td>Australia, New Zealand</td><td>20 local connectors; local card and wallet checkout.</td><td>Lowest effort: same language, similar retailers.</td></tr>
+      <tr><td>Q2</td><td>Japan, South Korea</td><td>Native voice; Rakuten-, Coupang- and LINE-class partners; local payment wallets.</td><td>High spending per user, but super-apps must consent first.</td></tr>
+      <tr><td>Q3</td><td>India, Brazil, Mexico, Indonesia</td><td>Light tier costs under 3 cents per daily user per day; UPI and Pix payments; WhatsApp Business catalogue checkout.</td><td>WhatsApp's largest markets. Volume only works after the cost cut.</td></tr>
+      <tr><td>Q4</td><td>Gulf states, rest of Latin America, Southeast Asia</td><td>Arabic and regional languages; data-residency options.</td><td>Follows the light tier once proven.</td></tr>
+      <tr><td>Not planned</td><td>China</td><td>Not applicable.</td><td>Meta's apps do not operate there.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A market opens when four things are ready: language and voice, at least 20 local connectors, a local way to pay, and regulatory sign-off. The partner names are examples of the kind needed, not reported deals.</p>
+</section>
+
+<section class="panel guess s5">
+  <h3>Two product tiers <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Full agent</th><th>Light tier</th></tr></thead>
+    <tbody>
+      <tr><td>Where</td><td>App, web, Mac, glasses, Charm</td><td>WhatsApp chat first</td></tr>
+      <tr><td>Runtime</td><td>Own persistent VM</td><td>A sandbox per task that hibernates, as Kimi does</td></tr>
+      <tr><td>Model</td><td>Efficient Wonder; Wonder on paid plans</td><td>Ember-class, escalating when needed</td></tr>
+      <tr><td>Memory</td><td>Files plus claims database</td><td>Same store, no always-on machine</td></tr>
+      <tr><td>Reaching services</td><td>Connectors plus browser</td><td>Connectors and merchant APIs only</td></tr>
+      <tr><td>Background work</td><td>Cron down to the second</td><td>Scheduled jobs at minute resolution</td></tr>
+      <tr><td>Cost goal, per daily user per day</td><td class="n">10 cents</td><td class="n">under 3 cents</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The light tier is what makes India and Brazil affordable. The lesson from Doubao's phone agent applies: reach services by consent, through connectors and merchant APIs, not by automating other companies' apps.</p>
+</section>
+
+<section class="panel guess">
+  <h3>Quality scorecard <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Metric</th><th>Definition</th><th>Today</th><th class="n">2027 goal</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Order success rate</td><td>Purchase requests that end in a confirmed order matching the request.</td><td>~78%, assumed</td><td class="n">96%</td><td>Merchant checkout APIs in place of browser checkout; read-back check; reconciliation against the receipt.</td></tr>
+      <tr><td>Wrong-order rate</td><td>Wrong item, quantity, address or price among completed orders.</td><td>~3%, assumed</td><td class="n">under 0.5%</td><td>Structured order summary approved by the user; price and address tolerances enforced by Sentinel.</td></tr>
+      <tr><td>Refund and dispute rate</td><td>Orders refunded or disputed because of an agent error.</td><td>Not disclosed</td><td class="n">under 0.3%</td><td>Link's purchase protection covers the user today; the goal is to need it less.</td></tr>
+      <tr><td>Task success rate</td><td>Tasks finished without the user stepping in to rescue them.</td><td>~70%, assumed</td><td class="n">90%</td><td>Post-Wonder model; training on real failure traces; fewer browser-only paths.</td></tr>
+      <tr><td>Unintended-action rate</td><td>Irreversible actions the user did not want.</td><td>Not disclosed</td><td class="n">under 1 in 10,000</td><td>Fixed action classes that always ask; audit of every irreversible step.</td></tr>
+      <tr><td>Approval prompts per task</td><td>How often Sentinel interrupts the user.</td><td>Not disclosed</td><td class="n">down 40%</td><td>Per-merchant and per-amount standing rules, without relaxing the fixed classes.</td></tr>
+      <tr><td>Memory recall accuracy</td><td>Personal questions answered correctly from memory.</td><td>10 of 16 <span class="ev t">Measured</span></td><td class="n">90% on a public benchmark</td><td>Filter superseded claims at read time; fused keyword and vector search; publish scores.</td></tr>
+      <tr><td>Stale-fact rate</td><td>Answers that use a value the user has since corrected.</td><td>Seen in the one public test</td><td class="n">under 2%</td><td>Same fix, plus training on changing facts.</td></tr>
+      <tr><td>Critical-context use</td><td>Tasks where the agent used the context that mattered.</td><td>90% <span class="ev m">Meta</span></td><td class="n">97%</td><td>Next round of specialized models.</td></tr>
+      <tr><td>Prompt-injection success</td><td>Attacks that make the agent act for the attacker.</td><td>0.7% on the model alone <span class="ev m">Meta</span></td><td class="n">under 0.1% end to end</td><td>Sentinel on every egress path, including reads; an independent audit.</td></tr>
+      <tr><td>Tool-call error rate</td><td>Connector and tool calls that fail.</td><td>Not disclosed</td><td class="n">under 2%</td><td>Connector health checks; automatic fallback from a broken connector to the browser.</td></tr>
+      <tr><td>Sub-agent spawn failures</td><td>Requested sub-agents that fail to start.</td><td>72.5% at 120 at once <span class="ev t">Measured</span></td><td class="n">under 1% at 200</td><td>Take spawn bookkeeping off the single per-VM database lock.</td></tr>
+      <tr><td>Availability</td><td>Share of time a user's agent can respond.</td><td>About 40 s lost per rollout <span class="ev t">Observed</span></td><td class="n">99.95%</td><td>Live migration, or draining turns before a VM swap.</td></tr>
+      <tr><td>Wait for first reply</td><td>Median time to the first answer token on a chat turn.</td><td>12–24 s at high effort <span class="ev t">Measured</span></td><td class="n">under 2 s</td><td>Route easy turns to a small model; reserve deep reasoning for tasks.</td></tr>
+      <tr><td>Voice response</td><td>Time to first audio.</td><td>Not disclosed</td><td class="n">under 0.8 s</td><td>Grok Voice 3.0 sets the bar at about 0.8 s.</td></tr>
+      <tr><td>Forgetting</td><td>Share of forget requests fully removed and verified.</td><td>"Best-effort" <span class="ev m">Meta</span></td><td class="n">100% within 24 hours</td><td>Delete derived claims, embeddings and dream files, then show the user a receipt.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Rows marked "assumed" have no public baseline; I picked plausible starting points so the goals have something to measure against. The first deliverable of the year should be measuring them and publishing the real numbers.</p>
+</section>
+
+<section class="panel guess s6">
+  <h3>Where orders fail, and the fix for each step <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th class="n">Today, assumed</th><th class="n">Goal</th><th></th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Right product found</td><td class="n">93%</td><td class="n">98.5%</td><td><span class="hb g" style="--v:55"></span></td><td>Structured catalogues from merchants; ask when two items tie.</td></tr>
+      <tr><td>Checkout completed</td><td class="n">90%</td><td class="n">99%</td><td><span class="hb g" style="--v:90"></span></td><td>Checkout APIs instead of forms, logins and captchas in a browser.</td></tr>
+      <tr><td>Payment accepted</td><td class="n">96%</td><td class="n">99.5%</td><td><span class="hb g" style="--v:35"></span></td><td>More wallets per market; retry on a second method.</td></tr>
+      <tr><td>Order matches the request</td><td class="n">97%</td><td class="n">99.5%</td><td><span class="hb g" style="--v:25"></span></td><td>Read-back of item, quantity, address and price before paying.</td></tr>
+      <tr><td>End to end</td><td class="n">78%</td><td class="n">96%</td><td></td><td>The four steps multiplied together.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Bars show the size of each step's gain. Browser checkout is the weakest link, and it is also where the one public exploit chain started. At the proposed scale this is about 36M orders a month, so each point of success rate is roughly 360,000 orders.</p>
+</section>
+
+<section class="panel guess s6">
+  <h3>Revenue passes serving cost in Q3 <span class="ev g">Proposal</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 262" role="img" aria-label="Line chart of annualized run-rates by quarter: revenue rises from 0.2 to 3.5 billion dollars while serving cost stays between 1.3 and 1.8 billion; the lines cross in the third quarter of 2027">
+      <path class="d-faint" d="M50 210 L480 210"/><path class="d-faint" d="M50 165 L480 165"/><path class="d-faint" d="M50 120 L480 120"/><path class="d-faint" d="M50 75 L480 75"/><path class="d-faint" d="M50 30 L480 30"/>
+      <text x="44" y="214" text-anchor="end" class="sm mu">$0</text><text x="44" y="169" text-anchor="end" class="sm mu">$1B</text><text x="44" y="124" text-anchor="end" class="sm mu">$2B</text><text x="44" y="79" text-anchor="end" class="sm mu">$3B</text><text x="44" y="34" text-anchor="end" class="sm mu">$4B</text>
+      <text x="50" y="230" text-anchor="middle" class="sm">Q4 2026</text><text x="157" y="230" text-anchor="middle" class="sm">Q1</text><text x="265" y="230" text-anchor="middle" class="sm">Q2</text><text x="372" y="230" text-anchor="middle" class="sm">Q3</text><text x="480" y="230" text-anchor="middle" class="sm">Q4 2027</text>
+      <path d="M50 148 L157 136 L265 131 L372 136 L480 152" fill="none" stroke="var(--unknown)" stroke-width="2"/>
+      <path d="M50 201 L157 192 L265 170 L372 125 L480 53" fill="none" stroke="var(--guess)" stroke-width="2.5"/>
+      <circle cx="50" cy="148" r="3" fill="var(--unknown)"/><circle cx="157" cy="136" r="3" fill="var(--unknown)"/><circle cx="265" cy="131" r="3" fill="var(--unknown)"/><circle cx="372" cy="136" r="3" fill="var(--unknown)"/><circle cx="480" cy="152" r="3" fill="var(--unknown)"/>
+      <circle cx="50" cy="201" r="3.5" fill="var(--guess)"/><circle cx="157" cy="192" r="3.5" fill="var(--guess)"/><circle cx="265" cy="170" r="3.5" fill="var(--guess)"/><circle cx="372" cy="125" r="3.5" fill="var(--guess)"/><circle cx="480" cy="53" r="3.5" fill="var(--guess)"/>
+      <text x="472" y="44" text-anchor="end" class="hd gu">Revenue $3.5B</text>
+      <text x="480" y="172" text-anchor="end" class="hd">Serving cost $1.3B</text>
+      <text x="60" y="140" class="sm mu">$1.4B</text><text x="60" y="196" class="sm mu">$0.2B</text>
+      <text x="50" y="252" class="sm mu">Annualized run-rates at each quarter's end.</text>
+    </svg>
+    <figcaption>Serving cost stays roughly flat because cost per user falls as fast as users grow. Without the 10x cut, 50M daily users at today's assumed 75 cents a day would cost about $13.7B a year.</figcaption>
+  </figure>
+</section>
+
+<section class="panel guess">
+  <h3>Cost goal: one tenth of today's cost per daily user <span class="ev g">Proposal</span></h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1050 262" role="img" aria-label="Waterfall of the cost index falling from 100 to 9 as six levers are applied: small-model routing, prompt caching, 4-bit serving with a drafter, fewer tokens per task, off-peak work and VM density, and custom chips">
+      <path class="d-faint" d="M20 200 L1040 200"/>
+      <rect x="36" y="40" width="100" height="160" rx="2" fill="var(--unknown)"/><text x="86" y="32" text-anchor="middle" class="hd">100</text><text x="86" y="218" text-anchor="middle" class="sm">End of 2026</text>
+      <rect class="d-guess" x="181" y="40" width="100" height="96" rx="2"/><rect x="181" y="136" width="100" height="64" rx="2" fill="var(--guess)"/><text x="231" y="128" text-anchor="middle" class="hd">40</text><text x="231" y="218" text-anchor="middle" class="sm">Small-model routing,</text><text x="231" y="233" text-anchor="middle" class="sm">distilled Wonder</text><text x="231" y="250" text-anchor="middle" class="mo">x0.40</text>
+      <rect class="d-guess" x="326" y="136" width="100" height="19" rx="2"/><rect x="326" y="155" width="100" height="45" rx="2" fill="var(--guess)"/><text x="376" y="128" text-anchor="middle" class="hd">28</text><text x="376" y="218" text-anchor="middle" class="sm">Cache hits above 90%,</text><text x="376" y="233" text-anchor="middle" class="sm">frozen prompt prefix</text><text x="376" y="250" text-anchor="middle" class="mo">x0.70</text>
+      <rect class="d-guess" x="471" y="155" width="100" height="18" rx="2"/><rect x="471" y="173" width="100" height="27" rx="2" fill="var(--guess)"/><text x="521" y="147" text-anchor="middle" class="hd">17</text><text x="521" y="218" text-anchor="middle" class="sm">4-bit weights,</text><text x="521" y="233" text-anchor="middle" class="sm">speculative drafter</text><text x="521" y="250" text-anchor="middle" class="mo">x0.60</text>
+      <rect class="d-guess" x="616" y="173" width="100" height="7" rx="2"/><rect x="616" y="180" width="100" height="20" rx="2" fill="var(--guess)"/><text x="666" y="165" text-anchor="middle" class="hd">13</text><text x="666" y="218" text-anchor="middle" class="sm">Fewer tokens per task:</text><text x="666" y="233" text-anchor="middle" class="sm">compaction, result spill</text><text x="666" y="250" text-anchor="middle" class="mo">x0.75</text>
+      <rect class="d-guess" x="761" y="180" width="100" height="4" rx="2"/><rect x="761" y="184" width="100" height="16" rx="2" fill="var(--guess)"/><text x="811" y="172" text-anchor="middle" class="hd">10</text><text x="811" y="218" text-anchor="middle" class="sm">Off-peak background work,</text><text x="811" y="233" text-anchor="middle" class="sm">dormant VMs hibernate</text><text x="811" y="250" text-anchor="middle" class="mo">x0.80</text>
+      <rect x="906" y="185.5" width="100" height="14.5" rx="2" fill="var(--guess)"/><text x="956" y="176" text-anchor="middle" class="hd">9</text><text x="956" y="218" text-anchor="middle" class="sm">Custom inference chips</text><text x="956" y="233" text-anchor="middle" class="sm">begin</text><text x="956" y="250" text-anchor="middle" class="mo">x0.90</text>
+    </svg>
+    </div>
+    <figcaption>The 10x target is Meta's; the split across levers is mine. Meta's CFO named three of them: off-peak capacity, smaller models and inference optimization. Rivals publish the rest: Manus and Grok Bot on caching, three Chinese labs on 4-bit serving, Kimi on hibernating sandboxes.</figcaption>
+  </figure>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Cost per daily user per day</th><th class="n">End 2026, assumed</th><th class="n">End 2027 goal</th><th>Main lever</th><th>Operating metric to track</th></tr></thead>
+    <tbody>
+      <tr><td>Model inference</td><td class="n">45 cents</td><td class="n">3.5 cents</td><td>Route about 70% of turns to an Ember-class model; cache; 4-bit serving.</td><td>Cache hit rate above 90%; tokens per task down 25%; share of turns on the small model.</td></tr>
+      <tr><td>VM compute and memory</td><td class="n">20 cents</td><td class="n">2 cents</td><td>Hibernate VMs of users inactive for a week with no pending jobs; shrink the idle footprint from about 2 GB.</td><td>Idle memory per setup under 0.3 GB on average; wake time under 2 s.</td></tr>
+      <tr><td>Safety models, browser, Sentinel</td><td class="n">6 cents</td><td class="n">1 cent</td><td>Smaller classifiers; fewer browser sessions as checkout moves to APIs.</td><td>Browser minutes per task.</td></tr>
+      <tr><td>Storage</td><td class="n">4 cents</td><td class="n">0.5 cents</td><td>Thin provisioning and cold tiers for the 100 GB volume.</td><td>Stored GB per setup.</td></tr>
+      <tr><td>Total</td><td class="n">75 cents</td><td class="n">7 cents</td><td>10.7x</td><td>Serving cost run-rate about $1.3B at 50M daily users.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Meta discloses no cost per user. The starting figures are my rough model: an agent loop reading about 100 tokens for each one it writes, priced well under Meta's API list prices, plus a 2-vCPU VM that holds about 2 GB while idle for every setup, of which only a fifth to a quarter are used on a given day. The 7-cent goal is a blend: about 10 cents on the full agent and under 3 on the light tier. Treat the absolute numbers as illustrative and the ratios as the goal.</p>
+</section>
+
+<section class="panel guess s7">
+  <h3>Monetization plan <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Stream</th><th>Today</th><th>2027 plan</th><th class="n">Dec 2027 run-rate</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Consumer subscriptions</td><td>Power $20, Maximum $100 <span class="ev m">Meta</span></td><td>Add an entry plan near $8, annual billing and regional prices. Bundle with Meta One Premium. Target 6M subscribers, about 5% of weekly users.</td><td class="n">$1.2B</td><td><span class="hb g" style="--v:60"></span></td></tr>
+      <tr><td>Merchant transaction fees</td><td>Planned, "paid for by businesses" <span class="ev m">Meta</span></td><td>About 2% of order value, charged to merchants on API checkouts. Target $4.6B of orders a month by December.</td><td class="n">$1.1B</td><td><span class="hb g" style="--v:55"></span></td></tr>
+      <tr><td>Muse for Business</td><td>Skills inside the consumer app <span class="ev m">Meta</span></td><td>A $30-a-month plan for small businesses: shared team agent, ad and inbox automation. Target 2M of the 500M small businesses on Meta's apps.</td><td class="n">$0.7B</td><td><span class="hb g" style="--v:35"></span></td></tr>
+      <tr><td>Sponsored offers</td><td>None. Muse data is kept out of ad systems <span class="ev m">Meta</span></td><td>Q4 pilot in shopping answers only: labelled, opt-in, ranked apart from organic results, never using VM contents.</td><td class="n">$0.3B</td><td><span class="hb g" style="--v:15"></span></td></tr>
+      <tr><td>Devices and service</td><td>Charm at $299 with 12 months of service; glasses <span class="ev m">Meta</span></td><td>Paid service after the included year; Charm bundles; Muse on glasses lifts paid plans.</td><td class="n">$0.2B</td><td><span class="hb g" style="--v:10"></span></td></tr>
+      <tr><td>Total</td><td></td><td>Against a serving cost run-rate of about $1.3B.</td><td class="n">$3.5B</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Arithmetic behind the fee line: 110M weekly users, 25% of them shopping, 1.3 orders a month, $130 average order as the mix moves beyond the US. For scale, Alipay's agent payments handled 200M transactions in one holiday week. The API and Muse Code are separate businesses and are left out.</p>
+</section>
+
+<section class="panel guess s5">
+  <h3>Risks, and what would change the plan <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Risk</th><th>Early sign</th><th>Response</th></tr></thead>
+    <tbody>
+      <tr><td>Cost falls slower than users grow</td><td>Cost index above 50 at mid-year.</td><td>Hold the Q3 wave; launch the light tier only.</td></tr>
+      <tr><td>Merchants and super-apps refuse agents</td><td>Checkout blocks; partner talks stall. 155 apps refused Doubao.</td><td>Consent-based APIs and a merchant share of the fee; no uninvited automation.</td></tr>
+      <tr><td>A public security incident</td><td>Another browser-to-VM chain, or silent data egress.</td><td>Ship the audit early; gate reads as well as writes; Confidential VM as default.</td></tr>
+      <tr><td>Sponsored offers erode trust</td><td>Shopping share of weekly users drops after the pilot.</td><td>Keep it opt-in, or drop it and rely on merchant fees.</td></tr>
+      <tr><td>Regulation of agents</td><td>EU or national rules on agent authority and payments.</td><td>Fixed confirmation tiers already match where China's rules landed.</td></tr>
+      <tr><td>Memory errors at scale</td><td>Stale-fact rate above 5% once measured.</td><td>Prioritize memory v2 over new surfaces.</td></tr>
+      <tr><td>Rivals bundle agents free</td><td>Grok Bot or a Chinese agent launches in a target market first.</td><td>Lean on WhatsApp distribution and local connectors.</td></tr>
     </tbody>
   </table></div>
 </section>
