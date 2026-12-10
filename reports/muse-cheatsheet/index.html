@@ -171,6 +171,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   <ul>
     <li><a href="#overview">Overview</a></li>
     <li><a href="#plans">Plans and Charm</a></li>
+    <li><a href="#gems">Hidden gems</a></li>
     <li><a href="#timeline">Timeline</a></li>
     <li><a href="#runtime">Runtime + Sentinel</a></li>
     <li><a href="#tools">Tools + connectors</a></li>
@@ -372,7 +373,173 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>Setup</td><td>A phone is needed once, to pair and activate service. Fingerprints stay on the device.</td><td><span class="ev t">3rd party</span></td></tr>
       <tr><td>Who designed it</td><td>Reported as Meta's design lab under Alan Dye, formerly Apple's design chief.</td><td><span class="ev t">3rd party</span></td></tr>
       <tr><td>What comes next</td><td>Case and Strap bundles in five colours early in 2027 ($34.99 today). Other countries "could follow next year".</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Open source?</td><td>No. The open route is Muse Gadgets, a separate SDK for devices you build yourself. See <a href="#gems">Hidden gems</a>.</td><td><span class="ev t">3rd party</span></td></tr>
       <tr><td>Not published</td><td>Chip, battery capacity, 5G bands, sales, first-run size. No teardown or security analysis found.</td><td><span class="ev u">Not disclosed</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ HIDDEN GEMS ============ -->
+<div class="sec" id="gems"><h2>Hidden gems</h2><p>Features that get little coverage. Several have no Help Centre page and are known mainly from teardowns.</p></div>
+
+<section class="panel">
+  <h3>The four you named, checked</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Feature</th><th>What it is</th><th>Since</th><th>How it works</th><th>The catch</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Feed</td><td>A tab of items Muse gathers for you: news, earnings dates, emails, reminders.</td><td class="nw">By 16 Sep; widget 23 Oct</td><td>You steer it in plain language ("Create a feed about my interests"). Each item has thumbs up and down, and a Discussion button that opens a chat on it.</td><td>No Help Centre page. What the thumbs change is undocumented. Slow to fill on a new account.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Ideas</td><td>A tab that opens with a "You can..." suggestion drawn from your chats and linked mail, then sample requests by category.</td><td class="nw">Launch</td><td>Background jobs "prepare ideas or goal briefings". The VM holds a <code>share_ideas</code> skill and an <code>ideas</code> database schema.</td><td>No Help Centre page. One reviewer calls it a ready-made prompt library.</td><td><span class="ev m">Meta</span> <span class="ev t">Observed</span></td></tr>
+      <tr><td>Spaces as mini apps</td><td>"A custom experience you create inside Muse by describing your idea." Pin it to the sidebar or tabs, hide it, or schedule when it shows.</td><td class="nw">6 Nov</td><td>Describe it, Muse builds it, then you refine look and behaviour. Connected apps keep it updated in the background.</td><td>Meta states no limits, plan gating or token cost. Sharing is only being "explored". No hands-on review found.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Scripts and scheduled jobs</td><td>The agent has its own Linux computer "with a file system and a terminal" and "can write its own code and build the tools a task needs".</td><td class="nw">Launch</td><td>Schedule folders run from every second to yearly, plus run-once. Python 3.12 and Node.js 24 are installed. A scheduled job wakes the agent with an instruction; it does not just run a shell command.</td><td>Meta never names Python or the schedule granularity. No published job limit or cost per run. One user calls repeating jobs unreliable.</td><td><span class="ev m">Meta</span> <span class="ev t">Observed</span></td></tr>
+      <tr><td>Muse Gadgets</td><td><b>Not an open-source Charm.</b> It is an open SDK and firmware for building your own Muse hardware.</td><td class="nw">2 Oct</td><td>Apache 2.0 code for ESP32 boards, Raspberry Pi and Linux, and one push-to-talk Bluetooth board. See the comparison below.</td><td>No source links it to the Charm, whose firmware is closed.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Published Space examples: a shopping hub, school dashboard, wedding planner, trivia game, podcast studio, order tracker and client hub from Meta; "a BBQ game, an event tracker, and a home control dashboard" from Zuckerberg. A weight-loss Space is not among them. The nearest is a calorie-tracker Goal in one review, and the VM ships health and nutrition command-line tools.</p>
+</section>
+
+<section class="panel s7">
+  <h3>How the gems fit together</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 226" role="img" aria-label="Ideas suggest what to try. A Goal keeps a standing task with its own schedule. The scheduler and hooks wake the agent, which runs code on its own computer. Results show up in the Feed, in a Space, as a notification, or as an artifact">
+      <defs><marker id="a16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <text x="10" y="14" class="mo">WHAT STARTS THE WORK</text>
+      <rect class="d-plain" x="10" y="24" width="150" height="66" rx="6"/>
+      <text x="22" y="46" class="hd">Ideas</text>
+      <text x="22" y="63" class="sm">suggests what to try,</text>
+      <text x="22" y="78" class="sm">from your chats and mail</text>
+      <rect class="d-acc" x="190" y="24" width="150" height="66" rx="6"/>
+      <text x="202" y="46" class="hd">Goal</text>
+      <text x="202" y="63" class="sm">a standing task with its</text>
+      <text x="202" y="78" class="sm">own notes and schedule</text>
+      <rect class="d-third" x="370" y="24" width="150" height="66" rx="6"/>
+      <text x="382" y="46" class="hd">Scheduler and hooks</text>
+      <text x="382" y="63" class="sm">wake the agent on a</text>
+      <text x="382" y="78" class="sm">timer or a change</text>
+      <rect class="d-box" x="550" y="24" width="160" height="66" rx="6"/>
+      <text x="562" y="46" class="hd">Agent on its computer</text>
+      <text x="562" y="63" class="sm">writes and runs code,</text>
+      <text x="562" y="78" class="sm">uses browser and tools</text>
+      <path class="d-line" d="M160 57 H188" marker-end="url(#a16)"/>
+      <path class="d-line" d="M340 57 H368" marker-end="url(#a16)"/>
+      <path class="d-line" d="M520 57 H548" marker-end="url(#a16)"/>
+      <path class="d-line" d="M630 90 V118 H92"/>
+      <path class="d-line" d="M92 118 V146" marker-end="url(#a16)"/>
+      <path class="d-line" d="M270 118 V146" marker-end="url(#a16)"/>
+      <path class="d-line" d="M448 118 V146" marker-end="url(#a16)"/>
+      <path class="d-line" d="M626 118 V146" marker-end="url(#a16)"/>
+      <text x="10" y="110" class="mo">WHERE RESULTS SHOW UP</text>
+      <rect class="d-acc" x="10" y="148" width="165" height="50" rx="6"/>
+      <text x="22" y="170" class="hd">Feed item</text>
+      <text x="22" y="186" class="sm">with a Discussion button</text>
+      <rect class="d-acc" x="188" y="148" width="165" height="50" rx="6"/>
+      <text x="200" y="170" class="hd">Space</text>
+      <text x="200" y="186" class="sm">updated in the background</text>
+      <rect class="d-acc" x="366" y="148" width="165" height="50" rx="6"/>
+      <text x="378" y="170" class="hd">Notification</text>
+      <text x="378" y="186" class="sm">phone, Watch, CarPlay, gadget</text>
+      <rect class="d-acc" x="544" y="148" width="166" height="50" rx="6"/>
+      <text x="556" y="170" class="hd">Artifact</text>
+      <text x="556" y="186" class="sm">in the Library, or a share link</text>
+      <text x="10" y="218" class="sm mu">A proactivity dial sets how much of this Muse does unasked: off, lower or higher.</text>
+    </svg>
+    <figcaption>The tabs, Spaces and the dial are described by Meta <span class="ev m">Meta</span>. The scheduler folders, hooks and file names come from teardowns <span class="ev t">Observed</span>. The wiring between them is my reading <span class="ev g">Guess</span>.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s5">
+  <h3>Inside a Space</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 172" role="img" aria-label="A Space is a small web app in the user's VM: a TypeScript and React client, server actions running on Bun, its own SQLite database, and a background job that updates it without a chat message">
+      <rect class="d-acc" x="10" y="10" width="240" height="62" rx="6"/>
+      <text x="22" y="32" class="hd">Client</text>
+      <text x="22" y="49" class="sm">TypeScript and React, built</text>
+      <text x="22" y="63" class="sm">from your description</text>
+      <rect class="d-acc" x="270" y="10" width="240" height="62" rx="6"/>
+      <text x="282" y="32" class="hd">Server actions</text>
+      <text x="282" y="49" class="sm">run on Bun inside your VM</text>
+      <rect class="d-third" x="10" y="92" width="240" height="62" rx="6"/>
+      <text x="22" y="114" class="hd">Its own database</text>
+      <text x="22" y="131" class="sm">SQLite. The chat agent cannot</text>
+      <text x="22" y="145" class="sm">read a Space's data file</text>
+      <rect class="d-plain" x="270" y="92" width="240" height="62" rx="6"/>
+      <text x="282" y="114" class="hd">Background job</text>
+      <text x="282" y="131" class="sm">a Space action runs with</text>
+      <text x="282" y="145" class="sm">no chat message needed</text>
+      <path class="d-line" d="M250 41 H270 M130 72 V92 M390 72 V92"/>
+    </svg>
+    <figcaption>From one VM export and one account built on Muse describing itself <span class="ev t">Observed</span> <span class="ev u">Self-report</span>. Space code was already in the VM on 22 Sep, six weeks before launch.</figcaption>
+  </figure>
+</section>
+
+<section class="panel">
+  <h3>Three kinds of Muse hardware</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Muse Charm</th><th>Muse Home Link</th><th>Muse Gadgets</th></tr></thead>
+    <tbody>
+      <tr><td>What it is</td><td>Meta's retail handheld</td><td>Meta's own USB-C dongle</td><td>An SDK and firmware for devices you build yourself</td></tr>
+      <tr><td>Open?</td><td>No. No source says its firmware is open</td><td>No. It "only runs official firmware and can't be reflashed"</td><td>Yes. Apache 2.0, in <code>facebookincubator/muse-gadget-sdk</code></td></tr>
+      <tr><td>Price</td><td class="n">$299</td><td>Free, one per US subscriber; 5,000 made</td><td>The cost of parts. No source gives board prices</td></tr>
+      <tr><td>Hardware</td><td>2-inch OLED, two cameras, 5G, fingerprint button</td><td>ESP32-C5 with Wi-Fi 6, Bluetooth and a smart-home radio</td><td>Raspberry Pi 5; a Waveshare ESP32-S3 board with a 1.75-inch AMOLED; a Seeed colour e-ink panel; M5Stack boards; a Seeed push-to-talk board</td></tr>
+      <tr><td>What it can do</td><td>Voice, camera and touch access to the agent</td><td>Not described in the sources read</td><td>Screen, audio, sensors, opt-in wake word, avatar sync; custom Linux commands such as Home Assistant; device skills for printers, TVs and 3D printers</td></tr>
+      <tr><td>Pairing</td><td>Through the Meta AI app on a phone</td><td>Not described</td><td>A token from gadgets.muse.ai, then Settings, Devices, Developer mode, "Allow community devices"</td></tr>
+      <tr><td>Since</td><td class="nw">1 Dec 2026</td><td class="nw">October 2026</td><td class="nw">2 Oct 2026</td></tr>
+      <tr><td>Evidence</td><td><span class="ev m">Meta</span></td><td><span class="ev t">3rd party</span></td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The closest thing to an open Charm is a hobbyist pendant built on the Waveshare board, reported on 3 Nov and described as "separate from the retail Muse Charm"; it has no camera or 5G. That board and the Charm both have 466 × 466 displays, which may be where the "open-source Charm" idea comes from <span class="ev g">Guess</span>. An HDMI stick, "Muse on your TV", is listed as coming soon.</p>
+</section>
+
+<section class="panel">
+  <h3>More gems</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Feature</th><th>What it does</th><th>Since</th><th>The catch</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Goals tab</td><td>Standing watches: a fare, a ticket sale, tax papers arriving by mail. Each goal has its own folder with a goal file, briefs and schedules.</td><td class="nw">Launch</td><td>No Help Centre page.</td><td><span class="ev m">Meta</span> <span class="ev t">Observed</span></td></tr>
+      <tr><td>Hooks</td><td>Event triggers the agent can list, add, dry-run and enable. A new hook stays off until it has had a dry run.</td><td class="nw">Launch era</td><td>Hooks poll for change; nothing pushes to them. No inbound webhook was found.</td><td><span class="ev l">Unverified</span> leaked prompt, self-report</td></tr>
+      <tr><td>Side chats</td><td>A separate conversation per topic, so one subject does not crowd another.</td><td class="nw">Launch</td><td>A guide warns that memory is not guaranteed to stay separate.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Sub-agents</td><td>The agent spawns helpers for parallel work. One export held 113 sub-agent transcripts.</td><td class="nw">Launch</td><td>Helpers cannot spawn their own. No per-plan count.</td><td><span class="ev m">Meta</span> <span class="ev t">Observed</span></td></tr>
+      <tr><td>Custom skills</td><td>The agent writes its own skills, a skill file plus a command-line tool, beside about 60 built-in ones.</td><td class="nw">Launch</td><td>No skill marketplace found.</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td>Custom connectors</td><td>Muse "can also write its own custom connectors". Developers publish through a portal at platform.muse.ai.</td><td class="nw">Launch; portal 31 Oct</td><td>No "add a server" setting. Meta's posts do not name MCP.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Its own email address</td><td>An @muse.ai address. Forward mail to it or send it instructions, without granting inbox access.</td><td class="nw">Announced 23 Sep; listed 15 Nov</td><td>Lost on reset or account deletion. Plan scope unclear.</td><td><span class="ev m">Meta</span> search excerpt only</td></tr>
+      <tr><td>Phone calls</td><td>Muse calls US businesses from a Meta number: 10 a day on Power, 20 on Maximum.</td><td class="nw">By 12 Nov</td><td>One help excerpt gives Free 5 a day in early access; other reports say paid only. Some test calls were reportedly placed by humans.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Artifacts, Library, share links</td><td>Outputs live outside the chat in a Library of documents, sheets, images and podcasts, and can be shared by link.</td><td class="nw">Launch</td><td>Sharing was paused and restored about 22 Oct after 6,800+ share addresses were found through DNS records.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Soul and Memory files</td><td>A fingerprint icon opens the agent's persona file, which Muse may rewrite and tell you about, and its memory file, reorganised nightly. Memory can be imported from other assistants.</td><td class="nw">Launch</td><td>Disconnecting a connector leaves what it already learned in memory.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Nightly "dreams"</td><td>A nightly job writes reflections and a synthesis file; an hourly job re-checks stored claims.</td><td class="nw">Seen 22 Sep</td><td>Teardowns disagree on whether the synthesis is always in the prompt.</td><td><span class="ev t">Observed</span> <span class="ev u">Self-report</span></td></tr>
+      <tr><td>Its own database</td><td>A Postgres database per VM for memory entries, embeddings and claims. The agent can query it read-only.</td><td class="nw">Seen Sep</td><td>No Help Centre page.</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td>Whole-computer export</td><td>Ask the agent to zip its own disk: about 2.7 GB, 6.8 GB unpacked. The web app also shows a System Files view.</td><td class="nw">22 Sep</td><td>Meta calls this intended. There is no direct SSH.</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td>Chrome extension</td><td>Muse works in a tab group in your own Chrome, on sites you are signed into. It "cannot see saved Chrome passwords, browsing history or Chrome settings".</td><td class="nw">By 5 Dec</td><td>Sites may attribute the visits to you. Uses your allowance.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Mac computer use</td><td>A paired Mac app reads the screen and acts, under macOS accessibility and screen-recording permissions.</td><td class="nw">Launch era</td><td>Some apps are excluded. No arbitrary local shell.</td><td><span class="ev u">Self-report</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Watch, CarPlay, iPad</td><td>iPad on 7 Oct, Apple Watch from 9 Nov, CarPlay about 9 Dec.</td><td class="nw">Oct to Dec</td><td>Known from release notes only.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Proactivity dial, activity log</td><td>"Turn it off, dial it down, or dial it up." Tapping the avatar shows a full activity log and the permissions you approved.</td><td class="nw">Launch</td><td>None reported.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Meeting notes</td><td>Taken on the Charm when you start them; they draw on the account's allowance.</td><td class="nw">Dec</td><td>No app-side feature documented.</td><td><span class="ev t">3rd party</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The most hidden are hooks, dreams, the database and the export: none has a Help Centre page and all rest on teardowns, a leaked prompt or Muse describing itself.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Looked for and not found</h3>
+  <ul class="tight">
+    <li>Inbound webhooks.</li>
+    <li>A phone number or SMS line owned by the agent.</li>
+    <li>Shared Spaces, multi-user agents, or Muse in group chats.</li>
+    <li>A public web address for the VM, or direct SSH.</li>
+    <li>A skill directory or marketplace.</li>
+    <li>"Standing orders" under that name. Goals are the nearest thing.</li>
+    <li>A token price for any single feature.</li>
+  </ul>
+</section>
+
+<section class="panel s6">
+  <h3>Announced, not confirmed live</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Feature</th><th>What Meta said</th><th>Status on 10 Dec</th></tr></thead>
+    <tbody>
+      <tr><td>Confidential VM</td><td>"Later this year", with a key only the user holds</td><td>No source shows it live</td></tr>
+      <tr><td>AI glasses</td><td>"Coming soon", then "in the months ahead"</td><td>Not confirmed</td></tr>
+      <tr><td>Shop Pay and 1Password</td><td>"Coming soon"</td><td>Third-party catalogs list both from 15 Nov; Meta has not confirmed</td></tr>
+      <tr><td>Sharing a Space</td><td>"Exploring ways"</td><td>Not shipped</td></tr>
+      <tr><td>"Muse on your TV" HDMI stick</td><td>Listed as coming soon</td><td>Not shipped</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -2775,7 +2942,13 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <li><a href="https://fly.io/blog/design-and-implementation/">Fly.io: design of Sprites</a></li>
       <li><a href="https://dse.in.tum.de/wp-content/uploads/2024/11/sigmetrics25summer-CVM-Explained.pdf">Misono et al.: confidential VM overheads</a></li>
       <li><a href="https://engineering.fb.com/2022/06/20/data-infrastructure/transparent-memory-offloading-more-memory-at-a-fraction-of-the-cost-and-power/">Meta Engineering: Transparent Memory Offloading</a></li>
-      <li><b>Plans and Charm</b></li>
+      <li><b>Plans, Charm and hidden gems</b></li>
+      <li><a href="https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/">Meta Newsroom: Introducing Spaces (6 Nov 2026)</a></li>
+      <li><a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK repository</a></li>
+      <li><a href="https://techcrunch.com/2026/10/02/meta-wants-you-to-build-your-own-muse-gadget/">TechCrunch: build your own Muse gadget</a></li>
+      <li><a href="https://www.cnx-software.com/2026/10/12/facebook-releases-muse-gadgets-sdk-for-esp32-and-raspberry-pi-linux-based-devices/">CNX Software: Muse Gadgets SDK</a></li>
+      <li><a href="https://smartscope.blog/en/blog/meta-muse-screen-guide-features-main-chat-feed-2026/">SmartScope: Muse screen guide</a></li>
+      <li><a href="https://spyglass.org/metas-amusing-muse/">Spyglass: review of Muse</a></li>
       <li><a href="https://www.meta.com/help/subscriptions/1021145227643680/">Meta help: Muse subscriptions</a></li>
       <li><a href="https://dev.meta.ai/docs/pricing-rate-limits.md">Meta developer docs: API pricing</a></li>
       <li><a href="https://dev.meta.ai/docs/muse-code/subscriptions.md">Meta developer docs: Muse Code plans</a></li>
