@@ -169,7 +169,8 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
 
 <nav class="jump" aria-label="Sections">
   <ul>
-    <li><a href="#naming">Naming</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#plans">Plans and Charm</a></li>
     <li><a href="#timeline">Timeline</a></li>
     <li><a href="#runtime">Runtime + Sentinel</a></li>
     <li><a href="#tools">Tools + connectors</a></li>
@@ -180,6 +181,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <li><a href="#rivals">Rivals: Grok Bot + China</a></li>
     <li><a href="#guesses">Guesses: data, recipe, inference</a></li>
     <li><a href="#roadmap">2027 roadmap (proposal)</a></li>
+    <li><a href="#costtech">Cost technologies</a></li>
     <li><a href="#infra">Infrastructure</a></li>
     <li><a href="#unknowns">Unknowns</a></li>
     <li><a href="#sources">Sources</a></li>
@@ -188,40 +190,10 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
 
 <main class="grid">
 
-<!-- ============ NAMING ============ -->
-<div class="sec" id="naming"><h2>Naming</h2><p>One word, three things. Sort this out first.</p></div>
+<!-- ============ OVERVIEW ============ -->
+<div class="sec" id="overview"><h2>Overview</h2><p>The model family and the headline numbers.</p></div>
 
-<section class="panel s5">
-  <h3>What "Muse" refers to</h3>
-  <figure>
-    <svg class="dg" viewBox="0 0 520 250" role="img" aria-label="Muse names both a model family and a separate agent app; the Meta AI app is a different product that runs on the same models">
-      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-      <rect class="d-box" x="10" y="96" width="92" height="50" rx="6"/>
-      <text x="56" y="126" text-anchor="middle" class="hd" style="font-size:15px">"Muse"</text>
-      <path class="d-line" d="M102 110 L150 50" marker-end="url(#a1)"/>
-      <path class="d-line" d="M102 132 L150 192" marker-end="url(#a1)"/>
-      <rect class="d-acc" x="152" y="14" width="200" height="72" rx="6"/>
-      <text x="164" y="36" class="hd">Model family</text>
-      <text x="164" y="54" class="sm">Spark, Wonder, Ember, Glimmer,</text>
-      <text x="164" y="69" class="sm">Image, Video, Realtime Voice</text>
-      <rect class="d-third" x="152" y="158" width="200" height="72" rx="6"/>
-      <text x="164" y="180" class="hd">Agent app</text>
-      <text x="164" y="198" class="sm">"Muse from Meta", muse.ai,</text>
-      <text x="164" y="213" class="sm">WhatsApp. Since 8 Sep 2026</text>
-      <path class="d-line" d="M252 158 L252 88" marker-end="url(#a1)"/>
-      <text x="260" y="128" class="sm mu">runs on</text>
-      <rect class="d-plain" x="392" y="86" width="120" height="72" rx="6"/>
-      <text x="404" y="108" class="hd">Meta AI app</text>
-      <text x="404" y="126" class="sm">separate product,</text>
-      <text x="404" y="141" class="sm">on Spark since Apr</text>
-      <path class="d-line" d="M430 86 L356 60" marker-end="url(#a1)"/>
-      <text x="398" y="64" class="sm mu">runs on</text>
-    </svg>
-    <figcaption>Meta has not renamed the Meta AI app and has not said how the two apps relate long term. <span class="ev m">Meta</span></figcaption>
-  </figure>
-</section>
-
-<section class="panel s7">
+<section class="panel">
   <h3>The Muse family at a glance</h3>
   <div class="tw"><table>
     <thead><tr><th>Name</th><th>What it is</th><th>First out</th><th>Role in the Muse app</th></tr></thead>
@@ -237,7 +209,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>Muse Spark Open</td><td>Open weights. 816B total, 42B active parameters.</td><td class="nw">15 Oct 2026</td><td>None stated</td></tr>
     </tbody>
   </table></div>
-  <p class="note">Also Muse-branded but not models: Muse Code (terminal coding agent), Muse Charm ($299 handheld for the agent, 3 Dec 2026).</p>
+  <p class="note">Also Muse-branded but not models: Muse Code (terminal coding agent) and Muse Charm ($299 handheld). Both are covered under <a href="#plans">Plans and Charm</a>.</p>
 </section>
 
 <section class="panel">
@@ -245,10 +217,164 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <div><b>10M+</b><span>people set up a Muse agent in the US and Canada in six weeks <span class="ev m">Meta</span></span></div>
     <div><b>~25%</b><span>of them use it on any given day <span class="ev m">Meta</span></span></div>
     <div><b>&gt;25%</b><span>have bought something through it; average purchase over $200 <span class="ev m">Meta</span></span></div>
-    <div><b>$0 / $20 / $100</b><span>free tier, Power and Maximum monthly plans <span class="ev t">3rd party</span></span></div>
+    <div><b>$0 / $20 / $100</b><span>free tier, Power and Maximum monthly plans <span class="ev m">Meta</span></span></div>
     <div><b>4 markets</b><span>US, Canada, Singapore, EU. Compute cost is the stated brake <span class="ev m">Meta</span></span></div>
     <div><b>&gt;10x</b><span>cost-efficiency gain Meta targets within a year <span class="ev m">Meta</span></span></div>
   </div>
+</section>
+
+<!-- ============ PLANS AND CHARM ============ -->
+<div class="sec" id="plans"><h2>Plans and Charm</h2><p>What each monthly plan buys, and the handheld built for the agent.</p></div>
+
+<section class="panel s8">
+  <h3>Muse app plans compared</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Free</th><th>Power</th><th>Maximum</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Price per month</td><td class="n">$0</td><td class="n">$20</td><td class="n">$100</td><td><span class="ev m">Meta</span> help page</td></tr>
+      <tr><td>Muse tokens per week</td><td class="n"><span class="hb o" style="--v:4"></span> about 100M</td><td class="n"><span class="hb" style="--v:20"></span> 500M</td><td class="n"><span class="hb" style="--v:120"></span> 3B</td><td><span class="ev m">Meta</span> for the paid plans. Meta gives Free only "a usage limit"; 100M is a press figure <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Allowance against Free</td><td class="n">1x</td><td class="n">5x</td><td class="n">30x</td><td>Arithmetic, if Free is 100M</td></tr>
+      <tr><td>Tokens per dollar, per week</td><td class="n">n/a</td><td class="n">25M</td><td class="n">30M</td><td>Maximum is 6x the tokens for 5x the price</td></tr>
+      <tr><td>Phone calls Muse can place, per day</td><td>Not stated</td><td class="n">10</td><td class="n">20</td><td><span class="ev m">Meta</span> help page</td></tr>
+      <tr><td>Model</td><td>Muse Spark</td><td colspan="2">Upgrade screens say "Runs on Muse Wonder"</td><td><span class="ev m">Meta</span> Spark free, Wonder paid. <span class="ev t">Observed</span> in the app, 26 Oct</td></tr>
+      <tr><td>Muse Wonder Full</td><td>No</td><td>No</td><td>No</td><td><span class="ev m">Meta</span> Muse Code only</td></tr>
+      <tr><td>Features</td><td colspan="3">The same on all three: own cloud computer, connectors, Mac app, WhatsApp, memory, Sentinel approvals, Link by Stripe checkout.</td><td><span class="ev t">3rd party</span> guides</td></tr>
+      <tr><td>Modes, sub-agents, scheduled tasks, voice time, storage</td><td colspan="3">No per-plan numbers published.</td><td><span class="ev u">Not disclosed</span></td></tr>
+      <tr><td>At the limit</td><td>Agent pauses. Upgrade, buy tokens once, or wait</td><td>Agent pauses. Upgrade, buy tokens, or wait</td><td>Agent pauses. Buy tokens or wait</td><td><span class="ev t">3rd party</span> No automatic billing</td></tr>
+      <tr><td>Extra tokens</td><td colspan="3">Bought tokens never expire. Pack prices are not published.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Reset</td><td colspan="3">Weekly, on a date the app shows. Unused tokens do not roll over.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Referral bonus</td><td colspan="3">1B extra tokens for both people, with no expiry. The code must be entered within 48 hours of sign-up and works 20 times.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Billing</td><td>Card needed to start</td><td colspan="2">Monthly only, cancel any time. No annual plan, trial or family plan found.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>API access</td><td colspan="3">Not included in any plan.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Training on your chats</td><td colspan="3">On by default; you have to opt out.</td><td><span class="ev t">3rd party</span> CNBC</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Meta has not defined a "Muse token". Its help page says different requests, models, tools and context lengths use different amounts. In one press test, building a website, fifty theme tunes, three browser games and a mock desktop used 6% and then 11% of a free week. Bars are drawn to scale.</p>
+</section>
+
+<section class="panel guess s4">
+  <h3>What a Muse token might be worth <span class="ev g">Guess</span></h3>
+  <p>If one Muse token equalled one Wonder API token, a subscriber who used the whole allowance would consume far more than the plan costs.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Billed as</th><th class="n">Power</th><th class="n">Maximum</th></tr></thead>
+    <tbody>
+      <tr><td>Tokens per month</td><td class="n">2.2B</td><td class="n">13B</td></tr>
+      <tr><td>All cached input, $0.20 per 1M</td><td class="n">$430</td><td class="n">$2,600</td></tr>
+      <tr><td>All fresh input, $4 per 1M</td><td class="n">$8,700</td><td class="n">$52,000</td></tr>
+      <tr><td>Plan price</td><td class="n">$20</td><td class="n">$100</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:10px">
+    <li>So a Muse token is probably a weighted unit, with cached input counted at a small fraction. Meta's "different amounts" wording fits this.</li>
+    <li>Or few subscribers reach the cap and Meta absorbs the rest, which fits compute being the stated brake on rollout.</li>
+    <li>A referral bonus of 1B tokens equals two weeks of Power. Meta would not give that away if a token cost it anything near list price.</li>
+  </ul>
+  <p class="note">Non-US prices: only yen has been seen, ¥3,499 and ¥16,990 in the app on 26 Oct <span class="ev t">3rd party</span>. Third-party guides also list Japan and Australia as live markets, which Meta's own posts do not confirm <span class="ev l">Unverified</span>.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Model capability by plan</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th>Where you get it</th><th>AA index, Dec</th><th>Context</th><th>API $ per 1M</th></tr></thead>
+    <tbody>
+      <tr><td>Muse Spark 1.3</td><td>Free <span class="ev m">Meta</span></td><td class="n"><span class="hb" style="--v:37"></span> 37</td><td class="n">1M</td><td class="n">0.15 / 1.25 / 4.25</td></tr>
+      <tr><td>Muse Wonder</td><td>Power and Maximum <span class="ev m">Meta</span></td><td class="n"><span class="hb" style="--v:44"></span> 44</td><td class="n">1M</td><td class="n">0.20 / 4 / 20</td></tr>
+      <tr><td>Muse Wonder Full</td><td>Not in the Muse app. Muse Code at $50 and up <span class="ev m">Meta</span></td><td class="n"><span class="hb o" style="--v:50"></span> 50</td><td>Not published</td><td>Not sold by token</td></tr>
+      <tr><td>Muse Ember 1.1</td><td>API and Muse Code. No app role stated <span class="ev u">Not disclosed</span></td><td class="n"><span class="hb o" style="--v:41"></span> 41</td><td>Not published</td><td class="n">0.002 / 0.07 / 0.35</td></tr>
+      <tr><td>Specialized models</td><td>Behind the scenes; no picker described <span class="ev m">Meta</span></td><td>Not rated</td><td>Not published</td><td>Not sold</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">API prices read cached input / fresh input / output. Index scores are Artificial Analysis measurements <span class="ev t">Measured</span>. Gray bars are models a Muse app plan does not give you. Both app models take text, images, audio and video; Wonder returns text only. Artificial Analysis still lists Power with Spark 1.3, which may be out of date.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Neighbouring Meta subscriptions</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Plan</th><th class="n">Per month</th><th>Allowance and models</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Muse Code Everyday</td><td class="n">$5</td><td>10 to 50 prompts per 5 hours. Ember, Spark, Wonder</td><td rowspan="4"><span class="ev m">Meta</span> allowances<br><span class="ev t">3rd party</span> prices</td></tr>
+      <tr><td>Muse Code High</td><td class="n">$15</td><td>5x Everyday</td></tr>
+      <tr><td>Muse Code Power</td><td class="n">$50</td><td>20x, early access, adds Wonder Full</td></tr>
+      <tr><td>Muse Code Maximum</td><td class="n">$200</td><td>80x, with Wonder Full</td></tr>
+      <tr><td>Meta One Core / Premium</td><td class="n">$7.99 / $19.99</td><td>Social and Meta AI perks. Premium adds more Muse Image and Video use in Meta AI</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Meta One for business</td><td class="n">$14.99 to $499</td><td>Four business tiers</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Meta Model API</td><td>Per token</td><td>Spark, Wonder and Ember for developers</td><td><span class="ev m">Meta</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Three separate price lists. Muse Code is metered in prompts per five hours plus a weekly limit, not in Muse tokens. No source shows a shared allowance, and the Meta One announcement does not mention the Muse app.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Muse Charm: a thin client to your agent</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 640 240" role="img" aria-label="Muse Charm is a small square handheld with a 2-inch display, two cameras, a fingerprint button and a speaker. It reaches the user's cloud agent over 5G or Wi-Fi and sends audio to glasses or earbuds over Bluetooth">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-box" x="215" y="30" width="150" height="150" rx="34"/>
+      <rect class="d-acc" x="242" y="42" width="96" height="96" rx="10"/>
+      <text x="290" y="88" text-anchor="middle" class="hd">2-inch OLED</text>
+      <text x="290" y="104" text-anchor="middle" class="sm">466 × 466</text>
+      <circle cx="229" cy="62" r="3.2" fill="currentColor"/>
+      <circle class="d-plain" cx="290" cy="160" r="12"/>
+      <circle class="d-faint" cx="290" cy="160" r="7"/>
+      <circle cx="326" cy="160" r="1.7" fill="currentColor"/><circle cx="334" cy="160" r="1.7" fill="currentColor"/><circle cx="342" cy="160" r="1.7" fill="currentColor"/>
+      <path class="d-faint" d="M188 62 H224 M188 100 H242 M188 160 H276 M334 166 V192"/>
+      <path class="d-dash" d="M188 130 H215"/>
+      <text x="182" y="66" text-anchor="end">5 MP front camera</text>
+      <text x="182" y="104" text-anchor="end">Touchscreen, 2,000 nits</text>
+      <text x="182" y="134" text-anchor="end">9 MP camera on the back</text>
+      <text x="182" y="164" text-anchor="end">Fingerprint button</text>
+      <text x="334" y="205" text-anchor="middle" class="sm">speaker, 3 mics</text>
+      <text x="290" y="228" text-anchor="middle" class="mo">54 × 53 × 22 MM · 72 G · IP54</text>
+      <rect class="d-acc" x="452" y="26" width="180" height="70" rx="6"/>
+      <text x="464" y="50" class="hd">Your Muse agent</text>
+      <text x="464" y="68" class="sm">runs in the cloud and draws</text>
+      <text x="464" y="82" class="sm">on the same token allowance</text>
+      <rect class="d-third" x="452" y="150" width="180" height="60" rx="6"/>
+      <text x="464" y="174" class="hd">AI glasses or earbuds</text>
+      <text x="464" y="192" class="sm">audio only</text>
+      <path class="d-line" d="M368 80 L450 62" marker-end="url(#a1)" marker-start="url(#a1)"/>
+      <text x="408" y="56" text-anchor="middle" class="sm mu">5G · Wi-Fi 6</text>
+      <path class="d-line" d="M368 150 L450 178" marker-end="url(#a1)"/>
+      <text x="404" y="186" text-anchor="middle" class="sm mu">Bluetooth 6.0</text>
+      <text x="542" y="127" text-anchor="middle" class="mo">12 MONTHS OF VERIZON DATA</text>
+    </svg>
+    <figcaption>A schematic; the positions of parts are illustrative. Press the button, then speak or show. The cameras capture only when asked and the device "does not listen on its own". Meta does not name the chip or say what runs on the device. <span class="ev m">Meta</span></figcaption>
+  </figure>
+  <div class="facts" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div><b>$299</b><span>or from $24.92 a month</span></div>
+    <div><b>72 g</b><span>about 54 mm square</span></div>
+    <div><b>24 h</b><span>battery, "up to"</span></div>
+    <div><b>4 / 64 GB</b><span>memory and storage</span></div>
+  </div>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Hands-on</th><th>What reviewers found</th></tr></thead>
+    <tbody>
+      <tr><td>Works</td><td>Food orders, bookings, email drafts, Instagram Stories, meeting summaries.</td></tr>
+      <tr><td>Missing</td><td>Dialer, calls and video chat, WhatsApp sending, ride hailing, find-my-device. It lags on weak signal.</td></tr>
+      <tr><td>Verdicts</td><td>Bloomberg: an "imperfect but promising glimpse" with nothing the phone app lacks. CCS Insight: an "art of the possible", with privacy concerns.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Bloomberg's hands-on was read through a second-hand summary <span class="ev t">3rd party</span>. No teardown or security analysis has been published.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Muse Charm facts</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Detail</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>What it is</td><td>"Our first device made just for Muse": a pocket handheld for reaching the agent without a phone in hand.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Sale</td><td>In the Muse app from 1 Dec 2026 and Meta Lab stores from 3 Dec. US only, 18 and over, limited first run.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Display and controls</td><td>OLED touchscreen; round fingerprint button; split volume button.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Cameras and audio</td><td>9 MP rear and 5 MP front, video to 1080p at 30 frames; three microphones and a speaker.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Connectivity</td><td>5G RedCap with eSIM, Wi-Fi 6, Bluetooth 6.0, GPS. USB-C charging; no cable in the box.</td><td><span class="ev m">Meta</span></td></tr>
+      <tr><td>Included service</td><td>Twelve months of Verizon data: 15 GB a month at full speed, then 1 Mbps. US only, no calls, texts or 911. It disconnects after 12 months and the year-two price is not published.</td><td><span class="ev t">3rd party</span> Verizon</td></tr>
+      <tr><td>Muse plan</td><td>No separate allowance; Charm use draws on the account's Muse tokens. No source says a paid Muse plan is required.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Setup</td><td>A phone is needed once, to pair and activate service. Fingerprints stay on the device.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Who designed it</td><td>Reported as Meta's design lab under Alan Dye, formerly Apple's design chief.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>What comes next</td><td>Case and Strap bundles in five colours early in 2027 ($34.99 today). Other countries "could follow next year".</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Not published</td><td>Chip, battery capacity, 5G bands, sales, first-run size. No teardown or security analysis found.</td><td><span class="ev u">Not disclosed</span></td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- ============ TIMELINE ============ -->
@@ -2057,23 +2183,23 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   <h3>Cost goal: one tenth of today's cost per daily user <span class="ev g">Proposal</span></h3>
   <figure>
     <div class="tw">
-    <svg class="dg fixed" viewBox="0 0 1050 262" role="img" aria-label="Waterfall of the cost index falling from 100 to 9 as six levers are applied: small-model routing, prompt caching, 4-bit serving with a drafter, fewer tokens per task, off-peak work and VM density, and custom chips">
+    <svg class="dg fixed" viewBox="0 0 1050 262" role="img" aria-label="Waterfall of the cost index falling from 100 to 9 as six levers are applied: small-model routing, prompt caching, newer chips with serving software, fewer tokens per task, off-peak work and VM density, and custom chips">
       <path class="d-faint" d="M20 200 L1040 200"/>
       <rect x="36" y="40" width="100" height="160" rx="2" fill="var(--unknown)"/><text x="86" y="32" text-anchor="middle" class="hd">100</text><text x="86" y="218" text-anchor="middle" class="sm">End of 2026</text>
       <rect class="d-guess" x="181" y="40" width="100" height="96" rx="2"/><rect x="181" y="136" width="100" height="64" rx="2" fill="var(--guess)"/><text x="231" y="128" text-anchor="middle" class="hd">40</text><text x="231" y="218" text-anchor="middle" class="sm">Small-model routing,</text><text x="231" y="233" text-anchor="middle" class="sm">distilled Wonder</text><text x="231" y="250" text-anchor="middle" class="mo">x0.40</text>
       <rect class="d-guess" x="326" y="136" width="100" height="19" rx="2"/><rect x="326" y="155" width="100" height="45" rx="2" fill="var(--guess)"/><text x="376" y="128" text-anchor="middle" class="hd">28</text><text x="376" y="218" text-anchor="middle" class="sm">Cache hits above 90%,</text><text x="376" y="233" text-anchor="middle" class="sm">frozen prompt prefix</text><text x="376" y="250" text-anchor="middle" class="mo">x0.70</text>
-      <rect class="d-guess" x="471" y="155" width="100" height="18" rx="2"/><rect x="471" y="173" width="100" height="27" rx="2" fill="var(--guess)"/><text x="521" y="147" text-anchor="middle" class="hd">17</text><text x="521" y="218" text-anchor="middle" class="sm">4-bit weights,</text><text x="521" y="233" text-anchor="middle" class="sm">speculative drafter</text><text x="521" y="250" text-anchor="middle" class="mo">x0.60</text>
+      <rect class="d-guess" x="471" y="155" width="100" height="18" rx="2"/><rect x="471" y="173" width="100" height="27" rx="2" fill="var(--guess)"/><text x="521" y="147" text-anchor="middle" class="hd">17</text><text x="521" y="218" text-anchor="middle" class="sm">Newer chips,</text><text x="521" y="233" text-anchor="middle" class="sm">serving software</text><text x="521" y="250" text-anchor="middle" class="mo">x0.60</text>
       <rect class="d-guess" x="616" y="173" width="100" height="7" rx="2"/><rect x="616" y="180" width="100" height="20" rx="2" fill="var(--guess)"/><text x="666" y="165" text-anchor="middle" class="hd">13</text><text x="666" y="218" text-anchor="middle" class="sm">Fewer tokens per task:</text><text x="666" y="233" text-anchor="middle" class="sm">compaction, result spill</text><text x="666" y="250" text-anchor="middle" class="mo">x0.75</text>
       <rect class="d-guess" x="761" y="180" width="100" height="4" rx="2"/><rect x="761" y="184" width="100" height="16" rx="2" fill="var(--guess)"/><text x="811" y="172" text-anchor="middle" class="hd">10</text><text x="811" y="218" text-anchor="middle" class="sm">Off-peak background work,</text><text x="811" y="233" text-anchor="middle" class="sm">dormant VMs hibernate</text><text x="811" y="250" text-anchor="middle" class="mo">x0.80</text>
       <rect x="906" y="185.5" width="100" height="14.5" rx="2" fill="var(--guess)"/><text x="956" y="176" text-anchor="middle" class="hd">9</text><text x="956" y="218" text-anchor="middle" class="sm">Custom inference chips</text><text x="956" y="233" text-anchor="middle" class="sm">begin</text><text x="956" y="250" text-anchor="middle" class="mo">x0.90</text>
     </svg>
     </div>
-    <figcaption>The 10x target is Meta's; the split across levers is mine. Meta's CFO named three of them: off-peak capacity, smaller models and inference optimization. Rivals publish the rest: Manus and Grok Bot on caching, three Chinese labs on 4-bit serving, Kimi on hibernating sandboxes.</figcaption>
+    <figcaption>The 10x target is Meta's; the split across levers is mine. Meta's CFO named three of them: off-peak capacity, smaller models and inference optimization. Rivals publish the rest: Manus and Grok Bot on caching, Kimi on hibernating sandboxes. The third step first read "4-bit weights and a drafter"; both are already in Muse's baseline, so it now rests on newer chips and serving software. See <a href="#costtech">Cost technologies</a>.</figcaption>
   </figure>
   <div class="tw" style="margin-top:12px"><table>
     <thead><tr><th>Cost per daily user per day</th><th class="n">End 2026, assumed</th><th class="n">End 2027 goal</th><th>Main lever</th><th>Operating metric to track</th></tr></thead>
     <tbody>
-      <tr><td>Model inference</td><td class="n">45 cents</td><td class="n">3.5 cents</td><td>Route about 70% of turns to an Ember-class model; cache; 4-bit serving.</td><td>Cache hit rate above 90%; tokens per task down 25%; share of turns on the small model.</td></tr>
+      <tr><td>Model inference</td><td class="n">45 cents</td><td class="n">3.5 cents</td><td>Route about 70% of turns to an Ember-class model; cache; newer chips and serving software.</td><td>Cache hit rate above 90%; tokens per task down 25%; share of turns on the small model.</td></tr>
       <tr><td>VM compute and memory</td><td class="n">20 cents</td><td class="n">2 cents</td><td>Hibernate VMs of users inactive for a week with no pending jobs; shrink the idle footprint from about 2 GB.</td><td>Idle memory per setup under 0.3 GB on average; wake time under 2 s.</td></tr>
       <tr><td>Safety models, browser, Sentinel</td><td class="n">6 cents</td><td class="n">1 cent</td><td>Smaller classifiers; fewer browser sessions as checkout moves to APIs.</td><td>Browser minutes per task.</td></tr>
       <tr><td>Storage</td><td class="n">4 cents</td><td class="n">0.5 cents</td><td>Thin provisioning and cold tiers for the 100 GB volume.</td><td>Stored GB per setup.</td></tr>
@@ -2113,6 +2239,361 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <tr><td>Rivals bundle agents free</td><td>Grok Bot or a Chinese agent launches in a target market first.</td><td>Lean on WhatsApp distribution and local connectors.</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<!-- ============ COST TECHNOLOGIES ============ -->
+<div class="sec" id="costtech"><h2>Cost technologies</h2><p>Public evidence on what cuts the cost of running an agent like Muse. The numbers come from other systems; the ranking is mine.</p></div>
+
+<section class="panel">
+  <div class="facts">
+    <div><b>142K in, 444 out</b><span>tokens in the median request of a replayed coding-agent benchmark. Input is about 99% of volume <span class="ev t">Measured</span></span></div>
+    <div><b>85 to 96%</b><span>of input tokens read from cache in well-run coding agents <span class="ev t">3rd party</span></span></div>
+    <div><b>~75%</b><span>of Muse setups go unused on a given day, from Meta's 25% daily-use figure <span class="ev m">Meta</span></span></div>
+    <div><b>~2 GB</b><span>memory a Muse VM still holds while idle <span class="ev t">Observed</span></span></div>
+    <div><b>50%</b><span>the going discount for work that can wait, at three large API vendors <span class="ev t">Published</span></span></div>
+    <div><b>&gt;10x</b><span>cost-efficiency gain Meta expects within a year <span class="ev m">Meta</span></span></div>
+  </div>
+  <p class="note"><span class="ev t">Measured</span> means an independent test. <span class="ev t">Published</span> means the vendor's own figure, which is usually a best case.</p>
+</section>
+
+<section class="panel s7">
+  <h3>Where each lever acts</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 292" role="img" aria-label="Cost per daily user is tokens used times cost per token, plus the computer kept for each setup. Harness levers cut tokens, serving levers cut cost per token, and runtime levers cut the per-user computer">
+      <text x="10" y="16" class="mo">COST PER DAILY USER =</text>
+      <rect class="d-box" x="10" y="28" width="220" height="50" rx="6"/>
+      <text x="22" y="50" class="hd">Tokens used</text>
+      <text x="22" y="66" class="sm mu">harness and product</text>
+      <text x="240" y="60" text-anchor="middle" style="font-size:18px">×</text>
+      <rect class="d-box" x="250" y="28" width="220" height="50" rx="6"/>
+      <text x="262" y="50" class="hd">Cost per token</text>
+      <text x="262" y="66" class="sm mu">model serving and chips</text>
+      <text x="480" y="60" text-anchor="middle" style="font-size:18px">+</text>
+      <rect class="d-box" x="490" y="28" width="220" height="50" rx="6"/>
+      <text x="502" y="50" class="hd">Computer per setup</text>
+      <text x="502" y="66" class="sm mu">the per-user VM and its disk</text>
+      <rect class="d-acc" x="10" y="90" width="220" height="140" rx="6"/>
+      <text x="22" y="110" class="sm">Keep the prompt prefix cacheable</text>
+      <text x="22" y="127" class="sm">Clear old tool results</text>
+      <text x="22" y="144" class="sm">Slim down browser snapshots</text>
+      <text x="22" y="161" class="sm">Replay known actions and plans</text>
+      <text x="22" y="178" class="sm">Write code in place of many tool calls</text>
+      <text x="22" y="195" class="sm">Gate heartbeats and scheduled jobs</text>
+      <text x="22" y="212" class="sm">Check out by merchant API</text>
+      <rect class="d-third" x="250" y="90" width="220" height="140" rx="6"/>
+      <text x="262" y="110" class="sm">Small models for easy work</text>
+      <text x="262" y="127" class="sm">Next chip generation</text>
+      <text x="262" y="144" class="sm">Kernel and serving tuning</text>
+      <text x="262" y="161" class="sm">Keep each user's cache in fast memory</text>
+      <text x="262" y="178" class="sm">Off-peak runs for work that can wait</text>
+      <text x="262" y="195" class="sm">Better drafters</text>
+      <text x="262" y="212" class="sm">Lower-precision cache</text>
+      <rect class="d-plain" x="490" y="90" width="220" height="140" rx="6"/>
+      <text x="502" y="110" class="sm">Suspend idle VMs, restore lazily</text>
+      <text x="502" y="127" class="sm">A light tier with no VM of its own</text>
+      <text x="502" y="144" class="sm">Shrink the idle footprint</text>
+      <text x="502" y="161" class="sm">Move cold memory to SSD</text>
+      <text x="502" y="178" class="sm">Share CPU cores across users</text>
+      <text x="502" y="195" class="sm">Tier idle disks to object storage</text>
+      <text x="22" y="254" class="hd gu">3 to 6x together</text>
+      <text x="22" y="271" class="sm mu">the levers overlap</text>
+      <text x="262" y="254" class="hd gu">2 to 4x from chips and software</text>
+      <text x="262" y="271" class="sm mu">more with a cheaper model mix</text>
+      <text x="502" y="254" class="hd gu">50 to 75% of fleet memory</text>
+      <text x="502" y="271" class="sm mu">most setups are idle on a given day</text>
+    </svg>
+    <figcaption>Levers are listed strongest first within each column. The amber ranges are estimates for a Muse-like workload, not measurements on Muse. <span class="ev g">Guess</span></figcaption>
+  </figure>
+</section>
+
+<section class="panel guess s5">
+  <h3>No single lever reaches 10x <span class="ev g">Guess</span></h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 240" role="img" aria-label="Estimated gain ranges on a log scale: harness levers together 3 to 6 times, chips plus software 2 to 4 times, model mix 1.5 to 3 times, token budgets 1.3 to 2 times, suspending an idle VM 5 to 10 times on that VM only. Meta's target is 10 times">
+      <path class="d-faint" d="M170 36 V206 M260.3 36 V206 M313.1 36 V206 M379.7 36 V206"/>
+      <path class="d-accline" d="M470 30 V206"/>
+      <text x="470" y="22" text-anchor="middle" class="sm ac">Meta's target</text>
+      <text x="170" y="222" text-anchor="middle" class="sm mu">1x</text>
+      <text x="260.3" y="222" text-anchor="middle" class="sm mu">2x</text>
+      <text x="313.1" y="222" text-anchor="middle" class="sm mu">3x</text>
+      <text x="379.7" y="222" text-anchor="middle" class="sm mu">5x</text>
+      <text x="470" y="222" text-anchor="middle" class="sm mu">10x</text>
+      <text x="160" y="57" text-anchor="end">Harness levers together</text>
+      <rect class="d-guess" x="313.1" y="45" width="90.3" height="15" rx="3"/>
+      <text x="410" y="57" class="sm">3 to 6x</text>
+      <text x="160" y="92" text-anchor="end">Chips plus software</text>
+      <rect class="d-guess" x="260.3" y="80" width="90.3" height="15" rx="3"/>
+      <text x="357" y="92" class="sm">2 to 4x</text>
+      <text x="160" y="127" text-anchor="end">Cheaper model mix</text>
+      <rect class="d-guess" x="222.8" y="115" width="90.3" height="15" rx="3"/>
+      <text x="320" y="127" class="sm">1.5 to 3x</text>
+      <text x="160" y="162" text-anchor="end">Tighter token budgets</text>
+      <rect class="d-guess" x="204.2" y="150" width="56.1" height="15" rx="3"/>
+      <text x="267" y="162" class="sm">1.3 to 2x</text>
+      <text x="160" y="197" text-anchor="end">Suspending an idle VM</text>
+      <rect class="d-guess" x="379.7" y="185" width="90.3" height="15" rx="3"/>
+      <text x="372" y="197" text-anchor="end" class="sm">5 to 10x, that VM only</text>
+    </svg>
+    <figcaption>Log scale. The ranges do not multiply cleanly: several levers act only on input tokens or only on output, and chips and software are partly the same gain. Chips and software alone give 2 to 4x, so the target needs model mix and token cuts as well.</figcaption>
+  </figure>
+</section>
+
+<section class="panel guess">
+  <h3>Levers ranked for a Muse-like workload <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Lever</th><th>Best public number</th><th>Plausible gain for Muse</th><th>In Muse today?</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Suspend idle VMs</b> to disk and restore them lazily</td><td>A hibernated sandbox lists about 89% cheaper than a running one at Alibaba. Lazy restore brings a 2 GB guest back in 83 ms against 7.1 s.</td><td>50 to 75% of fleet memory</td><td>No sign of it. Teardowns show VMs kept up, with memory trimmed by a balloon and a per-second scheduler inside.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium-high</td></tr>
+      <tr><td>2</td><td><b>Cheaper model mix</b>: small models for sub-agents, compaction and heartbeats</td><td>Routing 93% of calls to a small model cut cost 74%, with accuracy down from 86% to 80%.</td><td>1.5 to 3x on cost per token</td><td>Partly. Meta says specialized models serve Muse; September teardowns showed sub-agents on the main model.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>3</td><td><b>Cache discipline</b>: fixed prefix, tool stubs, compaction that reuses the prefix, memory frozen per session</td><td>Hit rates of 85 to 96%. Going from 70% to 95% cuts the input bill about 2.5x.</td><td>1.3 to 2.5x</td><td>Partly. The API gives 88 to 95% off cached input; a separate compaction model cannot share the prefix.</td><td class="nw"><span class="pips g" style="--n:5"></span><br>High</td></tr>
+      <tr><td>4</td><td><b>Next chip generation</b></td><td>Vera Rubin gives 1.8 to 2.0x the tokens per dollar and per megawatt of GB300 on agent workloads.</td><td>1.5 to 2x</td><td>On order. Meta has Nvidia, AMD and reported Google chip deals; its own MTIA 450 and 500 are due in 2027.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium-high</td></tr>
+      <tr><td>5</td><td><b>Serving software</b>: fused expert kernels, split prefill and decode, cache-aware routing</td><td>1.7x in six weeks on unchanged chips. Cache-aware routing gave about 3x the throughput of round-robin.</td><td>1.3 to 2x</td><td>Partly. Meta runs split prefill and decode with sticky routing in production.</td><td class="nw"><span class="pips g" style="--n:5"></span><br>High</td></tr>
+      <tr><td>6</td><td><b>Browser snapshot diet</b>: send differences, keep snapshots on disk, refer to elements by ID</td><td>One page snapshot costs 16K to over 100K tokens. The same browser tool cost 2.7K tokens a step in a minimal loop and 35K inside a full agent.</td><td>1.3 to 2x; 2 to 4x on browser tasks</td><td>Not known.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium-high</td></tr>
+      <tr><td>7</td><td><b>Replay</b> of recorded actions and plans</td><td>Plan caching halved cost at 96.6% of best accuracy. Cached browser actions replay with no model call.</td><td>1.2 to 2x; 3 to 10x on repeated flows</td><td>Skills exist. Replay of recorded actions is not reported.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>8</td><td><b>Clearing old tool results</b>, with a rolling summary</td><td>63% fewer tokens with task completion up from 71% to 91.6%. Another test cut tokens 84%.</td><td>1.2 to 1.8x</td><td>The runtime has compaction and a context-pressure step; details unknown.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium-high</td></tr>
+      <tr><td>9</td><td><b>Background gating</b>, with off-peak runs for work that can wait</td><td>Batch tiers are 50% off. A full-context check every 30 minutes is estimated at about $85 a month on a frontier model.</td><td>1.1 to 1.5x</td><td>Meta's CFO named off-peak capacity as a lever.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>10</td><td><b>Tier idle disks</b> to object storage</td><td>Cold storage lists about 25x cheaper per GB than hot at one sandbox vendor.</td><td>60 to 95% of storage cost for inactive users</td><td>Each user has a 100 GB volume. Tiering is unknown.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span><br>Medium-high</td></tr>
+      <tr><td>11</td><td><b>Shrink the idle footprint</b>: embedded database, shared embedding service, browser on demand</td><td>Scale-to-zero Postgres is sold as 7.5x cheaper for idle workloads.</td><td>30 to 60% of the idle 2 GB</td><td>No. Each VM carries its own Postgres and embedding model.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Medium-low</td></tr>
+      <tr><td>12</td><td><b>Merchant APIs</b> in place of browser checkout</td><td>81% of agent-placed orders still went through ordinary checkout pages in late November 2026.</td><td>10 to 50x per covered checkout; 1.05 to 1.3x overall by end of 2027</td><td>Checkout runs through Link by Stripe in a browser.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low-medium</td></tr>
+      <tr><td>13</td><td><b>Better drafters</b></td><td>A leading drafter's speedup falls from 5.1x on one request to 2.8x at 32.</td><td>1.1 to 1.5x on output only</td><td>Yes for the open models, so the gain is mostly banked.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span><br>Medium</td></tr>
+      <tr><td>14</td><td><b>Further quantization</b></td><td>8-bit to 4-bit weights gave 2.98x per dollar. An 8-bit cache needs 54% of the memory at best.</td><td>1.0 to 1.3x</td><td>Yes. Spark Open ships with 4-bit weights, so the big step is banked.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span><br>Low</td></tr>
+      <tr><td>15</td><td><b>On-device offload</b></td><td>A router that is right 80% of the time cut cloud cost 59%, on single-turn chat.</td><td>Small</td><td>No. Glimmer 30B needs a Mac or PC with 24 to 32 GB.</td><td class="nw"><span class="pips g" style="--n:1"></span><span class="pips off" style="--n:4"></span><br>Low</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Gains are over about a year and on top of what Muse already does. Muse's real cache hit rate, tokens per task, share of background work and cost split are not public, so every range depends on an unknown starting point.</p>
+</section>
+
+<section class="panel s6">
+  <h3>Serving software, and why drafters fade under load</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 560 226" role="img" aria-label="Speedup from speculative decoding at one request and at 32 concurrent requests. DFlash on Qwen3-8B falls from 5.1 to 2.8 times. DFlash on Llama 3.1 8B falls from 2.4 to 1.6. EAGLE-3 on Llama 3.1 8B falls from 1.9 to 0.6, below break-even">
+      <text x="150" y="14" text-anchor="middle" class="mo">1 REQUEST AT A TIME</text>
+      <text x="360" y="14" text-anchor="middle" class="mo">32 AT ONCE</text>
+      <path class="d-faint" d="M150 24 V212 M360 24 V212"/>
+      <path class="d-dash" d="M104 184 H420"/>
+      <text x="98" y="188" text-anchor="end" class="sm mu">no gain, 1.0x</text>
+      <path class="d-accline" d="M150 36.4 L360 119.2"/>
+      <path class="d-accline" d="M150 133.6 L360 162.4"/>
+      <path d="M150 151.6 L360 198.4" fill="none" stroke="var(--third)" stroke-width="2"/>
+      <circle class="d-dot" cx="150" cy="36.4" r="3.5"/><circle class="d-dot" cx="360" cy="119.2" r="3.5"/>
+      <circle class="d-dot" cx="150" cy="133.6" r="3.5"/><circle class="d-dot" cx="360" cy="162.4" r="3.5"/>
+      <circle class="d-dot2" cx="150" cy="151.6" r="3.5"/><circle class="d-dot2" cx="360" cy="198.4" r="3.5"/>
+      <text x="140" y="40" text-anchor="end" class="hd">5.1x</text>
+      <text x="140" y="134" text-anchor="end" class="hd">2.4x</text>
+      <text x="140" y="158" text-anchor="end" class="hd th">1.9x</text>
+      <text x="370" y="123"><tspan class="hd">2.8x</tspan> DFlash, Qwen3-8B</text>
+      <text x="370" y="166"><tspan class="hd">1.6x</tspan> DFlash, Llama 3.1 8B</text>
+      <text x="370" y="204" class="th"><tspan class="hd">0.6x</tspan> EAGLE-3, Llama 3.1 8B</text>
+    </svg>
+    <figcaption>Speedup over plain decoding, from the DFlash authors' own tests on small models <span class="ev t">Published</span>. An independent benchmark reports the same pattern at rack scale. Meta's 3.7x figure for its drafter is a single-request number, and drafting only speeds up output, the minority of an agent's tokens.</figcaption>
+  </figure>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>On the same chip</th><th>Gain</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>8-bit to 4-bit expert weights</td><td class="n">2.98x per dollar</td><td><span class="ev t">Measured</span> already in Muse's baseline</td></tr>
+      <tr><td>Six weeks of software tuning after a model launch</td><td class="n">1.7x</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Split prefill and decode</td><td class="n">1.5 to 2.2x queries per second</td><td><span class="ev m">Meta</span> in production</td></tr>
+      <tr><td>Cache-aware request routing</td><td class="n">Hits up from 56% to 76%</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Cache spill to main memory</td><td>Helps when main memory is 1.5 to 3x the GPU's cache capacity</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Cache spill to SSD</td><td>Lost in the one test: 52M against 121M tokens per dollar</td><td><span class="ev t">Measured</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel s6">
+  <h3>Chips</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Platform</th><th>Tokens per dollar, GB300 = 1</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Nvidia GB300 (Blackwell Ultra)</td><td class="n"><span class="hb o" style="--v:40"></span> 1.0</td><td>Baseline</td></tr>
+      <tr><td>Nvidia Vera Rubin</td><td class="n"><span class="hb" style="--v:76"></span> 1.8 to 2.0</td><td><span class="ev t">Measured</span> four models, agent workload</td></tr>
+      <tr><td>AWS Trainium3</td><td class="n"><span class="hb" style="--v:91"></span> up to 2.28</td><td><span class="ev l">Unverified</span> preview, read second-hand</td></tr>
+      <tr><td>Google TPU v7</td><td class="n"><span class="hb" style="--v:22"></span> 0.54</td><td><span class="ev t">Measured</span> when GB300 runs 4-bit weights, which TPU v7 lacks</td></tr>
+      <tr><td>AMD MI450</td><td>"Up to 30% more than Rubin"</td><td><span class="ev l">Unverified</span> vendor claim</td></tr>
+      <tr><td>Meta MTIA 450 and 500</td><td>No public figure. Due in 2027</td><td><span class="ev m">Meta</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">"Per dollar" divides measured throughput by an analyst's modelled cost per chip-hour, so it is part measurement and part estimate. Meta is reported to serve with SGLang and to run TPU v7 in production already.</p>
+  <ul class="tight" style="margin-top:10px">
+    <li>A like-for-like chip gain for 2027 is about 2x per dollar, where the new chips are deployed.</li>
+    <li>Rivals to Nvidia win or lose by model, precision and how mature their software is. AMD's current chip was 2 to 4x worse per dollar than Nvidia's a week after one model release.</li>
+    <li>At about 250 KB of cache per token, a full 1M-token context needs roughly 250 GB, close to a whole GPU. For a persistent agent, where the cache lives matters more than decode speed <span class="ev g">Guess</span>.</li>
+  </ul>
+</section>
+
+<section class="panel s7">
+  <h3>What breaks a prompt cache</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 214" role="img" aria-label="A prompt is laid out as system prompt and tool stubs, then a memory snapshot, then append-only history, then the new turn. Everything before the new turn can be cached. Changing the tool set, editing memory mid-session, rewriting history or switching model breaks the cache from that point on">
+      <text x="10" y="16" class="mo">CACHED PREFIX: BILLED AT ABOUT A TENTH</text>
+      <text x="570" y="16" class="mo">FULL PRICE</text>
+      <path class="d-line" d="M10 24 H556 M10 20 V28 M556 20 V28 M570 24 H710 M570 20 V28 M710 20 V28"/>
+      <rect class="d-acc" x="10" y="36" width="180" height="48"/>
+      <text x="20" y="56" class="hd">System prompt</text>
+      <text x="20" y="72" class="sm">and tool stubs</text>
+      <rect class="d-acc" x="190" y="36" width="136" height="48"/>
+      <text x="200" y="56" class="hd">Memory snapshot</text>
+      <text x="200" y="72" class="sm">frozen for the session</text>
+      <rect class="d-acc" x="326" y="36" width="230" height="48"/>
+      <text x="336" y="56" class="hd">History</text>
+      <text x="336" y="72" class="sm">append only</text>
+      <rect class="d-box" x="570" y="36" width="140" height="48"/>
+      <text x="580" y="56" class="hd">New turn</text>
+      <text x="580" y="72" class="sm">and fresh tool results</text>
+      <path class="d-dash" d="M40 84 V112 M168 84 V140 M258 84 V112 M400 84 V112 M530 84 V140"/>
+      <text x="14" y="126" class="sm gu">a timestamp in the prompt</text>
+      <text x="104" y="154" class="sm gu">tools added or removed mid-task</text>
+      <text x="204" y="126" class="sm gu">memory edited mid-session</text>
+      <text x="352" y="126" class="sm gu">history rewritten by compaction</text>
+      <text x="462" y="154" class="sm gu">a switch to another model</text>
+      <text x="10" y="186" class="sm mu">A break re-bills everything to its right at full price. Fixes: date only in the prompt, load tools as name-only stubs,</text>
+      <text x="10" y="202" class="sm mu">write memory to files and show it next session, compact rarely and from the same prefix, hand easy work to sub-agents.</text>
+    </svg>
+    <figcaption>The rules are published by Manus and by the Claude Code team, which treats a drop in hit rate as an incident <span class="ev t">Published</span>. Which of these breaks apply to Muse is not known.</figcaption>
+  </figure>
+</section>
+
+<section class="panel s5">
+  <h3>What the hit rate does to the input bill</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Cache hit rate</th><th>Input bill, share of list price</th></tr></thead>
+    <tbody>
+      <tr><td>50%</td><td class="n"><span class="hb o" style="--v:110"></span> 55%</td></tr>
+      <tr><td>70%</td><td class="n"><span class="hb o" style="--v:74"></span> 37%</td></tr>
+      <tr><td>85%</td><td class="n"><span class="hb" style="--v:47"></span> 23.5%</td></tr>
+      <tr><td>90%</td><td class="n"><span class="hb" style="--v:38"></span> 19%</td></tr>
+      <tr><td>96%</td><td class="n"><span class="hb" style="--v:27"></span> 13.6%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Arithmetic for a cache read priced at a tenth of fresh input. Green rows span the hit rates reported for coding agents. With Wonder's 95% discount the floor is lower still.</p>
+  <ul class="tight" style="margin-top:10px">
+    <li>Once most input is cached, output tokens and cache writes become a large share of the bill.</li>
+    <li>A 5-minute cache suits live chat. Jobs that wake every 30 minutes need a 1-hour cache or a small separate context.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h3>Measured savings in agent harnesses</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Technique</th><th>Saving</th><th>Effect on quality</th><th>Evidence</th><th>The catch</th></tr></thead>
+    <tbody>
+      <tr><td>Load tool definitions on demand</td><td class="n"><span class="hb" style="--v:85"></span> 85% of definition tokens</td><td>Tool choice improved, 79.5% to 88.1%</td><td><span class="ev t">Published</span> Anthropic, Nov 2025</td><td>Not worth it under about 10 tools</td></tr>
+      <tr><td>Clear stale tool results</td><td class="n"><span class="hb" style="--v:84"></span> 84% of tokens, 100-turn test</td><td>Runs finished that had run out of context</td><td><span class="ev t">Published</span> Anthropic, Sep 2025</td><td>Each edit breaks the cached prefix</td></tr>
+      <tr><td>Keep the last five tool results, plus a rolling summary</td><td class="n"><span class="hb" style="--v:63"></span> 63%</td><td>Completion up, 71% to 91.6%</td><td><span class="ev t">Measured</span> Microsoft, Jun 2026</td><td>Pruning without the summary doubled early stops</td></tr>
+      <tr><td>Model writes code that calls the tools</td><td class="n"><span class="hb" style="--v:37"></span> 37% on average; 32 to 81% elsewhere</td><td>Small gains</td><td><span class="ev t">Published</span> Anthropic, Cloudflare</td><td>Adds overhead on single calls; needs a sandbox</td></tr>
+      <tr><td>Reuse plans from finished runs</td><td class="n"><span class="hb" style="--v:50"></span> 50% of cost</td><td>96.6% of best accuracy</td><td><span class="ev t">Measured</span> Stanford, 2025</td><td>Works only on recurring task shapes</td></tr>
+      <tr><td>Route easy calls to a small model</td><td class="n"><span class="hb" style="--v:74"></span> 74% of cost</td><td>Accuracy down, 86% to 80%</td><td><span class="ev t">Published</span> LangChain and Nvidia, Aug 2026</td><td>The judge took 21% of spend; caches are per model</td></tr>
+      <tr><td>Batch or flex pricing for work that can wait</td><td class="n"><span class="hb" style="--v:50"></span> 50% of price</td><td>None</td><td><span class="ev t">Published</span> OpenAI, Google, Anthropic</td><td>Results arrive late; capacity can be refused at peak</td></tr>
+      <tr><td>Retrieve memories in place of replaying history</td><td class="n"><span class="hb" style="--v:90"></span> over 90% of read tokens</td><td>Full history scored 33 to 35 points higher on two of three tests</td><td><span class="ev t">Published</span> saving; <span class="ev t">Measured</span> accuracy</td><td>Cheaper only once users return often</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Most savings figures are vendor-published and few have been replicated. The very large claims for code-writing agents, 98% and more, are best cases on very large APIs.</p>
+</section>
+
+<section class="panel s7">
+  <h3>What an idle sandbox costs elsewhere</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Product</th><th>While idle</th><th>Wake time</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Alibaba Agent Sandbox, used by Kimi</td><td>Deep hibernation: storage only, no CPU or memory charge</td><td>"Seconds"</td><td><span class="ev t">Published</span></td></tr>
+      <tr><td>E2B</td><td>Paused with memory saved; not billed</td><td class="n">0.21 s median</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Cloudflare Sandbox</td><td>Sleeps after 10 minutes</td><td class="n">0.86 s</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Vercel Sandbox</td><td>Files kept, memory lost</td><td class="n">0.85 s</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Modal</td><td>No pause; a snapshot starts a new sandbox</td><td class="n">1.04 s</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Fly Sprites</td><td>Pauses about 30 s after going idle; storage only</td><td class="n">1.72 s</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>Daytona</td><td>Stopped: disk only</td><td class="n">2.38 s</td><td><span class="ev t">Measured</span></td></tr>
+      <tr><td>AWS AgentCore</td><td>Idle CPU is free unless a background process runs</td><td>n/a</td><td><span class="ev t">Published</span></td></tr>
+      <tr><td>Muse</td><td>VM stays up. A balloon trims 7.7 GiB to about 2 GB</td><td>Always on</td><td><span class="ev t">Observed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Wake times are medians from one independent benchmark of 11 providers, November 2026. No vendor wakes a sandbox on its own timer: all of them wake on a request or an API call.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Sleeping an idle agent</h3>
+  <figure>
+    <svg class="dg" viewBox="0 0 520 168" role="img" aria-label="A proposed life cycle: a running VM is suspended to SSD when idle and archived to object storage after weeks. A message, a connector event or a timer kept outside the VM wakes it">
+      <defs><marker id="a15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="d-acc" x="10" y="24" width="150" height="66" rx="6"/>
+      <text x="22" y="46" class="hd">Running</text>
+      <text x="22" y="63" class="sm">2 vCPU, about 2 GB held</text>
+      <text x="22" y="78" class="sm">even when idle</text>
+      <rect class="d-third" x="185" y="24" width="150" height="66" rx="6"/>
+      <text x="197" y="46" class="hd">Suspended</text>
+      <text x="197" y="63" class="sm">memory image on SSD</text>
+      <text x="197" y="78" class="sm">wakes in 0.1 to 2 s</text>
+      <rect class="d-plain" x="360" y="24" width="150" height="66" rx="6"/>
+      <text x="372" y="46" class="hd">Archived</text>
+      <text x="372" y="63" class="sm">disk in object storage</text>
+      <text x="372" y="78" class="sm">about 25x cheaper per GB</text>
+      <path class="d-line" d="M160 46 H183" marker-end="url(#a15)"/>
+      <path class="d-line" d="M335 46 H358" marker-end="url(#a15)"/>
+      <text x="172" y="16" text-anchor="middle" class="sm mu">idle</text>
+      <text x="347" y="16" text-anchor="middle" class="sm mu">weeks</text>
+      <path class="d-line" d="M260 90 C260 128, 85 128, 85 93" marker-end="url(#a15)"/>
+      <path class="d-dash" d="M435 90 C435 144, 60 144, 60 93" marker-end="url(#a15)"/>
+      <text x="172" y="162" text-anchor="middle" class="sm gu">a message, a connector event, or a timer kept outside the VM</text>
+    </svg>
+    <figcaption>A design sketch from vendor practice, not a described Muse feature. <span class="ev g">Guess</span></figcaption>
+  </figure>
+  <div class="tw" style="margin-top:10px"><table>
+    <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Hourly list price, 2 vCPU sandbox at Alibaba</td><td class="n">CNY 0.351 running</td><td class="n">CNY 0.037 hibernated</td></tr>
+      <tr><td>Restore of a 2 GB guest, Cloud Hypervisor</td><td class="n">7,140 ms</td><td class="n">83 ms, lazy</td></tr>
+      <tr><td>Memory held right after restore</td><td class="n">2,048 MB</td><td class="n">7 MB</td></tr>
+      <tr><td>Disk per GB-month, one vendor's list</td><td class="n">$0.50 hot</td><td class="n">$0.02 cold</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The price row is my arithmetic on list prices. The restore figures are the patch author's benchmark from March 2026 <span class="ev t">Published</span>.</p>
+</section>
+
+<section class="panel">
+  <h3>Where the levers collide</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Lever</th><th>Confidential VM mode</th><th>Prompt cache</th><th>Always-on scheduling</th><th>Answer quality</th></tr></thead>
+    <tbody>
+      <tr><td>Suspend idle VMs</td><td><b>Blocks it.</b> The host cannot read encrypted guest memory, and no public snapshot or live migration exists for SEV-SNP.</td><td>None</td><td><b>Blocks it</b> while a per-second scheduler runs inside. Timers must move outside the VM.</td><td>A wake delay of 0.1 to 2 s</td></tr>
+      <tr><td>Move cold memory to SSD</td><td><b>Blocks it.</b> The host cannot swap private pages.</td><td>None</td><td>None</td><td>Slower first touch</td></tr>
+      <tr><td>Light tier with shared services</td><td>Mutually exclusive</td><td>None</td><td>Needs an outside scheduler</td><td>Weaker isolation between users</td></tr>
+      <tr><td>Small-model routing</td><td>None</td><td><b>Collides.</b> Caches are per model, so a mid-session switch re-bills the whole prefix.</td><td>None</td><td>About 6 points of accuracy in the best-documented test</td></tr>
+      <tr><td>Clearing tool results, compaction</td><td>None</td><td><b>Collides.</b> Every edit of history breaks the prefix.</td><td>None</td><td>Better with a summary, worse without</td></tr>
+      <tr><td>Lazy tool loading</td><td>None</td><td>Collides unless name-only stubs sit in the prefix</td><td>None</td><td>Improves tool choice</td></tr>
+      <tr><td>Off-peak background work</td><td>None</td><td>The cache has expired by the time the job runs</td><td>Delays results</td><td>None</td></tr>
+      <tr><td>Drafters and 4-bit weights</td><td>None</td><td>None</td><td>None</td><td>Drafting is lossless; 4-bit costs about 1% on large models</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The Confidential VM column is reasoning from how SEV-SNP works and from a 2024 measurement study, which also found boot 102 to 231% slower and up to 431% slowdown for guests that sleep and wake often. No source documents these limits for Muse's hypervisor.</p>
+</section>
+
+<section class="panel guess s6">
+  <h3>What this changes in the roadmap's cost split <span class="ev g">Proposal</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Roadmap step</th><th>Verdict</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Small-model routing, x0.40</td><td>Keep, but it is the least proven step</td><td>The best public test saved 74% and lost 6 points. Route at sub-agent boundaries to keep the cache.</td></tr>
+      <tr><td>Cache hits above 90%, x0.70</td><td>Keep</td><td>Matches moving the hit rate from about 80% to 95%.</td></tr>
+      <tr><td>4-bit weights and a drafter, x0.60</td><td><b>Replaced</b> by newer chips and serving software</td><td>Both are already in Muse's baseline, and drafter gains fade under load. Rubin-class chips and tuning are worth 2 to 4x where deployed.</td></tr>
+      <tr><td>Fewer tokens per task, x0.75</td><td>Conservative</td><td>Clearing tool results alone saved 39 to 84% in tests.</td></tr>
+      <tr><td>Off-peak work and VM hibernation, x0.80</td><td>Keep, with conditions</td><td>Hibernation needs timers outside the VM and cannot apply in Confidential VM mode.</td></tr>
+      <tr><td>Custom chips begin, x0.90</td><td>Keep</td><td>MTIA 450 is due in early 2027 with no public numbers.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The roadmap's waterfall has been relabelled to match. Its end point, about one tenth of today's cost, is unchanged.</p>
+</section>
+
+<section class="panel s6">
+  <h3>What nobody has published</h3>
+  <ul class="tight">
+    <li>Muse's cache hit rate, tokens per shopping task, or share of tokens spent on background jobs.</li>
+    <li>Meta's fleet utilization, or how much agent work can wait for off-peak hours. One production trace shows night requests at 17.6% of daytime while GPU use only falls from 74.8% to 61.4% <span class="ev l">Unverified</span>.</li>
+    <li>An audited production result for model routing at equal quality.</li>
+    <li>Drafter results on an 800B-class model at production batch sizes.</li>
+    <li>A controlled comparison of browser checkout against merchant-API checkout.</li>
+    <li>A breakdown of what fills the 2 GB an idle Muse VM holds.</li>
+    <li>How ballooning, snapshots or host swap behave under SEV-SNP in Muse's hypervisor.</li>
+    <li>Any cost or performance-per-watt figure for Meta's MTIA 450 and 500.</li>
+  </ul>
 </section>
 
 <!-- ============ INFRA ============ -->
@@ -2215,6 +2696,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <ul class="tight">
       <li><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta Newsroom: Introducing Muse (8 Sep 2026)</a></li>
       <li><a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">muse.ai: How We Built Safety Into Muse</a></li>
+      <li><a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/">Meta Newsroom: Meet Muse Charm (3 Dec 2026)</a></li>
       <li><a href="https://muse.ai/blog/how-we-designed-muse">muse.ai: How We Designed Muse</a></li>
       <li><a href="https://muse.ai/security-and-privacy">muse.ai: Security and privacy</a></li>
       <li><a href="https://ai.meta.com/blog/introducing-muse-spark-msl/">Meta AI: Introducing Muse Spark (8 Apr 2026)</a></li>
@@ -2271,6 +2753,34 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       <li><a href="https://www.deeplearning.ai/the-batch/an-unexpected-open-weights-leader">The Batch: Xiaomi MiMo-V2.6</a></li>
       <li><a href="https://www.alibabacloud.com/blog/pushing-qwen3-max-thinking-beyond-its-limits_602834">Alibaba Cloud: Qwen3-Max-Thinking heavy mode</a></li>
       <li><a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Epoch AI: Colossus 2</a></li>
+    </ul>
+    <ul class="tight">
+      <li><b>Cost technologies</b></li>
+      <li><a href="https://inferencex.semianalysis.com/hardware/vera-rubin-nvl72-vs-gb300-nvl72-agentx-results">InferenceX: Vera Rubin against GB300 on agent workloads</a></li>
+      <li><a href="https://inferencex.semianalysis.com/blog/b200-glm5-nvfp4-vs-h200-fp8-3-6x-perf-per-dollar">InferenceX: 4-bit against 8-bit weights</a></li>
+      <li><a href="https://inferencex.semianalysis.com/blog/deepseekv4-16t-day-0-to-day-43-performance">InferenceX: six weeks of serving tuning</a></li>
+      <li><a href="https://arxiv.org/html/2602.06036v1">DFlash drafter paper (arXiv 2602.06036)</a></li>
+      <li><a href="https://proceedings.mlsys.org/paper_files/paper/2026/hash/97dc07f1253ab33ee514f395a82fa7cc-Abstract-Conference.html">Meta at MLSys 2026: disaggregated serving</a></li>
+      <li><a href="https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/">Meta: MTIA chips roadmap</a></li>
+      <li><a href="https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything">Claude blog: prompt caching in Claude Code</a></li>
+      <li><a href="https://www.anthropic.com/news/context-management">Anthropic: context editing</a></li>
+      <li><a href="https://www.anthropic.com/engineering/advanced-tool-use">Anthropic: tool search and programmatic tool calling</a></li>
+      <li><a href="https://arxiv.org/html/2606.10209">Microsoft: pruning tool results (arXiv 2606.10209)</a></li>
+      <li><a href="https://arxiv.org/abs/2506.14852">Agentic Plan Caching (arXiv 2506.14852)</a></li>
+      <li><a href="https://langchain.com/blog/switchyard-agent-routing-benchmark">LangChain and Nvidia: agent routing benchmark</a></li>
+      <li><a href="https://cryptoslate.com/ai-shopping-bots-are-using-ordinary-checkouts-forcing-stores-to-decide-which-orders-to-trust/">CryptoSlate: agent orders still use ordinary checkouts</a></li>
+      <li><a href="https://help.aliyun.com/en/agent-sandbox/product-overview/billing-overview">Alibaba Cloud: Agent Sandbox billing</a></li>
+      <li><a href="https://aimultiple.com/ai-agent-sandbox">AIMultiple: agent sandbox benchmark</a></li>
+      <li><a href="https://github.com/cloud-hypervisor/cloud-hypervisor/pull/7800">Cloud Hypervisor: on-demand restore</a></li>
+      <li><a href="https://fly.io/blog/design-and-implementation/">Fly.io: design of Sprites</a></li>
+      <li><a href="https://dse.in.tum.de/wp-content/uploads/2024/11/sigmetrics25summer-CVM-Explained.pdf">Misono et al.: confidential VM overheads</a></li>
+      <li><a href="https://engineering.fb.com/2022/06/20/data-infrastructure/transparent-memory-offloading-more-memory-at-a-fraction-of-the-cost-and-power/">Meta Engineering: Transparent Memory Offloading</a></li>
+      <li><b>Plans and Charm</b></li>
+      <li><a href="https://www.meta.com/help/subscriptions/1021145227643680/">Meta help: Muse subscriptions</a></li>
+      <li><a href="https://dev.meta.ai/docs/pricing-rate-limits.md">Meta developer docs: API pricing</a></li>
+      <li><a href="https://dev.meta.ai/docs/muse-code/subscriptions.md">Meta developer docs: Muse Code plans</a></li>
+      <li><a href="https://www.meta.com/muse-charm/charm/">Meta store: Muse Charm</a></li>
+      <li><a href="https://www.verizon.com/support/muse-charm-faqs/">Verizon: Muse Charm FAQ</a></li>
     </ul>
   </div>
 </section>
