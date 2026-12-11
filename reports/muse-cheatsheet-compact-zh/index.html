@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一页看懂 Meta Muse</title>
+<meta name="claude:search" content="以图为主的 Meta Muse 个人智能体应用速览：架构、模型、套餐、硬件、记忆、运行时循环、隐藏功能、竞品、2027 路线图提案和降本手段。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a wall chart. Sixteen small tiles on a 12-column grid; each tile is one diagram with a caption,
+   drawn at 1:1 so the type stays readable. Same evidence colours as the full reference card. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --wash: #f4f6f7; --ink: #15212a; --muted: #56646e; --line: #cfd8dc;
+  --accent: #0b6f6c; --accent-soft: #dcefec; --third: #3555ad; --third-soft: #e3e9f8;
+  --guess: #a9540a; --guess-soft: #fbeeda; --unknown: #6d737b; --unknown-soft: #eceef0;
+  --display: "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 11.5px/1.5 var(--body); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 18px 32px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; padding: 16px 0 10px; }
+h1 { font: 800 30px/1 var(--display); font-stretch: 78%; margin: 0; }
+header p { margin: 0; color: var(--muted); max-width: 96ch; flex: 1 1 380px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 6px 0 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
+.ev { display: inline-block; font: 600 9.5px/1 var(--body); letter-spacing: .02em; text-transform: uppercase; padding: 3px 4px 2px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.ev.m { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.ev.t { background: var(--third-soft); color: var(--third); border: 1px solid var(--third); }
+.ev.g { background: var(--guess-soft); color: var(--guess); border: 1px dashed var(--guess); }
+.ev.u { background: var(--unknown-soft); color: var(--unknown); border: 1px solid var(--unknown); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
+.tile { grid-column: span 12; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px 9px; min-width: 0; }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; }
+@media (max-width: 1000px) { .s3, .s4, .s5, .s6, .s7 { grid-column: span 12; } }
+.tile.guess { border: 1px dashed var(--guess); background: linear-gradient(var(--guess-soft), var(--guess-soft)) top / 100% 4px no-repeat; }
+h2 { font: 700 13px/1.2 var(--display); font-stretch: 88%; margin: 0 0 7px; display: flex; align-items: baseline; gap: 7px; }
+h2 i { font: 600 9px/1 var(--mono); font-style: normal; color: var(--muted); letter-spacing: .06em; }
+.cap { color: var(--muted); font-size: 10.5px; margin: 6px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+@media (max-width: 1000px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats div { padding: 7px 10px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.stats b { display: block; font: 800 19px/1.1 var(--display); font-stretch: 82%; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--muted); font-size: 10px; }
+.mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 8px; }
+.mini.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mini b { display: block; font: 800 16px/1.1 var(--display); font-stretch: 82%; font-variant-numeric: tabular-nums; }
+.mini span { color: var(--muted); font-size: 10px; }
+.mini b em { font-style: normal; color: var(--muted); font-weight: 600; font-size: 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.pill { font-size: 10.5px; padding: 2px 7px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); white-space: nowrap; }
+.pill.t { border-color: var(--third); background: var(--third-soft); }
+.pill.n { border-color: var(--guess); background: var(--guess-soft); font-weight: 600; }
+.pips { display: inline-block; height: 8px; width: calc(var(--n) * 8px - 3px); vertical-align: -1px; background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 8px); }
+.pips.off { background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 8px); margin-left: 3px; }
+table { border-collapse: collapse; width: 100%; font-size: 10.5px; line-height: 1.3; }
+th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+th { font: 600 10px/1.2 var(--body); letter-spacing: .03em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.c, th.c { text-align: center; padding-right: 4px; }
+.tw { overflow-x: auto; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); vertical-align: -1px; }
+.dot.y { background: var(--accent); }
+.dot.h { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.dot.q { border-color: var(--unknown); border-style: dotted; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .cols3 { grid-template-columns: 1fr; } }
+.cols3 h3 { font: 600 10.5px/1 var(--body); letter-spacing: .04em; color: var(--muted); margin: 0 0 5px; }
+ul { margin: 0; padding-left: 15px; } li { margin: 0 0 2px; }
+svg { display: block; width: 100%; height: auto; color: var(--ink); font-family: var(--body); }
+svg text { fill: currentColor; font-size: 11px; }
+svg text.sm { font-size: 9.5px; } svg text.mu { fill: var(--muted); } svg text.hd { font-weight: 600; }
+svg text.mo { font-family: var(--body); font-size: 9.5px; letter-spacing: .08em; fill: var(--muted); }
+svg text.ac { fill: var(--accent); } svg text.th { fill: var(--third); } svg text.gu { fill: var(--guess); }
+svg text.big { font: 800 20px/1 var(--display); font-stretch: 82%; }
+.d-box { fill: #fff; stroke: currentColor; stroke-width: 1.1; }
+.d-plain { fill: var(--wash); stroke: var(--line); stroke-width: 1.1; }
+.d-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.d-third { fill: var(--third-soft); stroke: var(--third); stroke-width: 1.2; }
+.d-guess { fill: var(--guess-soft); stroke: var(--guess); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.d-unk { fill: var(--unknown-soft); stroke: var(--unknown); stroke-width: 1.1; stroke-dasharray: 3 3; }
+.d-line { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.d-dash { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-dasharray: 4 3; }
+.d-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+.f-acc { fill: var(--accent); } .f-third { fill: var(--third); } .f-unk { fill: var(--unknown); } .f-guess { fill: var(--guess); }
+footer { margin-top: 14px; color: var(--muted); font-size: 10.5px; }
+.sx { overflow-x: auto; }
+@media (max-width: 700px) { .sx svg { min-width: var(--mw); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+
+<header>
+  <h1>一页看懂 Meta Muse</h1>
+  <p>Meta 的个人 AI 智能体为每位用户运行在一台专属云端电脑上，另有一套独立系统审批它的每个动作。十六张图，依据截至 2026 年 12 月 10 日的公开资料整理。<a href="https://claude.ai/artifact/GVvvi46TWiJRNPQBCeuSUt" target="_blank" rel="noopener">完整参考版（英文）</a></p>
+</header>
+<div class="legend">
+  <span><span class="ev m">Meta</span> Meta 官方说法</span>
+  <span><span class="ev t">第三方</span> 媒体、测试者、拆解分析</span>
+  <span><span class="ev g">推测</span> 我的推断或提案</span>
+  <span><span class="ev u">未知</span> 尚未公开</span>
+  <span>图中：青绿色 = Meta 官方说法，蓝色 = 外部来源，琥珀色虚线 = 推测。</span>
+</div>
+
+<main class="grid">
+
+<div class="stats" style="grid-column: span 12">
+  <div><b>1000 万+</b><span>六周内在美国和加拿大创建的智能体 <span class="ev m">Meta</span></span></div>
+  <div><b>~25%</b><span>其中任意一天有人使用的比例 <span class="ev m">Meta</span></span></div>
+  <div><b>&gt;$200</b><span>平均每笔购物金额；四分之一周活用户会购物 <span class="ev m">Meta</span></span></div>
+  <div><b>339</b><span>12 月 10 日目录中列出的连接器 <span class="ev t">第三方</span></span></div>
+  <div><b>100 万</b><span>Spark 和 Wonder 的上下文 token 数 <span class="ev m">Meta</span></span></div>
+  <div><b>$0 / 20 / 100</b><span>免费版、Power、Maximum 月费（美元） <span class="ev m">Meta</span></span></div>
+  <div><b>31</b><span>个国家：美国、加拿大、新加坡、欧盟、英国 <span class="ev m">Meta</span></span></div>
+  <div><b>&gt;10 倍</b><span>Meta 预计一年内实现的成本降幅 <span class="ev m">Meta</span></span></div>
+</div>
+
+<section class="tile s7">
+  <h2><i>01</i> 整体架构</h2>
+  <div class="sx" tabindex="0" style="--mw:660px"><svg viewBox="0 0 720 244" role="img" aria-label="客户端与每位用户专属 Linux 虚拟机内的智能体单元通信。该单元调用 Muse 模型，并向同一虚拟机内独立的安全域提出动作请求；所有发往连接器、网页和支付的流量都由安全域把关">
+    <text x="0" y="9" class="mo">入口</text><text x="140" y="9" class="mo">模型</text><text x="270" y="9" class="mo">每位用户一台 LINUX 电脑，始终在线</text><text x="620" y="9" class="mo">外部</text>
+    <rect class="d-plain" x="0" y="16" width="120" height="222" rx="6"/>
+    <text x="10" y="36" class="sm">App：iOS、Android</text><text x="10" y="54" class="sm">网页版和 Mac 应用</text><text x="10" y="72" class="sm">WhatsApp</text><text x="10" y="90" class="sm">Watch、CarPlay、iPad</text><text x="10" y="108" class="sm">Muse Charm</text><text x="10" y="126" class="sm">自制 Gadgets 设备</text><text x="10" y="144" class="sm">专属邮箱地址</text>
+    <rect class="d-acc" x="140" y="16" width="112" height="96" rx="6"/>
+    <text x="150" y="35" class="hd">Muse 模型</text><text x="150" y="53" class="sm">免费版用 Spark</text><text x="150" y="69" class="sm">付费版用 Wonder</text><text x="150" y="89" class="sm mu">托管位置</text><text x="150" y="101" class="sm mu">未披露</text>
+    <rect class="d-third" x="140" y="140" width="112" height="98" rx="6"/>
+    <text x="150" y="159" class="hd">辅助模型</text><text x="150" y="177" class="sm">安全分类器</text><text x="150" y="192" class="sm">工具调用检查器</text><text x="150" y="207" class="sm">嵌入与重排模型</text><text x="150" y="222" class="sm">记忆压缩器</text>
+    <rect class="d-box" x="270" y="16" width="332" height="222" rx="8"/>
+    <rect class="d-acc" x="280" y="26" width="150" height="202" rx="6"/>
+    <text x="290" y="45" class="hd">智能体单元</text><text x="290" y="59" class="sm mu">没有真正 root 权限的容器</text>
+    <text x="290" y="82" class="sm">Hatch 智能体循环</text><text x="290" y="100" class="sm">文件、MEMORY.md</text><text x="290" y="118" class="sm">终端、Python、Node</text><text x="290" y="136" class="sm">Postgres 与向量嵌入</text><text x="290" y="154" class="sm">调度器与钩子</text><text x="290" y="172" class="sm">技能与连接器</text><text x="290" y="190" class="sm">子智能体</text><text x="290" y="212" class="sm th">只持有替身令牌</text>
+    <rect class="d-third" x="442" y="26" width="150" height="202" rx="6"/>
+    <text x="452" y="45" class="hd">安全域</text><text x="452" y="59" class="sm mu">智能体单元无法触及</text>
+    <text x="452" y="82" class="sm">Sentinel：允许/询问/拒绝</text><text x="452" y="100" class="sm">代理检查每个请求</text><text x="452" y="118" class="sm">保管真实令牌的保险库</text><text x="452" y="136" class="sm">中介隔离的 Chromium</text><text x="452" y="154" class="sm">输入与输出分类器</text><text x="452" y="172" class="sm">内核污点追踪</text><text x="452" y="212" class="sm th">唯一出口</text>
+    <rect class="d-plain" x="620" y="16" width="100" height="222" rx="6"/>
+    <text x="630" y="36" class="hd">你</text><text x="630" y="50" class="sm">批准或拒绝</text>
+    <text x="630" y="80" class="hd">连接器</text><text x="630" y="94" class="sm">已列出 339 个</text>
+    <text x="630" y="124" class="hd">互联网</text>
+    <text x="630" y="154" class="hd">支付</text><text x="630" y="168" class="sm">Stripe Link、</text><text x="630" y="180" class="sm">一次性卡号</text>
+    <text x="630" y="210" class="hd">电话</text><text x="630" y="224" class="sm">拨打美国商家</text>
+    <path class="d-line" d="M120 126 H278" marker-end="url(#m1)"/>
+    <path class="d-line" d="M280 64 H254" marker-end="url(#m1)"/>
+    <path class="d-line" d="M280 190 H254" marker-end="url(#m1)"/>
+    <path class="d-line" d="M430 126 H440" marker-end="url(#m1)"/>
+    <path class="d-line" d="M592 126 H618" marker-end="url(#m1)" marker-start="url(#m1)"/>
+  </svg></div>
+  <p class="cap">模型提出动作，独立的安全域做决定。真实令牌只在代理处换入，模型自始至终拿不到。 <span class="ev m">Meta</span> 辅助模型和 Postgres 存储来自拆解分析 <span class="ev t">第三方</span>。</p>
+</section>
+
+<section class="tile s5">
+  <h2><i>02</i> 一次动作的全过程</h2>
+  <svg viewBox="0 0 504 244" role="img" aria-label="模型提出一个动作。Sentinel 检查策略和污点状态，给出允许、询问或拒绝。代理把替身令牌换成真实令牌，请求离开虚拟机并被记录">
+    <rect class="d-acc" x="0" y="6" width="300" height="42" rx="6"/><text x="12" y="24" class="hd">1  模型提出动作</text><text x="12" y="39" class="sm">“发送这封邮件”</text>
+    <rect class="d-third" x="0" y="68" width="300" height="42" rx="6"/><text x="12" y="86" class="hd">2  Sentinel 检查</text><text x="12" y="101" class="sm">连接器的策略，以及智能体读过什么</text>
+    <rect class="d-third" x="0" y="130" width="300" height="42" rx="6"/><text x="12" y="148" class="hd">3  代理替换令牌</text><text x="12" y="163" class="sm">替身令牌换成真实凭证</text>
+    <rect class="d-plain" x="0" y="192" width="300" height="42" rx="6"/><text x="12" y="210" class="hd">4  请求发出</text><text x="12" y="225" class="sm">并写入活动日志</text>
+    <path class="d-line" d="M150 48 V66" marker-end="url(#m1)"/><path class="d-line" d="M150 110 V128" marker-end="url(#m1)"/><path class="d-line" d="M150 172 V190" marker-end="url(#m1)"/>
+    <path class="d-line" d="M300 80 C320 80 316 30 338 30" marker-end="url(#m1)"/><path class="d-line" d="M300 89 H338" marker-end="url(#m1)"/><path class="d-line" d="M300 98 C320 98 316 148 338 148" marker-end="url(#m1)"/>
+    <rect class="d-acc" x="340" y="16" width="164" height="28" rx="14"/><text x="356" y="34" class="hd">允许</text><text x="394" y="34" class="sm">单次、按任务、限时</text>
+    <rect class="d-box" x="340" y="75" width="164" height="28" rx="14"/><text x="356" y="93" class="hd">询问你</text><text x="404" y="93" class="sm">在你的手机上</text>
+    <rect class="d-unk" x="340" y="134" width="164" height="28" rx="14"/><text x="356" y="152" class="hd">拒绝</text>
+    <text x="340" y="186" class="mo">“致命三要素”</text>
+    <circle cx="356" cy="208" r="14" fill="var(--accent)" fill-opacity=".28" stroke="var(--accent)"/><circle cx="376" cy="208" r="14" fill="var(--third)" fill-opacity=".28" stroke="var(--third)"/><circle cx="366" cy="225" r="14" fill="var(--guess)" fill-opacity=".28" stroke="var(--guess)"/>
+    <text x="402" y="204" class="sm">私有数据</text><text x="402" y="218" class="sm">不可信内容</text><text x="402" y="232" class="sm">对外发送的途径</text>
+  </svg>
+  <p class="cap">智能体一旦读过私有数据，任何离开虚拟机的请求都需要批准。每笔购物都要逐笔批准。 <span class="ev m">Meta</span></p>
+</section>
+
+<section class="tile">
+  <h2><i>03</i> 一条线看 2026</h2>
+  <div class="sx" tabindex="0" style="--mw:1040px"><svg viewBox="0 0 1260 122" role="img" aria-label="2026 年 4 月至 12 月的时间线。模型：4 月 Spark 1.0，6 月 Contemplating，7 月图像与视频及 Spark 1.1，8 月 Spark 1.2 和 Glimmer，9 月 Spark 1.3，10 月 Wonder 和 Spark Open，11 月专用模型和 Ember，12 月 Ember 1.1。产品：4 月 Meta AI 改用 Spark，9 月 8 日 Muse 应用在美国上线，10 月 Connect 大会、Gadgets SDK、加拿大和新加坡，11 月 Spaces 和语音，12 月 Charm 和欧盟">
+    <text x="0" y="46" class="mo">模型</text><text x="0" y="82" class="mo">产品</text>
+    <path class="d-faint" d="M60 43 H1240 M60 79 H1240"/>
+    <g class="mo"><text x="65" y="64">4 月</text><text x="194" y="64">5 月</text><text x="327" y="64">6 月</text><text x="455" y="64">7 月</text><text x="588" y="64">8 月</text><text x="721" y="64">9 月</text><text x="850" y="64">10 月</text><text x="983" y="64">11 月</text><text x="1112" y="64">12 月</text></g>
+    <path class="d-faint" d="M60 38 V84 M189 38 V84 M322 38 V84 M450 38 V84 M583 38 V84 M716 38 V84 M845 38 V84 M978 38 V84 M1107 38 V84"/>
+    <g class="f-acc"><circle cx="90" cy="43" r="4"/><circle cx="330" cy="43" r="4"/><circle cx="476" cy="43" r="4"/><circle cx="485" cy="43" r="4"/><circle cx="600" cy="43" r="4"/><circle cx="622" cy="43" r="4"/><circle cx="721" cy="43" r="4"/><circle cx="892" cy="43" r="5.5"/><circle cx="905" cy="43" r="4"/><circle cx="999" cy="43" r="4"/><circle cx="1012" cy="43" r="4"/><circle cx="1137" cy="43" r="4"/></g>
+    <path class="d-faint" d="M485 43 V30 M622 43 V30 M905 43 V30 M1012 43 V30"/>
+    <text x="90" y="16" class="sm">Spark 1.0</text><text x="330" y="16" class="sm">Contemplating</text><text x="476" y="16" class="sm">图像 + 视频</text><text x="485" y="30" class="sm">Spark 1.1</text><text x="600" y="16" class="sm">Spark 1.2</text><text x="622" y="30" class="sm">Glimmer</text><text x="721" y="16" class="sm">Spark 1.3</text><text x="880" y="16" class="sm hd">Wonder</text><text x="908" y="30" class="sm">Spark Open</text><text x="990" y="16" class="sm">专用模型</text><text x="1015" y="30" class="sm">Ember</text><text x="1137" y="16" class="sm">Ember 1.1</text>
+    <g class="f-third"><circle cx="90" cy="79" r="4"/><circle cx="746" cy="79" r="5.5"/><circle cx="811" cy="79" r="4"/><circle cx="849" cy="79" r="4"/><circle cx="931" cy="79" r="4"/><circle cx="957" cy="79" r="4"/><circle cx="999" cy="79" r="4"/><circle cx="1107" cy="79" r="4"/><circle cx="1132" cy="79" r="4"/></g>
+    <text x="90" y="100" class="sm">Meta AI 应用改用 Spark</text><text x="740" y="100" class="sm hd">Muse 应用，美国</text><text x="811" y="114" class="sm">Connect</text><text x="849" y="100" class="sm">Gadgets SDK</text><text x="931" y="114" class="sm">加拿大</text><text x="957" y="100" class="sm">新加坡</text><text x="999" y="114" class="sm">Spaces、语音</text><text x="1092" y="100" class="sm">Charm</text><text x="1132" y="114" class="sm">欧盟</text>
+  </svg></div>
+</section>
+
+<section class="tile s5">
+  <h2><i>04</i> 模型阶梯</h2>
+  <svg viewBox="0 0 504 196" role="img" aria-label="Artificial Analysis 12 月指数：Wonder Full 50，Wonder 44，Ember 1.1 41，Spark 1.3 37，Spark Open 25。Wonder 用于付费版 Muse，Spark 用于免费版">
+    <path class="d-faint" d="M150 4 V178 M250 4 V178 M350 4 V178"/>
+    <g class="mo"><text x="150" y="191" text-anchor="middle">0</text><text x="250" y="191" text-anchor="middle">20</text><text x="350" y="191" text-anchor="middle">40</text></g>
+    <text x="0" y="18" class="hd">Wonder Full</text><text x="0" y="31" class="sm mu">仅限 Muse Code</text><rect class="f-unk" x="150" y="8" width="250" height="16" rx="2"/><text x="406" y="21" class="hd">50</text>
+    <text x="0" y="54" class="hd">Wonder</text><text x="0" y="67" class="sm mu">输入 $4，输出 $20</text><rect class="f-acc" x="150" y="44" width="220" height="16" rx="2"/><text x="376" y="57" class="hd">44</text><text x="400" y="57" class="sm ac">Power、Maximum</text>
+    <text x="0" y="90" class="hd">Ember 1.1</text><text x="0" y="103" class="sm mu">输入 $0.07，输出 $0.35</text><rect class="f-unk" x="150" y="80" width="205" height="16" rx="2"/><text x="361" y="93" class="hd">41</text><text x="385" y="93" class="sm mu">仅 API</text>
+    <text x="0" y="126" class="hd">Spark 1.3</text><text x="0" y="139" class="sm mu">输入 $1.25，输出 $4.25</text><rect class="f-acc" x="150" y="116" width="185" height="16" rx="2"/><text x="341" y="129" class="hd">37</text><text x="365" y="129" class="sm ac">免费版</text>
+    <text x="0" y="162" class="hd">Spark Open</text><text x="0" y="175" class="sm mu">开放权重</text><rect class="d-plain" x="150" y="152" width="125" height="16" rx="2"/><text x="281" y="165" class="hd">25</text>
+  </svg>
+  <p class="cap">Artificial Analysis 指数，12 月 <span class="ev t">第三方</span>。青绿色条是 Muse 套餐提供的模型。价格为 API 每百万 token 的标价 <span class="ev m">Meta</span>。</p>
+</section>
+
+<section class="tile guess s4">
+  <h2><i>05</i> 模型可能的训练方式 <span class="ev g">推测</span></h2>
+  <svg viewBox="0 0 396 188" role="img" aria-label="推测的五步训练流程：预训练、监督微调、强化学习专家模型、蒸馏为单一模型，然后是 4 位权重和草稿模型">
+    <rect class="d-guess" x="0" y="2" width="176" height="28" rx="5"/><text x="10" y="20" class="hd">1  预训练</text><text x="188" y="20" class="sm">文本、图像、音频、视频</text>
+    <rect class="d-guess" x="0" y="40" width="176" height="28" rx="5"/><text x="10" y="58" class="hd">2  监督微调</text><text x="188" y="58" class="sm">工具使用和智能体轨迹</text>
+    <rect class="d-guess" x="0" y="78" width="176" height="28" rx="5"/><text x="10" y="96" class="hd">3  强化学习专家</text><text x="188" y="96" class="sm">按领域和推理强度各训一个</text>
+    <rect class="d-guess" x="0" y="116" width="176" height="28" rx="5"/><text x="10" y="134" class="hd">4  蒸馏成一个模型</text><text x="188" y="134" class="sm">多个教师模型，同策略</text>
+    <rect class="d-guess" x="0" y="154" width="176" height="28" rx="5"/><text x="10" y="172" class="hd">5  4 位权重、草稿模型</text><text x="188" y="172" class="sm">训练时就融入，不是事后外挂</text>
+    <path class="d-line" d="M88 30 V38 M88 68 V76 M88 106 V114 M88 144 V152"/>
+  </svg>
+  <p class="cap">三家中国实验室公开过相同的流程，Spark Open 的设计也与 Kimi K3 一致。Meta 只说明了教学链：Wonder Full 教出 Ember，Wonder 重新训练了专用模型 <span class="ev m">Meta</span>。</p>
+</section>
+
+<section class="tile s3">
+  <h2><i>06</i> Spark Open 的几个数字</h2>
+  <svg viewBox="0 0 290 40" role="img" aria-label="8160 亿参数中，每个 token 激活 420 亿，约 5%">
+    <rect class="d-plain" x="0" y="2" width="290" height="16" rx="2"/><rect class="f-acc" x="0" y="2" width="15" height="16" rx="2"/>
+    <text x="0" y="33" class="sm ac hd">每个 token 激活 420 亿</text><text x="290" y="33" text-anchor="end" class="sm mu">共 8160 亿</text>
+  </svg>
+  <div class="mini">
+    <div><b>5%</b><span>每个 token 用到的权重比例</span></div>
+    <div><b>100 万</b><span>token 上下文</span></div>
+    <div><b>4 位</b><span>Meta 推荐的量化版本</span></div>
+    <div><b>3.7 倍</b><span>草稿模型的加速（单请求时）</span></div>
+  </div>
+  <p class="cap">10 月 15 日起开放权重 <span class="ev m">Meta</span>。闭源的 Spark 和 Wonder 很可能沿用同一设计 <span class="ev g">推测</span>。</p>
+</section>
+
+<section class="tile s4">
+  <h2><i>07</i> 三档套餐</h2>
+  <svg viewBox="0 0 396 204" role="img" aria-label="免费版不收费，每周约 1 亿 Muse token，使用 Spark。Power 每月 20 美元，每周 5 亿，使用 Wonder，每天 10 通电话。Maximum 每月 100 美元，每周 30 亿，使用 Wonder，每天 20 通电话">
+    <path class="d-faint" d="M0 160 H396"/>
+    <text x="62" y="14" text-anchor="middle" class="hd">免费版</text><text x="62" y="40" text-anchor="middle" class="big">$0</text>
+    <rect class="f-unk" x="42" y="156.7" width="40" height="3.3"/><text x="62" y="150" text-anchor="middle" class="sm">约 1 亿</text>
+    <text x="62" y="176" text-anchor="middle" class="sm hd">Spark</text><text x="62" y="190" text-anchor="middle" class="sm mu">电话额度未说明</text>
+    <text x="198" y="14" text-anchor="middle" class="hd">Power</text><text x="198" y="40" text-anchor="middle" class="big">$20</text>
+    <rect class="f-acc" x="178" y="143.3" width="40" height="16.7"/><text x="198" y="137" text-anchor="middle" class="sm">5 亿</text>
+    <text x="198" y="176" text-anchor="middle" class="sm hd">Wonder</text><text x="198" y="190" text-anchor="middle" class="sm mu">每天 10 通电话</text>
+    <text x="334" y="14" text-anchor="middle" class="hd">Maximum</text><text x="334" y="40" text-anchor="middle" class="big">$100</text>
+    <rect class="f-acc" x="314" y="60" width="40" height="100"/><text x="334" y="54" text-anchor="middle" class="sm">30 亿</text>
+    <text x="334" y="176" text-anchor="middle" class="sm hd">Wonder</text><text x="334" y="190" text-anchor="middle" class="sm mu">每天 20 通电话</text>
+    <text x="0" y="203" class="mo">柱高：每周 MUSE TOKEN 额度，按比例绘制</text>
+  </svg>
+  <p class="cap">三档的功能在其他方面相同。Meta 没有定义“Muse token”；免费版额度是媒体报道的数字。 <span class="ev m">Meta</span> <span class="ev t">第三方</span></p>
+</section>
+
+<section class="tile s4">
+  <h2><i>08</i> 三类硬件</h2>
+  <svg viewBox="0 0 396 204" role="img" aria-label="Muse Charm 是 299 美元的闭源手持设备。Muse Home Link 是固件闭源的免费适配器。Muse Gadgets 是用于自制设备的开源 SDK">
+    <rect class="d-box" x="30" y="8" width="64" height="64" rx="16"/><rect class="d-acc" x="41" y="15" width="42" height="42" rx="5"/><circle cx="62" cy="64" r="3.5" class="d-plain"/>
+    <text x="62" y="96" text-anchor="middle" class="hd">Muse Charm</text><text x="62" y="118" text-anchor="middle" class="big">$299</text>
+    <text x="62" y="140" text-anchor="middle" class="sm">2 英寸 OLED、5G、</text><text x="62" y="153" text-anchor="middle" class="sm">摄像头，72 克</text>
+    <rect class="d-unk" x="34" y="166" width="56" height="18" rx="9"/><text x="62" y="179" text-anchor="middle" class="sm hd">闭源</text>
+    <rect class="d-box" x="172" y="24" width="52" height="30" rx="5"/><rect class="d-plain" x="224" y="33" width="12" height="12" rx="2"/><circle cx="186" cy="39" r="3" class="f-acc"/>
+    <text x="198" y="96" text-anchor="middle" class="hd">Home Link</text><text x="198" y="118" text-anchor="middle" class="big">免费</text>
+    <text x="198" y="140" text-anchor="middle" class="sm">USB-C 适配器，</text><text x="198" y="153" text-anchor="middle" class="sm">共生产 5,000 个</text>
+    <rect class="d-unk" x="158" y="166" width="80" height="18" rx="9"/><text x="198" y="179" text-anchor="middle" class="sm hd">固件闭源</text>
+    <rect class="d-box" x="300" y="12" width="68" height="54" rx="3"/><rect class="d-third" x="320" y="26" width="28" height="26" rx="2"/>
+    <path class="d-line" d="M306 12 V6 M316 12 V6 M326 12 V6 M336 12 V6 M346 12 V6 M356 12 V6 M306 66 V72 M316 66 V72 M326 66 V72 M336 66 V72 M346 66 V72 M356 66 V72"/>
+    <text x="334" y="96" text-anchor="middle" class="hd">Muse Gadgets</text><text x="334" y="118" text-anchor="middle" class="big">自备零件</text>
+    <text x="334" y="140" text-anchor="middle" class="sm">面向 ESP32 开发板</text><text x="334" y="153" text-anchor="middle" class="sm">和树莓派的 SDK</text>
+    <rect class="d-acc" x="284" y="166" width="100" height="18" rx="9"/><text x="334" y="179" text-anchor="middle" class="sm hd">开源，Apache 2.0</text>
+  </svg>
+  <p class="cap">Gadgets 并不是开源版 Charm：没有任何资料把两者联系起来。 <span class="ev m">Meta</span> <span class="ev t">第三方</span></p>
+</section>
+
+<section class="tile s4">
+  <h2><i>09</i> 触达范围：连接器与工具</h2>
+  <svg viewBox="0 0 396 164" role="img" aria-label="Muse 目录中列出的连接器从 9 月 21 日的 39 个增至 11 月 15 日的 88 个、11 月 26 日的 207 个、12 月 7 日的 215 个和 12 月 10 日的 339 个">
+    <path class="d-faint" d="M34 150 H384 M34 112.9 H384 M34 75.7 H384 M34 38.6 H384"/>
+    <g class="mo"><text x="28" y="153" text-anchor="end">0</text><text x="28" y="116" text-anchor="end">100</text><text x="28" y="79" text-anchor="end">200</text><text x="28" y="42" text-anchor="end">300</text>
+    <text x="34" y="163">9 月 8 日</text><text x="120" y="163" text-anchor="middle">10 月</text><text x="235" y="163" text-anchor="middle">11 月</text><text x="347" y="163" text-anchor="middle">12 月</text></g>
+    <path d="M82 135.5 L112 128.5 L242 125.5 L287 117.3 L328 73.1 L369 70.1" fill="none" stroke="var(--third)" stroke-width="2"/>
+    <path d="M369 70.1 L376 24.8 L380 24.1" fill="none" stroke="var(--third)" stroke-width="2" stroke-dasharray="4 3"/>
+    <g class="f-third"><circle cx="82" cy="135.5" r="3"/><circle cx="112" cy="128.5" r="3"/><circle cx="242" cy="125.5" r="3"/><circle cx="287" cy="117.3" r="3"/><circle cx="328" cy="73.1" r="3"/><circle cx="369" cy="70.1" r="3"/><circle cx="380" cy="24.1" r="3.5"/></g>
+    <text x="82" y="128" text-anchor="middle" class="sm">39</text><text x="287" y="110" text-anchor="middle" class="sm">88</text><text x="322" y="66" text-anchor="end" class="sm">207</text><text x="362" y="62" text-anchor="end" class="sm">215</text><text x="372" y="18" text-anchor="end" class="hd">339</text>
+  </svg>
+  <div class="mini four">
+    <div><b>13+</b><span>工具命名空间</span></div>
+    <div><b>40</b><span>原生函数</span></div>
+    <div><b>57</b><span>内置技能</span></div>
+    <div><b>~63%</b><span>的连接器基于 MCP</span></div>
+  </div>
+  <p class="cap">数字来自不同的追踪者；虚线跳升仅有一份目录为据。Meta 只说“数十家合作伙伴”。 <span class="ev t">第三方</span></p>
+</section>
+
+<section class="tile s6">
+  <h2><i>10</i> Active Memory（主动记忆）</h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 206" role="img" aria-label="记忆分为写入路径、五个存储和读取路径。对话轮次变成每日笔记，每小时核查一次新的事实条目并加以提升或取代，夜间任务进行反思。存储包括记忆文件、工作上下文、事实条目表、向量索引和原始对话记录。新一轮开始时，智能体决定是否回查，进行检索，只加载命中内容，并采用当前有效的事实">
+    <text x="0" y="9" class="mo">写入</text><text x="216" y="9" class="mo">存储</text><text x="432" y="9" class="mo">读取</text>
+    <g><rect class="d-box" x="0" y="16" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="54" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="92" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="130" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="168" width="180" height="30" rx="5"/></g>
+    <text x="10" y="35">各话题侧边对话中的轮次</text><text x="10" y="73">每日笔记，边聊边写</text><text x="10" y="111">每小时核查新的事实条目</text><text x="10" y="149">写入长期记忆，或取代旧条目</text><text x="10" y="187">夜间反思（“做梦”）</text>
+    <path class="d-line" d="M90 46 V52 M90 84 V90 M90 122 V128 M90 160 V166"/>
+    <rect class="d-acc" x="216" y="16" width="180" height="30" rx="5"/><rect class="d-acc" x="216" y="54" width="180" height="30" rx="5"/><rect class="d-third" x="216" y="92" width="180" height="30" rx="5"/><rect class="d-third" x="216" y="130" width="180" height="30" rx="5"/><rect class="d-third" x="216" y="168" width="180" height="30" rx="5"/>
+    <text x="226" y="35">MEMORY.md，始终在提示词中</text><text x="226" y="73">工作上下文，100 万 token</text><text x="226" y="111">带证据的事实条目表</text><text x="226" y="149">笔记与对话的向量索引</text><text x="226" y="187">原始对话记录，留在虚拟机内</text>
+    <g><rect class="d-box" x="432" y="16" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="54" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="92" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="130" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="168" width="180" height="30" rx="5"/></g>
+    <text x="442" y="35">新对话、定时器或事件</text><text x="442" y="73">决定是否回查</text><text x="442" y="111">检索索引</text><text x="442" y="149">只加载命中内容</text><text x="442" y="187">采用当前有效的事实</text>
+    <path class="d-line" d="M522 46 V52 M522 84 V90 M522 122 V128 M522 160 V166"/>
+    <path class="d-line" d="M180 107 H214" marker-end="url(#m1)"/><path class="d-line" d="M396 107 H430" marker-end="url(#m1)"/>
+  </svg></div>
+  <div class="mini four">
+    <div><b>90% <em>对比 76%</em></b><span>正确使用关键上下文的任务比例 <span class="ev m">Meta</span></span></div>
+    <div><b>2.4 倍</b><span>关键事实的遗忘减少 <span class="ev m">Meta</span></span></div>
+    <div><b>10 <em>/ 16</em></b><span><span class="pips" style="--n:10"></span><span class="pips off" style="--n:6"></span><br>唯一一次公开测试中回忆出的条数 <span class="ev t">第三方</span></span></div>
+    <div><b>384</b><span>嵌入索引的维度 <span class="ev t">第三方</span></span></div>
+  </div>
+  <p class="cap">青绿色存储为 Meta 官方说法；蓝色来自工作区导出。这些文件你可以查看、编辑和删除。</p>
+</section>
+
+<section class="tile s6">
+  <h2><i>11</i> 智能体循环的一轮</h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 206" role="img" aria-label="一轮的六个阶段：接收、准备提示词、从模型流式输出、经审批后派发工具、仍有工具调用时回到准备阶段，最后结束">
+    <rect class="d-plain" x="0" y="8" width="92" height="72" rx="6"/><text x="9" y="27" class="hd">1  接收</text><text x="9" y="44" class="sm">本轮入队</text>
+    <rect class="d-third" x="104" y="8" width="92" height="72" rx="6"/><text x="113" y="27" class="hd">2  准备</text><text x="113" y="44" class="sm">加载技能、构建</text><text x="113" y="57" class="sm">提示词、检查</text><text x="113" y="70" class="sm">上下文余量</text>
+    <rect class="d-acc" x="208" y="8" width="92" height="72" rx="6"/><text x="217" y="27" class="hd">3  模型</text><text x="217" y="44" class="sm">从模型流式</text><text x="217" y="57" class="sm">输出；模型位于</text><text x="217" y="70" class="sm">虚拟机之外</text>
+    <rect class="d-third" x="312" y="8" width="92" height="72" rx="6"/><text x="321" y="27" class="hd">4  工具</text><text x="321" y="44" class="sm">成批执行；</text><text x="321" y="57" class="sm">高风险的交给</text><text x="321" y="70" class="sm">Sentinel 裁决</text>
+    <rect class="d-third" x="416" y="8" width="92" height="72" rx="6"/><text x="425" y="27" class="hd">5  继续</text><text x="425" y="44" class="sm">还有工具调用？</text><text x="425" y="57" class="sm">再走一圈</text>
+    <rect class="d-plain" x="520" y="8" width="92" height="72" rx="6"/><text x="529" y="27" class="hd">6  结束</text><text x="529" y="44" class="sm">本轮关闭</text>
+    <path class="d-line" d="M92 44 H102" marker-end="url(#m1)"/><path class="d-line" d="M196 44 H206" marker-end="url(#m1)"/><path class="d-line" d="M300 44 H310" marker-end="url(#m1)"/><path class="d-line" d="M404 44 H414" marker-end="url(#m1)"/><path class="d-line" d="M508 44 H518" marker-end="url(#m1)"/>
+    <path class="d-line" d="M462 80 V102 H150 V82" marker-end="url(#m1)"/>
+    <text x="306" y="116" text-anchor="middle" class="sm mu">循环直到模型不再调用工具</text>
+    <rect class="d-plain" x="0" y="134" width="196" height="64" rx="6"/><text x="9" y="152" class="hd">后台压缩</text><text x="9" y="168" class="sm">独立的小模型在你等待时</text><text x="9" y="181" class="sm">压缩旧的历史记录</text>
+    <rect class="d-plain" x="208" y="134" width="196" height="64" rx="6"/><text x="217" y="152" class="hd">工具隔离</text><text x="217" y="168" class="sm">每个工具有独立的文件视图，</text><text x="217" y="181" class="sm">并以独立的用户 ID 运行</text>
+    <rect class="d-plain" x="416" y="134" width="196" height="64" rx="6"/><text x="425" y="152" class="hd">检查点</text><text x="425" y="168" class="sm">存入 Postgres，一轮对话</text><text x="425" y="181" class="sm">可在虚拟机更换后继续</text>
+  </svg></div>
+  <p class="cap">阶段名称来自运行时二进制文件中的文本字符串；该运行时用 Rust 编写，内部没有使用任何智能体框架。 <span class="ev t">第三方</span></p>
+</section>
+
+<section class="tile s6">
+  <h2><i>12</i> 隐藏亮点</h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 152" role="img" aria-label="Ideas 推荐可以尝试的事。Goal 保持一项长期任务。调度器和钩子唤醒智能体，智能体在自己的电脑上运行代码。结果出现在 Feed、Space、通知或 Artifact 中">
+    <text x="0" y="9" class="mo">工作从哪里开始</text>
+    <rect class="d-acc" x="0" y="16" width="141" height="44" rx="6"/><text x="9" y="34" class="hd">Ideas</text><text x="9" y="50" class="sm">推荐可以尝试的事</text>
+    <rect class="d-acc" x="157" y="16" width="141" height="44" rx="6"/><text x="166" y="34" class="hd">Goal</text><text x="166" y="50" class="sm">一项长期任务</text>
+    <rect class="d-third" x="314" y="16" width="141" height="44" rx="6"/><text x="323" y="34" class="hd">调度器、钩子</text><text x="323" y="50" class="sm">从每秒到每年</text>
+    <rect class="d-acc" x="471" y="16" width="141" height="44" rx="6"/><text x="480" y="34" class="hd">智能体运行代码</text><text x="480" y="50" class="sm">Python、Node、浏览器</text>
+    <path class="d-line" d="M141 38 H155" marker-end="url(#m1)"/><path class="d-line" d="M298 38 H312" marker-end="url(#m1)"/><path class="d-line" d="M455 38 H469" marker-end="url(#m1)"/>
+    <path class="d-line" d="M541 60 V78 H70"/><path class="d-line" d="M70 78 V98" marker-end="url(#m1)"/><path class="d-line" d="M227 78 V98" marker-end="url(#m1)"/><path class="d-line" d="M384 78 V98" marker-end="url(#m1)"/><path class="d-line" d="M541 78 V98" marker-end="url(#m1)"/>
+    <text x="0" y="74" class="mo">结果出现在哪里</text>
+    <rect class="d-acc" x="0" y="100" width="141" height="44" rx="6"/><text x="9" y="118" class="hd">Feed</text><text x="9" y="134" class="sm">可以展开讨论的条目</text>
+    <rect class="d-acc" x="157" y="100" width="141" height="44" rx="6"/><text x="166" y="118" class="hd">Space</text><text x="166" y="134" class="sm">一句话生成的小应用</text>
+    <rect class="d-acc" x="314" y="100" width="141" height="44" rx="6"/><text x="323" y="118" class="hd">通知</text><text x="323" y="134" class="sm">手机、手表、车机、小设备</text>
+    <rect class="d-acc" x="471" y="100" width="141" height="44" rx="6"/><text x="480" y="118" class="hd">Artifact</text><text x="480" y="134" class="sm">资料库条目或分享链接</text>
+  </svg></div>
+  <div class="pills">
+    <span class="pill">侧边对话</span><span class="pill">子智能体</span><span class="pill">自定义连接器</span><span class="pill">专属邮箱地址</span><span class="pill">电话</span><span class="pill">Soul 和 Memory 文件</span><span class="pill">主动性调节</span><span class="pill">活动日志</span>
+    <span class="pill t">钩子</span><span class="pill t">自定义技能</span><span class="pill t">夜间“做梦”</span><span class="pill t">自带数据库</span><span class="pill t">整机导出</span><span class="pill t">Chrome 扩展</span><span class="pill t">Mac 电脑操控</span>
+    <span class="pill n">未发现：webhook、共享 Space、技能商店、SSH</span>
+  </div>
+  <p class="cap">青绿色：Meta 介绍过。蓝色：来自拆解分析、指南或智能体的自述。</p>
+</section>
+
+<section class="tile s6">
+  <h2><i>13</i> 竞品一览</h2>
+  <div class="tw"><table>
+    <thead><tr><th>智能体</th><th class="c">专属常驻电脑</th><th class="c">独立审批方</th><th class="c">可查看的记忆</th><th>接入服务的方式</th></tr></thead>
+    <tbody>
+      <tr><td>Muse</td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td>连接器、经中介的浏览器、Mac 操控</td></tr>
+      <tr><td>Grok Bot</td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot h"></span></td><td>连接器、插件、插件市场</td></tr>
+      <tr><td>Manus 2.0</td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot q"></span></td><td class="c"><span class="dot h"></span></td><td>沙盒工具和事件自动化</td></tr>
+      <tr><td>Kimi OK Computer</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot q"></span></td><td class="c"><span class="dot q"></span></td><td>沙盒内的 Python、终端和浏览器</td></tr>
+      <tr><td>豆包手机助手</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td>读取手机屏幕并点按</td></tr>
+      <tr><td>通义千问 + 淘宝</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot y"></span></td><td>自家购物和支付 API</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap"><span class="dot y"></span> 是 &nbsp; <span class="dot h"></span> 部分 &nbsp; <span class="dot"></span> 否 &nbsp; <span class="dot q"></span> 未公开。Grok Bot 的审批方是一个模型，同一用户的所有 Bot 共用一台电脑。Kimi 每次请求启动全新沙盒，并会让它休眠。 <span class="ev t">第三方</span></p>
+</section>
+
+<section class="tile guess s6">
+  <h2><i>14</i> 2027 路线图 <span class="ev g">提案</span></h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 178" role="img" aria-label="提案中的日活用户从 2026 年底的 500 万增长到 2027 年底的 900 万、1600 万、3000 万和 5000 万。随着六项措施落地，每位日活用户的成本指数从 100 降到 40、28、17、13、10 和 9">
+    <text x="0" y="9" class="mo">日活用户（百万）</text><text x="296" y="9" class="mo">每位日活用户成本（指数）</text>
+    <path class="d-faint" d="M0 150 H256 M296 150 H612"/>
+    <rect class="f-unk" x="10" y="139" width="34" height="11"/><rect class="f-guess" x="60" y="130.2" width="34" height="19.8"/><rect class="f-guess" x="110" y="114.8" width="34" height="35.2"/><rect class="f-guess" x="160" y="84" width="34" height="66"/><rect class="f-guess" x="210" y="40" width="34" height="110"/>
+    <text x="27" y="134" text-anchor="middle" class="hd">5</text><text x="77" y="125" text-anchor="middle" class="hd">9</text><text x="127" y="110" text-anchor="middle" class="hd">16</text><text x="177" y="79" text-anchor="middle" class="hd">30</text><text x="227" y="35" text-anchor="middle" class="hd">50</text>
+    <g class="sm mu"><text x="27" y="164" text-anchor="middle">Q4 '26</text><text x="77" y="164" text-anchor="middle">Q1</text><text x="127" y="164" text-anchor="middle">Q2</text><text x="177" y="164" text-anchor="middle">Q3</text><text x="227" y="164" text-anchor="middle">Q4 '27</text></g>
+    <rect class="f-unk" x="300" y="40" width="30" height="110"/><rect class="f-guess" x="345" y="106" width="30" height="44"/><rect class="f-guess" x="390" y="119.2" width="30" height="30.8"/><rect class="f-guess" x="435" y="131.3" width="30" height="18.7"/><rect class="f-guess" x="480" y="135.7" width="30" height="14.3"/><rect class="f-guess" x="525" y="139" width="30" height="11"/><rect class="f-guess" x="570" y="140.1" width="30" height="9.9"/>
+    <text x="315" y="35" text-anchor="middle" class="hd">100</text><text x="360" y="101" text-anchor="middle" class="hd">40</text><text x="405" y="114" text-anchor="middle" class="hd">28</text><text x="450" y="126" text-anchor="middle" class="hd">17</text><text x="495" y="130" text-anchor="middle" class="hd">13</text><text x="540" y="134" text-anchor="middle" class="hd">10</text><text x="585" y="135" text-anchor="middle" class="hd">9</text>
+    <g class="sm mu"><text x="315" y="164" text-anchor="middle">现在</text><text x="360" y="164" text-anchor="middle">小模型</text><text x="360" y="175" text-anchor="middle"></text><text x="405" y="164" text-anchor="middle">缓存</text><text x="450" y="164" text-anchor="middle">芯片、</text><text x="450" y="175" text-anchor="middle">软件</text><text x="495" y="164" text-anchor="middle">更少</text><text x="495" y="175" text-anchor="middle">token</text><text x="540" y="164" text-anchor="middle">休眠</text><text x="540" y="175" text-anchor="middle">闲置 VM</text><text x="585" y="164" text-anchor="middle">自研</text><text x="585" y="175" text-anchor="middle">芯片</text></g>
+  </svg></div>
+  <div class="mini four">
+    <div><b>78 <em>→</em> 96%</b><span>下单成功率</span></div>
+    <div><b>31 <em>→</em> 60+</b><span>国家</span></div>
+    <div><b>75¢ <em>→</em> 7¢</b><span>每位日活用户每天成本</span></div>
+    <div><b>$2 亿 <em>→</em> $35 亿</b><span>年化营收</span></div>
+  </div>
+  <p class="cap">这些是我作为外部观察者会设定的目标，不是 Meta 的计划。除 10 倍降本目标来自 Meta 外，“现在”的数字均为我的假设。</p>
+</section>
+
+<section class="tile guess s6">
+  <h2><i>15</i> 10 倍降本可能从哪里来 <span class="ev g">推测</span></h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 152" role="img" aria-label="对数刻度上的估计收益：框架层各项措施合计 3 到 6 倍，芯片加软件 2 到 4 倍，更便宜的模型组合 1.5 到 3 倍，更紧的 token 预算 1.3 到 2 倍，挂起闲置虚拟机 5 到 10 倍但仅限该虚拟机。Meta 的目标是 10 倍">
+    <path class="d-faint" d="M180 14 V132 M294.4 14 V132 M361.3 14 V132 M445.6 14 V132"/>
+    <path d="M560 8 V132" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    <g class="sm mu"><text x="180" y="146" text-anchor="middle">1x</text><text x="294.4" y="146" text-anchor="middle">2x</text><text x="361.3" y="146" text-anchor="middle">3x</text><text x="445.6" y="146" text-anchor="middle">5x</text></g><text x="560" y="146" text-anchor="middle" class="sm ac hd">10 倍目标</text>
+    <text x="170" y="29" text-anchor="end">框架层措施合计</text><rect class="d-guess" x="361.3" y="18" width="114.4" height="14" rx="3"/><text x="482" y="29" class="sm">3–6 倍</text>
+    <text x="170" y="53" text-anchor="end">芯片加推理软件</text><rect class="d-guess" x="294.4" y="42" width="114.4" height="14" rx="3"/><text x="415" y="53" class="sm">2–4 倍</text>
+    <text x="170" y="77" text-anchor="end">更便宜的模型组合</text><rect class="d-guess" x="246.9" y="66" width="114.4" height="14" rx="3"/><text x="368" y="77" class="sm">1.5–3 倍</text>
+    <text x="170" y="101" text-anchor="end">更紧的 token 预算</text><rect class="d-guess" x="223.3" y="90" width="71.1" height="14" rx="3"/><text x="301" y="101" class="sm">1.3–2 倍</text>
+    <text x="170" y="125" text-anchor="end">挂起闲置虚拟机</text><rect class="d-guess" x="445.6" y="114" width="114.4" height="14" rx="3"/><text x="438" y="125" text-anchor="end" class="sm">5–10 倍，仅限该虚拟机</text>
+  </svg></div>
+  <div class="pills">
+    <span class="pill n">1 挂起闲置虚拟机</span><span class="pill n">2 更便宜的模型组合</span><span class="pill n">3 严守缓存命中</span><span class="pill n">4 下一代芯片</span><span class="pill n">5 推理软件</span><span class="pill n">6 更精简的浏览器快照</span>
+  </div>
+  <p class="cap">没有哪一项措施能单独做到 10 倍。芯片和软件合计 2 到 4 倍，其余要靠模型组合和减少 token。任意一天约有四分之三的智能体处于闲置，但它们的虚拟机仍在运行。</p>
+</section>
+
+<section class="tile">
+  <h2><i>16</i> 哪些可信</h2>
+  <div class="cols3">
+    <div><h3>Meta 官方说明</h3><ul><li>每位用户一台专属 Linux 电脑，另有独立的安全域。</li><li>免费版用 Spark，付费版用 Wonder；上下文 100 万 token。</li><li>记忆保存在你可以查看和编辑的文件中。</li><li>超过 1000 万次创建，四分之一每日活跃，10 倍降本目标。</li></ul></div>
+    <div><h3>拆解分析显示</h3><ul><li>Rust 运行时，六阶段循环，自带 Postgres。</li><li>调度可精确到每秒；钩子；夜间反思。</li><li>虚拟机内列出了十来个辅助模型。</li><li>连接器数量、工具清单和套餐细则。</li></ul></div>
+    <div><h3>无人公开</h3><ul><li>训练数据、训练流程，以及闭源模型的规模。</li><li>Muse token 的定义，以及服务一位用户的成本。</li><li>任何可靠性数字，例如下单成功率。</li><li>日本和澳大利亚是否已上线：指南说是，Meta 未确认。</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>2026 年 12 月 10 日根据公开资料经网络调研整理；数字未逐条复核。琥珀色虚线框是推断或提案，可能有误。完整参考版（英文）附有资料来源。</footer>
+</div>
+</body>
+</html>
