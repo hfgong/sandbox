@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Muse on one page</title>
+<meta name="claude:search" content="A compact, diagram-first summary of Meta's Muse personal agent app: architecture, models, plans, hardware, memory, runtime loop, hidden features, rivals, a 2027 roadmap proposal and cost levers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a wall chart. Sixteen small tiles on a 12-column grid; each tile is one diagram with a caption,
+   drawn at 1:1 so the type stays readable. Same evidence colours as the full reference card. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --wash: #f4f6f7; --ink: #15212a; --muted: #56646e; --line: #cfd8dc;
+  --accent: #0b6f6c; --accent-soft: #dcefec; --third: #3555ad; --third-soft: #e3e9f8;
+  --guess: #a9540a; --guess-soft: #fbeeda; --unknown: #6d737b; --unknown-soft: #eceef0;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 11.5px/1.4 var(--body); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 18px 32px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; padding: 16px 0 10px; }
+h1 { font: 800 30px/1 var(--display); font-stretch: 78%; margin: 0; }
+header p { margin: 0; color: var(--muted); max-width: 70ch; flex: 1 1 380px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 6px 0 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
+.ev { display: inline-block; font: 600 8.5px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 4px 2px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.ev.m { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.ev.t { background: var(--third-soft); color: var(--third); border: 1px solid var(--third); }
+.ev.g { background: var(--guess-soft); color: var(--guess); border: 1px dashed var(--guess); }
+.ev.u { background: var(--unknown-soft); color: var(--unknown); border: 1px solid var(--unknown); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
+.tile { grid-column: span 12; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px 9px; min-width: 0; }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; }
+@media (max-width: 1000px) { .s3, .s4, .s5, .s6, .s7 { grid-column: span 12; } }
+.tile.guess { border: 1px dashed var(--guess); background: linear-gradient(var(--guess-soft), var(--guess-soft)) top / 100% 4px no-repeat; }
+h2 { font: 700 13px/1.2 var(--display); font-stretch: 88%; margin: 0 0 7px; display: flex; align-items: baseline; gap: 7px; }
+h2 i { font: 600 9px/1 var(--mono); font-style: normal; color: var(--muted); letter-spacing: .06em; }
+.cap { color: var(--muted); font-size: 10.5px; margin: 6px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+@media (max-width: 1000px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats div { padding: 7px 10px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.stats b { display: block; font: 800 19px/1.1 var(--display); font-stretch: 82%; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--muted); font-size: 10px; }
+.mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 8px; }
+.mini.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mini b { display: block; font: 800 16px/1.1 var(--display); font-stretch: 82%; font-variant-numeric: tabular-nums; }
+.mini span { color: var(--muted); font-size: 10px; }
+.mini b em { font-style: normal; color: var(--muted); font-weight: 600; font-size: 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.pill { font-size: 10.5px; padding: 2px 7px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); white-space: nowrap; }
+.pill.t { border-color: var(--third); background: var(--third-soft); }
+.pill.n { border-color: var(--guess); background: var(--guess-soft); font-weight: 600; }
+.pips { display: inline-block; height: 8px; width: calc(var(--n) * 8px - 3px); vertical-align: -1px; background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 8px); }
+.pips.off { background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 8px); margin-left: 3px; }
+table { border-collapse: collapse; width: 100%; font-size: 10.5px; line-height: 1.3; }
+th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+th { font: 600 9px/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.c, th.c { text-align: center; padding-right: 4px; }
+.tw { overflow-x: auto; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); vertical-align: -1px; }
+.dot.y { background: var(--accent); }
+.dot.h { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.dot.q { border-color: var(--unknown); border-style: dotted; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .cols3 { grid-template-columns: 1fr; } }
+.cols3 h3 { font: 600 9.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 5px; }
+ul { margin: 0; padding-left: 15px; } li { margin: 0 0 2px; }
+svg { display: block; width: 100%; height: auto; color: var(--ink); font-family: var(--body); }
+svg text { fill: currentColor; font-size: 11px; }
+svg text.sm { font-size: 9.5px; } svg text.mu { fill: var(--muted); } svg text.hd { font-weight: 600; }
+svg text.mo { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; fill: var(--muted); }
+svg text.ac { fill: var(--accent); } svg text.th { fill: var(--third); } svg text.gu { fill: var(--guess); }
+svg text.big { font: 800 20px/1 var(--display); font-stretch: 82%; }
+.d-box { fill: #fff; stroke: currentColor; stroke-width: 1.1; }
+.d-plain { fill: var(--wash); stroke: var(--line); stroke-width: 1.1; }
+.d-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.d-third { fill: var(--third-soft); stroke: var(--third); stroke-width: 1.2; }
+.d-guess { fill: var(--guess-soft); stroke: var(--guess); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.d-unk { fill: var(--unknown-soft); stroke: var(--unknown); stroke-width: 1.1; stroke-dasharray: 3 3; }
+.d-line { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.d-dash { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-dasharray: 4 3; }
+.d-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+.f-acc { fill: var(--accent); } .f-third { fill: var(--third); } .f-unk { fill: var(--unknown); } .f-guess { fill: var(--guess); }
+footer { margin-top: 14px; color: var(--muted); font-size: 10.5px; }
+.sx { overflow-x: auto; }
+@media (max-width: 700px) { .sx svg { min-width: var(--mw); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+
+<header>
+  <h1>Meta Muse on one page</h1>
+  <p>Meta's personal AI agent runs on a private cloud computer for each user, with a second system that approves what it does. Sixteen diagrams, from public sources as of 10 Dec 2026. <a href="https://claude.ai/artifact/GVvvi46TWiJRNPQBCeuSUt" target="_blank" rel="noopener">Full reference version</a></p>
+</header>
+<div class="legend">
+  <span><span class="ev m">Meta</span> Meta's own statements</span>
+  <span><span class="ev t">3rd party</span> press, testers, teardowns</span>
+  <span><span class="ev g">Guess</span> my inference or proposal</span>
+  <span><span class="ev u">Unknown</span> not published</span>
+  <span>In diagrams: teal = Meta-stated, blue = from outside sources, dashed amber = guess.</span>
+</div>
+
+<main class="grid">
+
+<div class="stats" style="grid-column: span 12">
+  <div><b>10M+</b><span>agents set up in six weeks, US and Canada <span class="ev m">Meta</span></span></div>
+  <div><b>~25%</b><span>of them used on a given day <span class="ev m">Meta</span></span></div>
+  <div><b>&gt;$200</b><span>average purchase; a quarter of weekly users shop <span class="ev m">Meta</span></span></div>
+  <div><b>339</b><span>connectors listed on 10 Dec <span class="ev t">3rd party</span></span></div>
+  <div><b>1M</b><span>tokens of context in Spark and Wonder <span class="ev m">Meta</span></span></div>
+  <div><b>$0 / 20 / 100</b><span>Free, Power, Maximum a month <span class="ev m">Meta</span></span></div>
+  <div><b>31</b><span>countries: US, Canada, Singapore, EU, UK <span class="ev m">Meta</span></span></div>
+  <div><b>&gt;10x</b><span>cost cut Meta expects within a year <span class="ev m">Meta</span></span></div>
+</div>
+
+<section class="tile s7">
+  <h2><i>01</i> The machine</h2>
+  <div class="sx" tabindex="0" style="--mw:660px"><svg viewBox="0 0 720 244" role="img" aria-label="Clients talk to an agent cell inside a per-user Linux VM. The cell calls Muse models and proposes actions to a separate security domain in the same VM, which controls everything that leaves for connectors, the web and payments">
+    <text x="0" y="9" class="mo">WAYS IN</text><text x="140" y="9" class="mo">MODELS</text><text x="270" y="9" class="mo">ONE LINUX COMPUTER PER USER, ALWAYS THERE</text><text x="620" y="9" class="mo">OUTSIDE</text>
+    <rect class="d-plain" x="0" y="16" width="120" height="222" rx="6"/>
+    <text x="10" y="36" class="sm">App: iOS, Android</text><text x="10" y="54" class="sm">Web and Mac app</text><text x="10" y="72" class="sm">WhatsApp</text><text x="10" y="90" class="sm">Watch, CarPlay, iPad</text><text x="10" y="108" class="sm">Muse Charm</text><text x="10" y="126" class="sm">Gadgets you build</text><text x="10" y="144" class="sm">Its own email address</text>
+    <rect class="d-acc" x="140" y="16" width="112" height="96" rx="6"/>
+    <text x="150" y="35" class="hd">Muse models</text><text x="150" y="53" class="sm">Spark on Free</text><text x="150" y="69" class="sm">Wonder on paid plans</text><text x="150" y="89" class="sm mu">hosting is not</text><text x="150" y="101" class="sm mu">disclosed</text>
+    <rect class="d-third" x="140" y="140" width="112" height="98" rx="6"/>
+    <text x="150" y="159" class="hd">Helper models</text><text x="150" y="177" class="sm">safety classifiers</text><text x="150" y="192" class="sm">tool-call checker</text><text x="150" y="207" class="sm">embedder, reranker</text><text x="150" y="222" class="sm">memory compactor</text>
+    <rect class="d-box" x="270" y="16" width="332" height="222" rx="8"/>
+    <rect class="d-acc" x="280" y="26" width="150" height="202" rx="6"/>
+    <text x="290" y="45" class="hd">Agent cell</text><text x="290" y="59" class="sm mu">a container with no real root</text>
+    <text x="290" y="82" class="sm">Hatch, the agent loop</text><text x="290" y="100" class="sm">Files, MEMORY.md</text><text x="290" y="118" class="sm">Terminal, Python, Node</text><text x="290" y="136" class="sm">Postgres and embeddings</text><text x="290" y="154" class="sm">Scheduler and hooks</text><text x="290" y="172" class="sm">Skills and connectors</text><text x="290" y="190" class="sm">Sub-agents</text><text x="290" y="212" class="sm th">holds stand-in tokens only</text>
+    <rect class="d-third" x="442" y="26" width="150" height="202" rx="6"/>
+    <text x="452" y="45" class="hd">Security domain</text><text x="452" y="59" class="sm mu">outside the cell's reach</text>
+    <text x="452" y="82" class="sm">Sentinel: allow, ask, deny</text><text x="452" y="100" class="sm">Proxy reads every request</text><text x="452" y="118" class="sm">Vault with the real tokens</text><text x="452" y="136" class="sm">Chromium behind a broker</text><text x="452" y="154" class="sm">Input and output classifiers</text><text x="452" y="172" class="sm">Kernel taint tracking</text><text x="452" y="212" class="sm th">the only way out</text>
+    <rect class="d-plain" x="620" y="16" width="100" height="222" rx="6"/>
+    <text x="630" y="36" class="hd">You</text><text x="630" y="50" class="sm">approve or deny</text>
+    <text x="630" y="80" class="hd">Connectors</text><text x="630" y="94" class="sm">339 listed</text>
+    <text x="630" y="124" class="hd">Open web</text>
+    <text x="630" y="154" class="hd">Payments</text><text x="630" y="168" class="sm">Link by Stripe,</text><text x="630" y="180" class="sm">one-time cards</text>
+    <text x="630" y="210" class="hd">Phone calls</text><text x="630" y="224" class="sm">to US businesses</text>
+    <path class="d-line" d="M120 126 H278" marker-end="url(#m1)"/>
+    <path class="d-line" d="M280 64 H254" marker-end="url(#m1)"/>
+    <path class="d-line" d="M280 190 H254" marker-end="url(#m1)"/>
+    <path class="d-line" d="M430 126 H440" marker-end="url(#m1)"/>
+    <path class="d-line" d="M592 126 H618" marker-end="url(#m1)" marker-start="url(#m1)"/>
+  </svg></div>
+  <p class="cap">The model proposes; a separate security domain decides. Real tokens are swapped in only at the proxy, so the model never holds them. <span class="ev m">Meta</span> Helper models and the Postgres store come from teardowns <span class="ev t">3rd party</span>.</p>
+</section>
+
+<section class="tile s5">
+  <h2><i>02</i> Life of one action</h2>
+  <svg viewBox="0 0 504 244" role="img" aria-label="The model proposes an action. Sentinel checks policy and taint state and answers allow, ask or deny. The proxy swaps the stand-in token for the real one, and the request leaves the VM and is logged">
+    <rect class="d-acc" x="0" y="6" width="300" height="42" rx="6"/><text x="12" y="24" class="hd">1  The model proposes</text><text x="12" y="39" class="sm">"send this email"</text>
+    <rect class="d-third" x="0" y="68" width="300" height="42" rx="6"/><text x="12" y="86" class="hd">2  Sentinel checks</text><text x="12" y="101" class="sm">the connector's policy, and what the agent has read</text>
+    <rect class="d-third" x="0" y="130" width="300" height="42" rx="6"/><text x="12" y="148" class="hd">3  The proxy swaps tokens</text><text x="12" y="163" class="sm">the stand-in becomes the real credential</text>
+    <rect class="d-plain" x="0" y="192" width="300" height="42" rx="6"/><text x="12" y="210" class="hd">4  The request leaves</text><text x="12" y="225" class="sm">and lands in the activity log</text>
+    <path class="d-line" d="M150 48 V66" marker-end="url(#m1)"/><path class="d-line" d="M150 110 V128" marker-end="url(#m1)"/><path class="d-line" d="M150 172 V190" marker-end="url(#m1)"/>
+    <path class="d-line" d="M300 80 C320 80 316 30 338 30" marker-end="url(#m1)"/><path class="d-line" d="M300 89 H338" marker-end="url(#m1)"/><path class="d-line" d="M300 98 C320 98 316 148 338 148" marker-end="url(#m1)"/>
+    <rect class="d-acc" x="340" y="16" width="164" height="28" rx="14"/><text x="356" y="34" class="hd">allow</text><text x="394" y="34" class="sm">once, per task, timed</text>
+    <rect class="d-box" x="340" y="75" width="164" height="28" rx="14"/><text x="356" y="93" class="hd">ask you</text><text x="404" y="93" class="sm">on your phone</text>
+    <rect class="d-unk" x="340" y="134" width="164" height="28" rx="14"/><text x="356" y="152" class="hd">deny</text>
+    <text x="340" y="186" class="mo">THE "LETHAL TRIFECTA"</text>
+    <circle cx="356" cy="208" r="14" fill="var(--accent)" fill-opacity=".28" stroke="var(--accent)"/><circle cx="376" cy="208" r="14" fill="var(--third)" fill-opacity=".28" stroke="var(--third)"/><circle cx="366" cy="225" r="14" fill="var(--guess)" fill-opacity=".28" stroke="var(--guess)"/>
+    <text x="402" y="204" class="sm">private data</text><text x="402" y="218" class="sm">untrusted content</text><text x="402" y="232" class="sm">a way to send out</text>
+  </svg>
+  <p class="cap">Once the agent has read private data, anything leaving the VM needs approval. Every purchase is approved one at a time. <span class="ev m">Meta</span></p>
+</section>
+
+<section class="tile">
+  <h2><i>03</i> 2026 in one line</h2>
+  <div class="sx" tabindex="0" style="--mw:1040px"><svg viewBox="0 0 1260 122" role="img" aria-label="Timeline from April to December 2026. Models: Spark 1.0 in April, Contemplating in June, Image and Video and Spark 1.1 in July, Spark 1.2 and Glimmer in August, Spark 1.3 in September, Wonder and Spark Open in October, specialized models and Ember in November, Ember 1.1 in December. Product: Meta AI moves to Spark in April, the Muse app launches in the US on 8 September, Connect, the Gadgets SDK, Canada and Singapore in October, Spaces and voice in November, Charm and the EU in December">
+    <text x="0" y="46" class="mo">MODELS</text><text x="0" y="82" class="mo">PRODUCT</text>
+    <path class="d-faint" d="M60 43 H1240 M60 79 H1240"/>
+    <g class="mo"><text x="60" y="64">APR</text><text x="189" y="64">MAY</text><text x="322" y="64">JUN</text><text x="450" y="64">JUL</text><text x="583" y="64">AUG</text><text x="716" y="64">SEP</text><text x="845" y="64">OCT</text><text x="978" y="64">NOV</text><text x="1107" y="64">DEC</text></g>
+    <path class="d-faint" d="M60 38 V84 M189 38 V84 M322 38 V84 M450 38 V84 M583 38 V84 M716 38 V84 M845 38 V84 M978 38 V84 M1107 38 V84"/>
+    <g class="f-acc"><circle cx="90" cy="43" r="4"/><circle cx="330" cy="43" r="4"/><circle cx="476" cy="43" r="4"/><circle cx="485" cy="43" r="4"/><circle cx="600" cy="43" r="4"/><circle cx="622" cy="43" r="4"/><circle cx="721" cy="43" r="4"/><circle cx="892" cy="43" r="5.5"/><circle cx="905" cy="43" r="4"/><circle cx="999" cy="43" r="4"/><circle cx="1012" cy="43" r="4"/><circle cx="1137" cy="43" r="4"/></g>
+    <path class="d-faint" d="M485 43 V30 M622 43 V30 M905 43 V30 M1012 43 V30"/>
+    <text x="90" y="16" class="sm">Spark 1.0</text><text x="330" y="16" class="sm">Contemplating</text><text x="476" y="16" class="sm">Image + Video</text><text x="485" y="30" class="sm">Spark 1.1</text><text x="600" y="16" class="sm">Spark 1.2</text><text x="622" y="30" class="sm">Glimmer</text><text x="721" y="16" class="sm">Spark 1.3</text><text x="880" y="16" class="sm hd">Wonder</text><text x="908" y="30" class="sm">Spark Open</text><text x="990" y="16" class="sm">Specialized</text><text x="1015" y="30" class="sm">Ember</text><text x="1137" y="16" class="sm">Ember 1.1</text>
+    <g class="f-third"><circle cx="90" cy="79" r="4"/><circle cx="746" cy="79" r="5.5"/><circle cx="811" cy="79" r="4"/><circle cx="849" cy="79" r="4"/><circle cx="931" cy="79" r="4"/><circle cx="957" cy="79" r="4"/><circle cx="999" cy="79" r="4"/><circle cx="1107" cy="79" r="4"/><circle cx="1132" cy="79" r="4"/></g>
+    <text x="90" y="100" class="sm">Meta AI app moves to Spark</text><text x="740" y="100" class="sm hd">Muse app, US</text><text x="811" y="114" class="sm">Connect</text><text x="849" y="100" class="sm">Gadgets SDK</text><text x="931" y="114" class="sm">Canada</text><text x="957" y="100" class="sm">Singapore</text><text x="999" y="114" class="sm">Spaces, voice</text><text x="1092" y="100" class="sm">Charm</text><text x="1132" y="114" class="sm">EU</text>
+  </svg></div>
+</section>
+
+<section class="tile s5">
+  <h2><i>04</i> The model ladder</h2>
+  <svg viewBox="0 0 504 196" role="img" aria-label="Artificial Analysis index for December: Wonder Full 50, Wonder 44, Ember 1.1 41, Spark 1.3 37, Spark Open 25. Wonder runs on paid Muse plans and Spark on the free plan">
+    <path class="d-faint" d="M150 4 V178 M250 4 V178 M350 4 V178"/>
+    <g class="mo"><text x="150" y="191" text-anchor="middle">0</text><text x="250" y="191" text-anchor="middle">20</text><text x="350" y="191" text-anchor="middle">40</text></g>
+    <text x="0" y="18" class="hd">Wonder Full</text><text x="0" y="31" class="sm mu">Muse Code only</text><rect class="f-unk" x="150" y="8" width="250" height="16" rx="2"/><text x="406" y="21" class="hd">50</text>
+    <text x="0" y="54" class="hd">Wonder</text><text x="0" y="67" class="sm mu">$4 in, $20 out</text><rect class="f-acc" x="150" y="44" width="220" height="16" rx="2"/><text x="376" y="57" class="hd">44</text><text x="400" y="57" class="sm ac">Power, Maximum</text>
+    <text x="0" y="90" class="hd">Ember 1.1</text><text x="0" y="103" class="sm mu">$0.07 in, $0.35 out</text><rect class="f-unk" x="150" y="80" width="205" height="16" rx="2"/><text x="361" y="93" class="hd">41</text><text x="385" y="93" class="sm mu">API only</text>
+    <text x="0" y="126" class="hd">Spark 1.3</text><text x="0" y="139" class="sm mu">$1.25 in, $4.25 out</text><rect class="f-acc" x="150" y="116" width="185" height="16" rx="2"/><text x="341" y="129" class="hd">37</text><text x="365" y="129" class="sm ac">Free plan</text>
+    <text x="0" y="162" class="hd">Spark Open</text><text x="0" y="175" class="sm mu">open weights</text><rect class="d-plain" x="150" y="152" width="125" height="16" rx="2"/><text x="281" y="165" class="hd">25</text>
+  </svg>
+  <p class="cap">Artificial Analysis index, December <span class="ev t">3rd party</span>. Teal bars are the models a Muse plan gives you. Prices are API list prices per 1M tokens <span class="ev m">Meta</span>.</p>
+</section>
+
+<section class="tile guess s4">
+  <h2><i>05</i> How the models were likely made <span class="ev g">Guess</span></h2>
+  <svg viewBox="0 0 396 188" role="img" aria-label="A guessed training recipe in five steps: pretraining, supervised tuning, reinforcement-learning specialists, distillation into one model, then 4-bit weights and a drafter">
+    <rect class="d-guess" x="0" y="2" width="176" height="28" rx="5"/><text x="10" y="20" class="hd">1  Pretrain</text><text x="188" y="20" class="sm">text, image, audio, video</text>
+    <rect class="d-guess" x="0" y="40" width="176" height="28" rx="5"/><text x="10" y="58" class="hd">2  Supervised tuning</text><text x="188" y="58" class="sm">tool use and agent traces</text>
+    <rect class="d-guess" x="0" y="78" width="176" height="28" rx="5"/><text x="10" y="96" class="hd">3  RL specialists</text><text x="188" y="96" class="sm">one per domain and effort level</text>
+    <rect class="d-guess" x="0" y="116" width="176" height="28" rx="5"/><text x="10" y="134" class="hd">4  Distill into one model</text><text x="188" y="134" class="sm">many teachers, on-policy</text>
+    <rect class="d-guess" x="0" y="154" width="176" height="28" rx="5"/><text x="10" y="172" class="hd">5  4-bit weights, drafter</text><text x="188" y="172" class="sm">trained in, not bolted on</text>
+    <path class="d-line" d="M88 30 V38 M88 68 V76 M88 106 V114 M88 144 V152"/>
+  </svg>
+  <p class="cap">Three Chinese labs publish this same recipe, and Spark Open's design matches Kimi K3's. Meta states only the teaching chain: Wonder Full taught Ember, Wonder retrained the specialized models <span class="ev m">Meta</span>.</p>
+</section>
+
+<section class="tile s3">
+  <h2><i>06</i> Spark Open in numbers</h2>
+  <svg viewBox="0 0 290 40" role="img" aria-label="Of 816 billion parameters, 42 billion are active for each token, about 5 percent">
+    <rect class="d-plain" x="0" y="2" width="290" height="16" rx="2"/><rect class="f-acc" x="0" y="2" width="15" height="16" rx="2"/>
+    <text x="0" y="33" class="sm ac hd">42B active per token</text><text x="290" y="33" text-anchor="end" class="sm mu">816B in total</text>
+  </svg>
+  <div class="mini">
+    <div><b>5%</b><span>of weights used per token</span></div>
+    <div><b>1M</b><span>token context</span></div>
+    <div><b>4-bit</b><span>the build Meta recommends</span></div>
+    <div><b>3.7x</b><span>drafter speedup, one request at a time</span></div>
+  </div>
+  <p class="cap">Open weights since 15 Oct <span class="ev m">Meta</span>. Closed Spark and Wonder probably share the design <span class="ev g">Guess</span>.</p>
+</section>
+
+<section class="tile s4">
+  <h2><i>07</i> Three plans</h2>
+  <svg viewBox="0 0 396 204" role="img" aria-label="Free costs nothing with about 100 million Muse tokens a week on Spark. Power costs 20 dollars with 500 million a week on Wonder and 10 phone calls a day. Maximum costs 100 dollars with 3 billion a week on Wonder and 20 calls a day">
+    <path class="d-faint" d="M0 160 H396"/>
+    <text x="62" y="14" text-anchor="middle" class="hd">Free</text><text x="62" y="40" text-anchor="middle" class="big">$0</text>
+    <rect class="f-unk" x="42" y="156.7" width="40" height="3.3"/><text x="62" y="150" text-anchor="middle" class="sm">about 100M</text>
+    <text x="62" y="176" text-anchor="middle" class="sm hd">Spark</text><text x="62" y="190" text-anchor="middle" class="sm mu">calls not stated</text>
+    <text x="198" y="14" text-anchor="middle" class="hd">Power</text><text x="198" y="40" text-anchor="middle" class="big">$20</text>
+    <rect class="f-acc" x="178" y="143.3" width="40" height="16.7"/><text x="198" y="137" text-anchor="middle" class="sm">500M</text>
+    <text x="198" y="176" text-anchor="middle" class="sm hd">Wonder</text><text x="198" y="190" text-anchor="middle" class="sm mu">10 calls a day</text>
+    <text x="334" y="14" text-anchor="middle" class="hd">Maximum</text><text x="334" y="40" text-anchor="middle" class="big">$100</text>
+    <rect class="f-acc" x="314" y="60" width="40" height="100"/><text x="334" y="54" text-anchor="middle" class="sm">3B</text>
+    <text x="334" y="176" text-anchor="middle" class="sm hd">Wonder</text><text x="334" y="190" text-anchor="middle" class="sm mu">20 calls a day</text>
+    <text x="0" y="203" class="mo">BARS: MUSE TOKENS PER WEEK, TO SCALE</text>
+  </svg>
+  <p class="cap">Features are otherwise the same on all three. Meta does not define a "Muse token"; the free figure is a press number. <span class="ev m">Meta</span> <span class="ev t">3rd party</span></p>
+</section>
+
+<section class="tile s4">
+  <h2><i>08</i> Three kinds of hardware</h2>
+  <svg viewBox="0 0 396 204" role="img" aria-label="Muse Charm is a closed 299 dollar handheld. Muse Home Link is a free dongle with closed firmware. Muse Gadgets is an open SDK for devices you build yourself">
+    <rect class="d-box" x="30" y="8" width="64" height="64" rx="16"/><rect class="d-acc" x="41" y="15" width="42" height="42" rx="5"/><circle cx="62" cy="64" r="3.5" class="d-plain"/>
+    <text x="62" y="96" text-anchor="middle" class="hd">Muse Charm</text><text x="62" y="118" text-anchor="middle" class="big">$299</text>
+    <text x="62" y="140" text-anchor="middle" class="sm">2-inch OLED, 5G,</text><text x="62" y="153" text-anchor="middle" class="sm">cameras, 72 g</text>
+    <rect class="d-unk" x="34" y="166" width="56" height="18" rx="9"/><text x="62" y="179" text-anchor="middle" class="sm hd">closed</text>
+    <rect class="d-box" x="172" y="24" width="52" height="30" rx="5"/><rect class="d-plain" x="224" y="33" width="12" height="12" rx="2"/><circle cx="186" cy="39" r="3" class="f-acc"/>
+    <text x="198" y="96" text-anchor="middle" class="hd">Home Link</text><text x="198" y="118" text-anchor="middle" class="big">Free</text>
+    <text x="198" y="140" text-anchor="middle" class="sm">USB-C dongle,</text><text x="198" y="153" text-anchor="middle" class="sm">5,000 made</text>
+    <rect class="d-unk" x="158" y="166" width="80" height="18" rx="9"/><text x="198" y="179" text-anchor="middle" class="sm hd">closed firmware</text>
+    <rect class="d-box" x="300" y="12" width="68" height="54" rx="3"/><rect class="d-third" x="320" y="26" width="28" height="26" rx="2"/>
+    <path class="d-line" d="M306 12 V6 M316 12 V6 M326 12 V6 M336 12 V6 M346 12 V6 M356 12 V6 M306 66 V72 M316 66 V72 M326 66 V72 M336 66 V72 M346 66 V72 M356 66 V72"/>
+    <text x="334" y="96" text-anchor="middle" class="hd">Muse Gadgets</text><text x="334" y="118" text-anchor="middle" class="big">Parts</text>
+    <text x="334" y="140" text-anchor="middle" class="sm">SDK for ESP32 boards</text><text x="334" y="153" text-anchor="middle" class="sm">and Raspberry Pi</text>
+    <rect class="d-acc" x="284" y="166" width="100" height="18" rx="9"/><text x="334" y="179" text-anchor="middle" class="sm hd">open, Apache 2.0</text>
+  </svg>
+  <p class="cap">Gadgets is not an open-source Charm: no source links the two. <span class="ev m">Meta</span> <span class="ev t">3rd party</span></p>
+</section>
+
+<section class="tile s4">
+  <h2><i>09</i> Reach: connectors and tools</h2>
+  <svg viewBox="0 0 396 164" role="img" aria-label="Connectors listed in the Muse directory grew from 39 on 21 September to 88 on 15 November, 207 on 26 November, 215 on 7 December and 339 on 10 December">
+    <path class="d-faint" d="M34 150 H384 M34 112.9 H384 M34 75.7 H384 M34 38.6 H384"/>
+    <g class="mo"><text x="28" y="153" text-anchor="end">0</text><text x="28" y="116" text-anchor="end">100</text><text x="28" y="79" text-anchor="end">200</text><text x="28" y="42" text-anchor="end">300</text>
+    <text x="34" y="163">SEP 8</text><text x="120" y="163" text-anchor="middle">OCT</text><text x="235" y="163" text-anchor="middle">NOV</text><text x="347" y="163" text-anchor="middle">DEC</text></g>
+    <path d="M82 135.5 L112 128.5 L242 125.5 L287 117.3 L328 73.1 L369 70.1" fill="none" stroke="var(--third)" stroke-width="2"/>
+    <path d="M369 70.1 L376 24.8 L380 24.1" fill="none" stroke="var(--third)" stroke-width="2" stroke-dasharray="4 3"/>
+    <g class="f-third"><circle cx="82" cy="135.5" r="3"/><circle cx="112" cy="128.5" r="3"/><circle cx="242" cy="125.5" r="3"/><circle cx="287" cy="117.3" r="3"/><circle cx="328" cy="73.1" r="3"/><circle cx="369" cy="70.1" r="3"/><circle cx="380" cy="24.1" r="3.5"/></g>
+    <text x="82" y="128" text-anchor="middle" class="sm">39</text><text x="287" y="110" text-anchor="middle" class="sm">88</text><text x="322" y="66" text-anchor="end" class="sm">207</text><text x="362" y="62" text-anchor="end" class="sm">215</text><text x="372" y="18" text-anchor="end" class="hd">339</text>
+  </svg>
+  <div class="mini four">
+    <div><b>13+</b><span>tool namespaces</span></div>
+    <div><b>40</b><span>native functions</span></div>
+    <div><b>57</b><span>built-in skills</span></div>
+    <div><b>~63%</b><span>of connectors ride on MCP</span></div>
+  </div>
+  <p class="cap">Counts come from different trackers; the dashed jump rests on one catalog. Meta says only "dozens of partners". <span class="ev t">3rd party</span></p>
+</section>
+
+<section class="tile s6">
+  <h2><i>10</i> Active Memory</h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 206" role="img" aria-label="Memory has a write path, five stores and a read path. Turns become daily notes, claims are checked hourly and promoted or superseded, and a nightly job reflects. Stores are the memory file, the working context, a claims table, a vector index and raw transcripts. On a new turn the agent decides to look back, searches, loads only the hits and uses the current fact">
+    <text x="0" y="9" class="mo">WRITE</text><text x="216" y="9" class="mo">STORES</text><text x="432" y="9" class="mo">READ</text>
+    <g><rect class="d-box" x="0" y="16" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="54" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="92" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="130" width="180" height="30" rx="5"/><rect class="d-box" x="0" y="168" width="180" height="30" rx="5"/></g>
+    <text x="10" y="35">Turns, in per-topic side chats</text><text x="10" y="73">Daily notes, written as you talk</text><text x="10" y="111">Hourly check of new claims</text><text x="10" y="149">Promote, or replace the old one</text><text x="10" y="187">Nightly reflection ("dreams")</text>
+    <path class="d-line" d="M90 46 V52 M90 84 V90 M90 122 V128 M90 160 V166"/>
+    <rect class="d-acc" x="216" y="16" width="180" height="30" rx="5"/><rect class="d-acc" x="216" y="54" width="180" height="30" rx="5"/><rect class="d-third" x="216" y="92" width="180" height="30" rx="5"/><rect class="d-third" x="216" y="130" width="180" height="30" rx="5"/><rect class="d-third" x="216" y="168" width="180" height="30" rx="5"/>
+    <text x="226" y="35">MEMORY.md, always in prompt</text><text x="226" y="73">Working context, 1M tokens</text><text x="226" y="111">Claims table with evidence</text><text x="226" y="149">Vector index of notes, chats</text><text x="226" y="187">Raw transcripts, kept in the VM</text>
+    <g><rect class="d-box" x="432" y="16" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="54" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="92" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="130" width="180" height="30" rx="5"/><rect class="d-box" x="432" y="168" width="180" height="30" rx="5"/></g>
+    <text x="442" y="35">New turn, timer or event</text><text x="442" y="73">Decide to look back</text><text x="442" y="111">Search the indexes</text><text x="442" y="149">Load only the hits</text><text x="442" y="187">Use the current fact</text>
+    <path class="d-line" d="M522 46 V52 M522 84 V90 M522 122 V128 M522 160 V166"/>
+    <path class="d-line" d="M180 107 H214" marker-end="url(#m1)"/><path class="d-line" d="M396 107 H430" marker-end="url(#m1)"/>
+  </svg></div>
+  <div class="mini four">
+    <div><b>90% <em>vs 76%</em></b><span>tasks using critical context correctly <span class="ev m">Meta</span></span></div>
+    <div><b>2.4x</b><span>less forgetting of critical facts <span class="ev m">Meta</span></span></div>
+    <div><b>10 <em>of 16</em></b><span><span class="pips" style="--n:10"></span><span class="pips off" style="--n:6"></span><br>recalled in the one public test <span class="ev t">3rd party</span></span></div>
+    <div><b>384</b><span>dimensions in the embedding index <span class="ev t">3rd party</span></span></div>
+  </div>
+  <p class="cap">Teal stores are Meta-stated; blue ones come from workspace exports. You can read, edit and delete the files.</p>
+</section>
+
+<section class="tile s6">
+  <h2><i>11</i> One turn through the agent loop</h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 206" role="img" aria-label="Six stages of a turn: admit, prepare the prompt, stream from the model, dispatch tools with approval, continue back to prepare while tool calls remain, then end">
+    <rect class="d-plain" x="0" y="8" width="92" height="72" rx="6"/><text x="9" y="27" class="hd">1  Admit</text><text x="9" y="44" class="sm">queue the turn</text>
+    <rect class="d-third" x="104" y="8" width="92" height="72" rx="6"/><text x="113" y="27" class="hd">2  Prepare</text><text x="113" y="44" class="sm">load skills, build</text><text x="113" y="57" class="sm">the prompt, check</text><text x="113" y="70" class="sm">context pressure</text>
+    <rect class="d-acc" x="208" y="8" width="92" height="72" rx="6"/><text x="217" y="27" class="hd">3  Model</text><text x="217" y="44" class="sm">stream from the</text><text x="217" y="57" class="sm">model, which sits</text><text x="217" y="70" class="sm">outside the VM</text>
+    <rect class="d-third" x="312" y="8" width="92" height="72" rx="6"/><text x="321" y="27" class="hd">4  Tools</text><text x="321" y="44" class="sm">run as a batch;</text><text x="321" y="57" class="sm">Sentinel rules</text><text x="321" y="70" class="sm">on risky ones</text>
+    <rect class="d-third" x="416" y="8" width="92" height="72" rx="6"/><text x="425" y="27" class="hd">5  Continue</text><text x="425" y="44" class="sm">more tool calls?</text><text x="425" y="57" class="sm">go round again</text>
+    <rect class="d-plain" x="520" y="8" width="92" height="72" rx="6"/><text x="529" y="27" class="hd">6  End</text><text x="529" y="44" class="sm">the turn closes</text>
+    <path class="d-line" d="M92 44 H102" marker-end="url(#m1)"/><path class="d-line" d="M196 44 H206" marker-end="url(#m1)"/><path class="d-line" d="M300 44 H310" marker-end="url(#m1)"/><path class="d-line" d="M404 44 H414" marker-end="url(#m1)"/><path class="d-line" d="M508 44 H518" marker-end="url(#m1)"/>
+    <path class="d-line" d="M462 80 V102 H150 V82" marker-end="url(#m1)"/>
+    <text x="306" y="116" text-anchor="middle" class="sm mu">loops until the model stops calling tools</text>
+    <rect class="d-plain" x="0" y="134" width="196" height="64" rx="6"/><text x="9" y="152" class="hd">Background compaction</text><text x="9" y="168" class="sm">a separate small model shrinks</text><text x="9" y="181" class="sm">old history while you wait</text>
+    <rect class="d-plain" x="208" y="134" width="196" height="64" rx="6"/><text x="217" y="152" class="hd">Tool isolation</text><text x="217" y="168" class="sm">each tool runs in its own file</text><text x="217" y="181" class="sm">view, under its own user ID</text>
+    <rect class="d-plain" x="416" y="134" width="196" height="64" rx="6"/><text x="425" y="152" class="hd">Checkpoints</text><text x="425" y="168" class="sm">saved to Postgres, so a turn</text><text x="425" y="181" class="sm">survives a VM replacement</text>
+  </svg></div>
+  <p class="cap">Stage names come from text strings inside the runtime's binary, which is written in Rust with no agent framework inside. <span class="ev t">3rd party</span></p>
+</section>
+
+<section class="tile s6">
+  <h2><i>12</i> Hidden gems</h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 152" role="img" aria-label="Ideas suggest what to try. A Goal keeps a standing task. The scheduler and hooks wake the agent, which runs code on its computer. Results appear in the Feed, in a Space, as a notification or as an artifact">
+    <text x="0" y="9" class="mo">WHAT STARTS THE WORK</text>
+    <rect class="d-acc" x="0" y="16" width="141" height="44" rx="6"/><text x="9" y="34" class="hd">Ideas</text><text x="9" y="50" class="sm">suggests what to try</text>
+    <rect class="d-acc" x="157" y="16" width="141" height="44" rx="6"/><text x="166" y="34" class="hd">Goal</text><text x="166" y="50" class="sm">a standing task</text>
+    <rect class="d-third" x="314" y="16" width="141" height="44" rx="6"/><text x="323" y="34" class="hd">Scheduler, hooks</text><text x="323" y="50" class="sm">every second to yearly</text>
+    <rect class="d-acc" x="471" y="16" width="141" height="44" rx="6"/><text x="480" y="34" class="hd">Agent runs code</text><text x="480" y="50" class="sm">Python, Node, browser</text>
+    <path class="d-line" d="M141 38 H155" marker-end="url(#m1)"/><path class="d-line" d="M298 38 H312" marker-end="url(#m1)"/><path class="d-line" d="M455 38 H469" marker-end="url(#m1)"/>
+    <path class="d-line" d="M541 60 V78 H70"/><path class="d-line" d="M70 78 V98" marker-end="url(#m1)"/><path class="d-line" d="M227 78 V98" marker-end="url(#m1)"/><path class="d-line" d="M384 78 V98" marker-end="url(#m1)"/><path class="d-line" d="M541 78 V98" marker-end="url(#m1)"/>
+    <text x="0" y="74" class="mo">WHERE RESULTS LAND</text>
+    <rect class="d-acc" x="0" y="100" width="141" height="44" rx="6"/><text x="9" y="118" class="hd">Feed</text><text x="9" y="134" class="sm">items you can discuss</text>
+    <rect class="d-acc" x="157" y="100" width="141" height="44" rx="6"/><text x="166" y="118" class="hd">Space</text><text x="166" y="134" class="sm">a mini app, built by asking</text>
+    <rect class="d-acc" x="314" y="100" width="141" height="44" rx="6"/><text x="323" y="118" class="hd">Notification</text><text x="323" y="134" class="sm">phone, Watch, car, gadget</text>
+    <rect class="d-acc" x="471" y="100" width="141" height="44" rx="6"/><text x="480" y="118" class="hd">Artifact</text><text x="480" y="134" class="sm">Library item or share link</text>
+  </svg></div>
+  <div class="pills">
+    <span class="pill">Side chats</span><span class="pill">Sub-agents</span><span class="pill">Custom connectors</span><span class="pill">Its own email address</span><span class="pill">Phone calls</span><span class="pill">Soul and Memory files</span><span class="pill">Proactivity dial</span><span class="pill">Activity log</span>
+    <span class="pill t">Hooks</span><span class="pill t">Custom skills</span><span class="pill t">Nightly dreams</span><span class="pill t">Its own database</span><span class="pill t">Whole-computer export</span><span class="pill t">Chrome extension</span><span class="pill t">Mac computer use</span>
+    <span class="pill n">Not found: webhooks, shared Spaces, skill store, SSH</span>
+  </div>
+  <p class="cap">Teal: described by Meta. Blue: known from teardowns, guides or the agent describing itself.</p>
+</section>
+
+<section class="tile s6">
+  <h2><i>13</i> Rivals at a glance</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Agent</th><th class="c">Own lasting computer</th><th class="c">Separate approver</th><th class="c">Memory you can inspect</th><th>Reaches services by</th></tr></thead>
+    <tbody>
+      <tr><td>Muse</td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td>Connectors, a brokered browser, Mac control</td></tr>
+      <tr><td>Grok Bot</td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot h"></span></td><td>Connectors, plugins, a plugin marketplace</td></tr>
+      <tr><td>Manus 2.0</td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot q"></span></td><td class="c"><span class="dot h"></span></td><td>Sandbox tools and event automations</td></tr>
+      <tr><td>Kimi OK Computer</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot q"></span></td><td class="c"><span class="dot q"></span></td><td>Python, terminal and browser in a sandbox</td></tr>
+      <tr><td>Doubao phone assistant</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot y"></span></td><td class="c"><span class="dot y"></span></td><td>Reading the phone screen and tapping</td></tr>
+      <tr><td>Qwen with Taobao</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot y"></span></td><td>First-party shopping and payment APIs</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap"><span class="dot y"></span> yes &nbsp; <span class="dot h"></span> partly &nbsp; <span class="dot"></span> no &nbsp; <span class="dot q"></span> not published. Grok Bot's approver is a model, and all of a user's Bots share one computer. Kimi starts a fresh sandbox per request and hibernates it. <span class="ev t">3rd party</span></p>
+</section>
+
+<section class="tile guess s6">
+  <h2><i>14</i> A 2027 roadmap <span class="ev g">Proposal</span></h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 178" role="img" aria-label="Proposed daily users grow from 5 million at the end of 2026 to 9, 16, 30 and 50 million by the end of 2027. The cost index per daily user falls from 100 to 40, 28, 17, 13, 10 and 9 as six levers are applied">
+    <text x="0" y="9" class="mo">DAILY USERS, MILLIONS</text><text x="296" y="9" class="mo">COST PER DAILY USER, INDEX</text>
+    <path class="d-faint" d="M0 150 H256 M296 150 H612"/>
+    <rect class="f-unk" x="10" y="139" width="34" height="11"/><rect class="f-guess" x="60" y="130.2" width="34" height="19.8"/><rect class="f-guess" x="110" y="114.8" width="34" height="35.2"/><rect class="f-guess" x="160" y="84" width="34" height="66"/><rect class="f-guess" x="210" y="40" width="34" height="110"/>
+    <text x="27" y="134" text-anchor="middle" class="hd">5</text><text x="77" y="125" text-anchor="middle" class="hd">9</text><text x="127" y="110" text-anchor="middle" class="hd">16</text><text x="177" y="79" text-anchor="middle" class="hd">30</text><text x="227" y="35" text-anchor="middle" class="hd">50</text>
+    <g class="sm mu"><text x="27" y="164" text-anchor="middle">Q4 '26</text><text x="77" y="164" text-anchor="middle">Q1</text><text x="127" y="164" text-anchor="middle">Q2</text><text x="177" y="164" text-anchor="middle">Q3</text><text x="227" y="164" text-anchor="middle">Q4 '27</text></g>
+    <rect class="f-unk" x="300" y="40" width="30" height="110"/><rect class="f-guess" x="345" y="106" width="30" height="44"/><rect class="f-guess" x="390" y="119.2" width="30" height="30.8"/><rect class="f-guess" x="435" y="131.3" width="30" height="18.7"/><rect class="f-guess" x="480" y="135.7" width="30" height="14.3"/><rect class="f-guess" x="525" y="139" width="30" height="11"/><rect class="f-guess" x="570" y="140.1" width="30" height="9.9"/>
+    <text x="315" y="35" text-anchor="middle" class="hd">100</text><text x="360" y="101" text-anchor="middle" class="hd">40</text><text x="405" y="114" text-anchor="middle" class="hd">28</text><text x="450" y="126" text-anchor="middle" class="hd">17</text><text x="495" y="130" text-anchor="middle" class="hd">13</text><text x="540" y="134" text-anchor="middle" class="hd">10</text><text x="585" y="135" text-anchor="middle" class="hd">9</text>
+    <g class="sm mu"><text x="315" y="164" text-anchor="middle">today</text><text x="360" y="164" text-anchor="middle">small</text><text x="360" y="175" text-anchor="middle">models</text><text x="405" y="164" text-anchor="middle">cache</text><text x="450" y="164" text-anchor="middle">chips,</text><text x="450" y="175" text-anchor="middle">software</text><text x="495" y="164" text-anchor="middle">fewer</text><text x="495" y="175" text-anchor="middle">tokens</text><text x="540" y="164" text-anchor="middle">sleep</text><text x="540" y="175" text-anchor="middle">idle VMs</text><text x="585" y="164" text-anchor="middle">own</text><text x="585" y="175" text-anchor="middle">chips</text></g>
+  </svg></div>
+  <div class="mini four">
+    <div><b>78 <em>to</em> 96%</b><span>order success rate</span></div>
+    <div><b>31 <em>to</em> 60+</b><span>countries</span></div>
+    <div><b>75c <em>to</em> 7c</b><span>cost per daily user, per day</span></div>
+    <div><b>$0.2B <em>to</em> $3.5B</b><span>revenue run-rate</span></div>
+  </div>
+  <p class="cap">Targets I would set from outside, not Meta's plan. Today's figures are my assumptions except the 10x cost goal, which is Meta's.</p>
+</section>
+
+<section class="tile guess s6">
+  <h2><i>15</i> Where 10x cheaper could come from <span class="ev g">Guess</span></h2>
+  <div class="sx" tabindex="0" style="--mw:580px"><svg viewBox="0 0 612 152" role="img" aria-label="Estimated gains on a log scale: harness levers together 3 to 6 times, chips plus software 2 to 4 times, cheaper model mix 1.5 to 3 times, tighter token budgets 1.3 to 2 times, and suspending an idle VM 5 to 10 times for that VM only. Meta's target is 10 times">
+    <path class="d-faint" d="M180 14 V132 M294.4 14 V132 M361.3 14 V132 M445.6 14 V132"/>
+    <path d="M560 8 V132" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    <g class="sm mu"><text x="180" y="146" text-anchor="middle">1x</text><text x="294.4" y="146" text-anchor="middle">2x</text><text x="361.3" y="146" text-anchor="middle">3x</text><text x="445.6" y="146" text-anchor="middle">5x</text></g><text x="560" y="146" text-anchor="middle" class="sm ac hd">10x target</text>
+    <text x="170" y="29" text-anchor="end">Harness levers together</text><rect class="d-guess" x="361.3" y="18" width="114.4" height="14" rx="3"/><text x="482" y="29" class="sm">3 to 6x</text>
+    <text x="170" y="53" text-anchor="end">Chips plus serving software</text><rect class="d-guess" x="294.4" y="42" width="114.4" height="14" rx="3"/><text x="415" y="53" class="sm">2 to 4x</text>
+    <text x="170" y="77" text-anchor="end">Cheaper model mix</text><rect class="d-guess" x="246.9" y="66" width="114.4" height="14" rx="3"/><text x="368" y="77" class="sm">1.5 to 3x</text>
+    <text x="170" y="101" text-anchor="end">Tighter token budgets</text><rect class="d-guess" x="223.3" y="90" width="71.1" height="14" rx="3"/><text x="301" y="101" class="sm">1.3 to 2x</text>
+    <text x="170" y="125" text-anchor="end">Suspending an idle VM</text><rect class="d-guess" x="445.6" y="114" width="114.4" height="14" rx="3"/><text x="438" y="125" text-anchor="end" class="sm">5 to 10x, that VM only</text>
+  </svg></div>
+  <div class="pills">
+    <span class="pill n">1 Suspend idle VMs</span><span class="pill n">2 Cheaper model mix</span><span class="pill n">3 Cache discipline</span><span class="pill n">4 Next chip generation</span><span class="pill n">5 Serving software</span><span class="pill n">6 Slimmer browser snapshots</span>
+  </div>
+  <p class="cap">No single lever reaches 10x. Chips and software give 2 to 4x; the rest has to come from model mix and fewer tokens. About three quarters of agents are idle on a given day, yet their VMs stay up.</p>
+</section>
+
+<section class="tile">
+  <h2><i>16</i> How much to trust</h2>
+  <div class="cols3">
+    <div><h3>Meta states</h3><ul><li>One private Linux computer per user, with a separate security domain.</li><li>Spark on Free, Wonder on paid plans; 1M-token context.</li><li>Memory lives in files you can read and edit.</li><li>10M+ setups, a quarter used daily, a 10x cost goal.</li></ul></div>
+    <div><h3>Teardowns show</h3><ul><li>A Rust runtime with a six-stage loop and its own Postgres.</li><li>Schedules down to every second; hooks; nightly reflection.</li><li>About a dozen helper models named in the VM.</li><li>Connector counts, the tool list and the plan fine print.</li></ul></div>
+    <div><h3>Nobody has published</h3><ul><li>Training data, recipe, or the closed models' size.</li><li>What a Muse token is, or what a user costs to serve.</li><li>Any reliability figure, such as order success rate.</li><li>Whether Japan and Australia are live; guides say yes, Meta has not.</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>Compiled 10 Dec 2026 from public sources by web research; figures were not re-verified line by line. Amber dashed tiles are inference or proposal and may be wrong. The full reference version carries the sources.</footer>
+</div>
+</body>
+</html>
