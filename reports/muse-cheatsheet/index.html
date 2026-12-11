@@ -307,6 +307,51 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
   <p class="note">Three separate price lists. Muse Code is metered in prompts per five hours plus a weekly limit, not in Muse tokens. No source shows a shared allowance, and the Meta One announcement does not mention the Muse app.</p>
 </section>
 
+<section class="panel s7">
+  <h3>Who pays: outside data by plan</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Level</th><th>Share of accounts</th><th>Accounts</th><th>Revenue</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td class="n"><span class="hb o" style="--v:96.4"></span> about 96.4%</td><td class="n">about 27.4M</td><td>None from the plan. One-time token top-ups exist; their revenue is not published.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Power and Maximum together</td><td class="n"><span class="hb" style="--v:3.6;background:var(--third)"></span> 3.6%</td><td class="n">about 1.0M</td><td>Not published. $245M a year if every payer were on Power.</td><td><span class="ev t">3rd party</span></td></tr>
+      <tr><td>Power alone</td><td class="n">Not published</td><td class="n">Not published</td><td>Not published</td><td><span class="ev u">Not disclosed</span></td></tr>
+      <tr><td>Maximum alone</td><td class="n">Not published</td><td class="n">Not published</td><td>Not published</td><td><span class="ev u">Not disclosed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">No source, Meta or outside, splits Power from Maximum. The 3.6% is one table row from a marketing agency's panel for the US and Canada on 22 Nov (28.4M accounts); a second agency gives 3.4% on 1 Nov, and an earlier edition reportedly 3.1% on 25 Oct. Account counts are my arithmetic. Against other daily-user estimates of 5 to 6 million, a million payers looks high, so the base or the rate may be overstated.</p>
+  <div class="tw" style="margin-top:10px"><table>
+    <thead><tr><th>Other figure</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Meta on its Q3 call, 21 Oct</td><td>No subscriber count, conversion rate or revenue</td><td>Wonder is "in the paid tier"; monetisation is "beginning with subscriptions". <span class="ev m">Meta</span></td></tr>
+      <tr><td>App-store revenue, first 11 days</td><td class="n">$27K net</td><td>Appfigures, 18 Sep. Grok Bot took $175K in its first 11 days. Web billing is excluded. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Web price at launch</td><td class="n">$16 and $80</td><td>One outlet reports web prices below the $20 and $100 charged in the iOS app. <span class="ev l">Unverified</span></td></tr>
+      <tr><td>Singapore prices</td><td class="n">"$22 to $139"</td><td>Straits Times, 28 Oct; currency not labelled. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Willing to pay</td><td class="n">almost 50%</td><td>Evercore survey of Muse users, seen second-hand; no sample size or plan named. <span class="ev l">Unverified</span></td></tr>
+      <tr><td>Analyst scenarios</td><td>$2.4B to $10.8B a year</td><td>Goldman-attributed: 10M payers at $20. Jefferies: 3% of 1B users at a blended $30. None uses an observed plan mix. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>ChatGPT, for scale</td><td class="n">about 8% of weekly users pay</td><td>100M+ paying, business plans included, of 1.2B weekly users on 2 Dec. No rival publishes a tier split. <span class="ev t">3rd party</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel guess s5">
+  <h3>A rough plan mix <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Level</th><th>Share of payers</th><th>Payers</th><th>Run-rate</th></tr></thead>
+    <tbody>
+      <tr><td>Power</td><td class="n"><span class="hb g" style="--v:45"></span> about 90%</td><td class="n">about 0.9M</td><td class="n">about $0.22B</td></tr>
+      <tr><td>Maximum</td><td class="n"><span class="hb g" style="--v:5"></span> about 10%</td><td class="n">about 0.1M</td><td class="n">about $0.12B</td></tr>
+      <tr><td>Both</td><td class="n">100%</td><td class="n">about 1.0M</td><td class="n">about $0.34B</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:8px">
+    <li><b>Basis:</b> most analysts price every payer at $20, which treats Maximum as negligible. Only Jefferies uses a blended $30, which works out to about 12.5% on Maximum.</li>
+    <li><b>Range:</b> I would put Maximum at 5% to 15% of payers. At 10% it is a third of subscription revenue.</li>
+    <li><b>Why it could be lower:</b> the panel's payer count already looks high against other daily-user estimates.</li>
+    <li><b>Why it could be higher:</b> small-business users and heavy background work run into the Power allowance.</li>
+  </ul>
+  <p class="note">Bars show share of payers at half scale. Confidence is low: no measurement of the split exists.</p>
+</section>
+
 <section class="panel s6">
   <h3>Muse Charm: a thin client to your agent</h3>
   <figure>
@@ -3174,6 +3219,11 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
       <li><a href="https://fly.io/blog/design-and-implementation/">Fly.io: design of Sprites</a></li>
       <li><a href="https://dse.in.tum.de/wp-content/uploads/2024/11/sigmetrics25summer-CVM-Explained.pdf">Misono et al.: confidential VM overheads</a></li>
       <li><a href="https://engineering.fb.com/2022/06/20/data-infrastructure/transparent-memory-offloading-more-memory-at-a-fraction-of-the-cost-and-power/">Meta Engineering: Transparent Memory Offloading</a></li>
+      <li><b>Subscriptions by plan</b></li>
+      <li><a href="https://appfigures.com/resources/this-week-in-apps/20260918">Appfigures: This Week in Apps (18 Sep 2026)</a></li>
+      <li><a href="https://www.implicator.ai/metas-muse-tops-us-app-store-ahead-of-chatgpt-ten-days-after-launch/">Implicator: web and app prices (20 Sep 2026)</a></li>
+      <li><a href="https://www.gurufocus.com/news/9091951/meta-gains-as-muse-converts-downloads-into-a-pricing-test">GuruFocus: Jefferies scenario (22 Sep 2026)</a></li>
+      <li><a href="https://cryptobriefing.com/goldman-sachs-meta-muse-revenue-projection/">Crypto Briefing: analyst revenue projections (15 Sep 2026)</a></li>
       <li><b>Dreaming and use scenarios</b></li>
       <li><a href="https://github.com/win4r/MuseAI-Skills/blob/main/home/hatch/docs/self_improvement.md">Unofficial VM archive: self_improvement.md</a></li>
       <li><a href="https://github.com/win4r/MuseAI-Skills/blob/main/opt/hatch/skills/muse_db/references/schema.md">Unofficial VM archive: database schema guide</a></li>
