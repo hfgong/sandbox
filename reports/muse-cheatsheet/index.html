@@ -172,10 +172,12 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
     <li><a href="#overview">Overview</a></li>
     <li><a href="#plans">Plans and Charm</a></li>
     <li><a href="#gems">Hidden gems</a></li>
+    <li><a href="#usage">Use scenarios</a></li>
     <li><a href="#timeline">Timeline</a></li>
     <li><a href="#runtime">Runtime + Sentinel</a></li>
     <li><a href="#tools">Tools + connectors</a></li>
     <li><a href="#memory">Active Memory</a></li>
+    <li><a href="#dream">Dreaming</a></li>
     <li><a href="#models">Spark + Wonder</a></li>
     <li><a href="#help">How models help</a></li>
     <li><a href="#teardowns">Outside teardowns</a></li>
@@ -503,8 +505,8 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
       <tr><td>Its own email address</td><td>An @muse.ai address. Forward mail to it or send it instructions, without granting inbox access.</td><td class="nw">Announced 23 Sep; listed 15 Nov</td><td>Lost on reset or account deletion. Plan scope unclear.</td><td><span class="ev m">Meta</span> search excerpt only</td></tr>
       <tr><td>Phone calls</td><td>Muse calls US businesses from a Meta number: 10 a day on Power, 20 on Maximum.</td><td class="nw">By 12 Nov</td><td>One help excerpt gives Free 5 a day in early access; other reports say paid only. Some test calls were reportedly placed by humans.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
       <tr><td>Artifacts, Library, share links</td><td>Outputs live outside the chat in a Library of documents, sheets, images and podcasts, and can be shared by link.</td><td class="nw">Launch</td><td>Sharing was paused and restored about 22 Oct after 6,800+ share addresses were found through DNS records.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
-      <tr><td>Soul and Memory files</td><td>A fingerprint icon opens the agent's persona file, which Muse may rewrite and tell you about, and its memory file, reorganised nightly. Memory can be imported from other assistants.</td><td class="nw">Launch</td><td>Disconnecting a connector leaves what it already learned in memory.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
-      <tr><td>Nightly "dreams"</td><td>A nightly job writes reflections and a synthesis file; an hourly job re-checks stored claims.</td><td class="nw">Seen 22 Sep</td><td>Teardowns disagree on whether the synthesis is always in the prompt.</td><td><span class="ev t">Observed</span> <span class="ev u">Self-report</span></td></tr>
+      <tr><td>Soul and Memory files</td><td>A fingerprint icon opens the agent's persona file, which Muse may rewrite and tell you about, and its memory file, which a background job keeps up to date. Memory can be imported from other assistants.</td><td class="nw">Launch</td><td>Disconnecting a connector leaves what it already learned in memory.</td><td><span class="ev m">Meta</span> <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Nightly "dreams"</td><td>A nightly job writes a dated reflection, repair threads and a guidance file that is rebuilt each night. See <a href="#dream">Dreaming</a>.</td><td class="nw">Seen 22 Sep</td><td>No off switch; hand edits to the guidance file are overwritten.</td><td><span class="ev t">Observed</span> <span class="ev u">Self-report</span></td></tr>
       <tr><td>Its own database</td><td>A Postgres database per VM for memory entries, embeddings and claims. The agent can query it read-only.</td><td class="nw">Seen Sep</td><td>No Help Centre page.</td><td><span class="ev t">Observed</span></td></tr>
       <tr><td>Whole-computer export</td><td>Ask the agent to zip its own disk: about 2.7 GB, 6.8 GB unpacked. The web app also shows a System Files view.</td><td class="nw">22 Sep</td><td>Meta calls this intended. There is no direct SSH.</td><td><span class="ev t">Observed</span></td></tr>
       <tr><td>Chrome extension</td><td>Muse works in a tab group in your own Chrome, on sites you are signed into. It "cannot see saved Chrome passwords, browsing history or Chrome settings".</td><td class="nw">By 5 Dec</td><td>Sites may attribute the visits to you. Uses your allowance.</td><td><span class="ev t">3rd party</span></td></tr>
@@ -542,6 +544,54 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
       <tr><td>"Muse on your TV" HDMI stick</td><td>Listed as coming soon</td><td>Not shipped</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<!-- ============ USE SCENARIOS ============ -->
+<div class="sec" id="usage"><h2>Use scenarios</h2><p>What people do with Muse. Meta has published one share; the rest comes from low-confidence outside panels.</p></div>
+
+<section class="panel s7">
+  <h3>Top scenarios by share of weekly users and share of tasks <span class="ev t">3rd party</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Scenario</th><th>Weekly users who do it</th><th>Share of all tasks</th><th>Second panel</th><th>Meta</th></tr></thead>
+    <tbody>
+      <tr><td>Shopping and product research</td><td class="n"><span class="hb" style="--v:48.6;background:var(--third)"></span> 48.6%</td><td class="n"><span class="hb" style="--v:25.4;background:var(--third)"></span> 25.4%</td><td class="n">48.1% / 24.8%</td><td>"Over 25% of Muse weekly actives", travel included <span class="ev m">Meta</span></td></tr>
+      <tr><td>Email</td><td class="n"><span class="hb" style="--v:38.4;background:var(--third)"></span> 38.4%</td><td class="n"><span class="hb" style="--v:17;background:var(--third)"></span> 17.0%</td><td class="n">39.4% / 17.2%</td><td rowspan="2">Personal productivity is a top-three category; email and calendar are the most common connectors after shopping. No share.</td></tr>
+      <tr><td>Calendar and scheduling</td><td class="n"><span class="hb" style="--v:33.9;background:var(--third)"></span> 33.9%</td><td class="n"><span class="hb" style="--v:12;background:var(--third)"></span> 12.0%</td><td class="n">34.1% / 12.1%</td></tr>
+      <tr><td>Writing and messaging</td><td class="n"><span class="hb" style="--v:29.1;background:var(--third)"></span> 29.1%</td><td class="n"><span class="hb" style="--v:11.1;background:var(--third)"></span> 11.1%</td><td class="n">30.3% / 11.3%</td><td>Not published</td></tr>
+      <tr><td>Personal finance</td><td class="n"><span class="hb" style="--v:22.3;background:var(--third)"></span> 22.3%</td><td class="n"><span class="hb" style="--v:7.9;background:var(--third)"></span> 7.9%</td><td class="n">22.1% / 7.6%</td><td>Plaid "hadn't seen activity like" it. No share.</td></tr>
+      <tr><td>Travel and dining</td><td class="n"><span class="hb" style="--v:20.1;background:var(--third)"></span> 20.1%</td><td class="n"><span class="hb" style="--v:7;background:var(--third)"></span> 7.0%</td><td class="n">20.0% / 6.8%</td><td>"One of the other top use cases"; counted inside shopping.</td></tr>
+      <tr><td>Companionship and chat</td><td class="n"><span class="hb" style="--v:17.8;background:var(--third)"></span> 17.8%</td><td class="n"><span class="hb" style="--v:9.9;background:var(--third)"></span> 9.9%</td><td class="n">17.8% / 9.4%</td><td>Not published</td></tr>
+      <tr><td>Health and fitness</td><td class="n"><span class="hb" style="--v:14.2;background:var(--third)"></span> 14.2%</td><td class="n"><span class="hb" style="--v:5;background:var(--third)"></span> 5.0%</td><td class="n">15.1% / 5.4%</td><td>Not published</td></tr>
+      <tr><td>Small business</td><td class="n"><span class="hb" style="--v:6.6;background:var(--third)"></span> 6.6%</td><td class="n"><span class="hb" style="--v:3;background:var(--third)"></span> 3.0%</td><td class="n">6.6% / 3.3%</td><td>"A lot of people" use it to run small businesses. No share.</td></tr>
+      <tr><td>Other</td><td class="n"><span class="hb" style="--v:8.1;background:var(--third)"></span> 8.1%</td><td class="n"><span class="hb" style="--v:1.7;background:var(--third)"></span> 1.7%</td><td class="n">8.6% / 2.1%</td><td></td></tr>
+      <tr><td>Creativity</td><td class="n">No category</td><td class="n">No category</td><td class="n">No category</td><td>A top-three category. No share.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Bars are from First Page Sage's panel of 6,240 opted-in users in the US and Canada, 8 Sep to 22 Nov. The second panel is Siana Marketing's, 4,620 users to 1 Nov. Both are marketing agencies, neither explains how tasks were classified, and their near-identical tables may not be independent. A user can do several things, so the user column sums to more than 100%; the task column sums to 100%.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Other measurements, and where they disagree</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Measure</th><th>Figure</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Weekly users who completed a purchase</td><td class="n">25.7%</td><td>First Page Sage. Close to Meta's "over 25%", which Meta does not define. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Average purchase</td><td class="n">Over $200</td><td>Meta, travel included. Panels say $183 and $178. <span class="ev m">Meta</span></td></tr>
+      <tr><td>Turns with commercial intent</td><td class="n">28%</td><td>Profound, 2,221 users over 8 days in October. Only about 3% of turns are late-stage shopping. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Prompts that are self-expression or chitchat</td><td class="n">23%</td><td>Profound; ChatGPT scores 4% on the same labels. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Users for whom a browser task started</td><td class="n">about 25%</td><td>Profound, over 8 days. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Sessions started by a Muse suggestion</td><td class="n">26.8%</td><td>First Page Sage. The nearest proxy for proactive work. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Weekly users with a connected account</td><td class="n">61.4%</td><td>First Page Sage. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Tasks per user per active week</td><td class="n">9 to 16</td><td>First Page Sage, by age group; highest at ages 45 to 54. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Coding</td><td class="n">"A minority"</td><td>Alexandr Wang, podcast, 12 Oct. <span class="ev m">Meta</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="tight" style="margin-top:8px">
+    <li><b>Shopping reach:</b> 25% (Meta) against about 48% (panels). Both hold if Meta counts buyers and the panels count anyone who researched a product.</li>
+    <li><b>Creativity:</b> in Meta's top three, absent from both panels, and Profound finds less content generation than on ChatGPT.</li>
+    <li><b>Finance:</b> Plaid's "unprecedented" activity sits beside Plaid at 0.5% in Profound's connector data.</li>
+    <li><b>Not published by anyone:</b> the share of runs that are scheduled, use sub-agents or run code; token share by scenario.</li>
+  </ul>
 </section>
 
 <!-- ============ TIMELINE ============ -->
@@ -1002,6 +1052,188 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
   </figure>
 </section>
 
+<!-- ============ DREAMING ============ -->
+<div class="sec" id="dream"><h2>Dreaming</h2><p>The nightly reflection job. Meta has never named it in public; the details come from files inside the VM.</p></div>
+
+<section class="panel">
+  <div class="facts">
+    <div><b>Nightly</b><span>one of 7 background self-improvement jobs <span class="ev t">In-VM doc</span></span></div>
+    <div><b>3</b><span>things it writes: a dated dream, repair threads, a synthesis <span class="ev t">In-VM doc</span></span></div>
+    <div><b>5</b><span>step names in the binary: judge, reflect, repair, distill, generalize <span class="ev t">Observed</span></span></div>
+    <div><b>5 to 58 KB</b><span>size of the synthesis file across four accounts <span class="ev u">Self-report</span></span></div>
+    <div><b>12</b><span>tables in the <code>self_improvement</code> database schema <span class="ev t">In-VM doc</span></span></div>
+    <div><b>0</b><span>public Meta posts that use the word "dream" <span class="ev m">Meta</span></span></div>
+  </div>
+  <p class="note">"In-VM doc" means text of files that ship inside the Muse VM, as republished in an unofficial archive of one snapshot (analysed 25 Sep) and in two matching copies of the system prompt. The wording is Meta's only if those copies are genuine.</p>
+</section>
+
+<section class="panel">
+  <h3>What Dreaming reads and writes</h3>
+  <figure>
+    <div class="tw">
+    <svg class="dg fixed" viewBox="0 0 1040 262" role="img" aria-label="Dreaming reads recent conversations and daily notes, runs a nightly pipeline whose five step names are judge, reflect, repair, distill and generalize, and writes a dated dream file, repair threads and a synthesis file. Run records and receipts are kept, the synthesis is reported to be loaded into later turns, and facts reach the memory file through a separate hourly job">
+      <defs><marker id="a17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <text x="0" y="12" class="mo">READS</text><text x="240" y="12" class="mo">NIGHTLY RUN, STARTED BY THE RUNTIME AND NEVER BY THE AGENT</text><text x="750" y="12" class="mo">WRITES UNDER ~/dreams/</text>
+      <rect class="d-third" x="0" y="24" width="190" height="42" rx="5"/><text x="12" y="42" class="hd">Recent conversations</text><text x="12" y="57" class="sm">"what worked, what ruptured"</text>
+      <rect class="d-unk" x="0" y="76" width="190" height="42" rx="5"/><text x="12" y="94" class="hd">Daily notes</text><text x="12" y="109" class="sm">dated files under memory/</text>
+      <rect class="d-unk" x="0" y="128" width="190" height="42" rx="5"/><text x="12" y="146" class="hd">MEMORY.md</text><text x="12" y="161" class="sm">per users' agents</text>
+      <path class="d-line" d="M190 97 H238" marker-end="url(#a17)"/>
+      <rect class="d-box" x="240" y="24" width="460" height="146" rx="7"/>
+      <text x="254" y="46" class="hd">Dreaming</text><text x="326" y="46" class="sm mu">runs as a leased "objective", like the other six jobs</text>
+      <rect class="d-third" x="254" y="62" width="80" height="38" rx="5"/><text x="294" y="85" text-anchor="middle" class="hd">judge</text>
+      <rect class="d-third" x="342" y="62" width="80" height="38" rx="5"/><text x="382" y="85" text-anchor="middle" class="hd">reflect</text>
+      <rect class="d-third" x="430" y="62" width="80" height="38" rx="5"/><text x="470" y="85" text-anchor="middle" class="hd">repair</text>
+      <rect class="d-third" x="518" y="62" width="80" height="38" rx="5"/><text x="558" y="85" text-anchor="middle" class="hd">distill</text>
+      <rect class="d-third" x="606" y="62" width="80" height="38" rx="5"/><text x="646" y="85" text-anchor="middle" class="hd">generalize</text>
+      <text x="254" y="124" class="sm mu">Step names come from text strings in the runtime binary.</text>
+      <text x="254" y="140" class="sm mu">Their order, inputs and outputs are not published.</text>
+      <text x="254" y="156" class="sm mu">One unverified post mentions a late review that can send a change back.</text>
+      <path class="d-line" d="M700 97 H724 M724 45 V149"/><path class="d-line" d="M724 45 H748" marker-end="url(#a17)"/><path class="d-line" d="M724 97 H748" marker-end="url(#a17)"/><path class="d-line" d="M724 149 H748" marker-end="url(#a17)"/>
+      <rect class="d-third" x="750" y="24" width="290" height="42" rx="5"/><text x="762" y="42" class="hd">Dated dream</text><text x="762" y="57" class="sm">YYYY-MM-DD.md, kept out of the prompt</text>
+      <rect class="d-third" x="750" y="76" width="290" height="42" rx="5"/><text x="762" y="94" class="hd">Repair threads</text><text x="762" y="109" class="sm">"anything that needs mending"</text>
+      <rect class="d-third" x="750" y="128" width="290" height="42" rx="5"/><text x="762" y="146" class="hd">Synthesis</text><text x="762" y="161" class="sm">"how to act for this user", rebuilt each night</text>
+      <path class="d-line" d="M470 170 V208" marker-end="url(#a17)"/><path class="d-dash" d="M895 170 V208" marker-end="url(#a17)"/>
+      <rect class="d-plain" x="0" y="210" width="190" height="42" rx="5"/><text x="12" y="228" class="hd">Separate hourly job</text><text x="12" y="243" class="sm">facts go to MEMORY.md and claims</text>
+      <rect class="d-third" x="240" y="210" width="460" height="42" rx="5"/><text x="254" y="228" class="hd">Run records and receipts</text><text x="254" y="243" class="sm">self_improvement.runs with phase and subphase; receipts in workspace/self_improvement/</text>
+      <rect class="d-unk" x="750" y="210" width="290" height="42" rx="5"/><text x="762" y="228" class="hd">Later turns</text><text x="762" y="243" class="sm">agents report the synthesis is always loaded</text>
+    </svg>
+    </div>
+    <figcaption>Blue boxes come from in-VM documents or exports; grey dashed boxes rest only on agents describing themselves. The shipped definition: Dreaming "reviews recent conversations for what worked, what ruptured, and who this user is becoming."</figcaption>
+  </figure>
+</section>
+
+<section class="panel s6">
+  <h3>Seven background jobs, of which Dreaming is one <span class="ev t">In-VM doc</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Job</th><th>Cadence</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Memory upkeep</td><td class="nw">Hourly, if new signal</td><td>Consolidates new conversation into <code>MEMORY.md</code>. "Newer claims supersede older ones."</td></tr>
+      <tr><td>Relationships</td><td class="nw">Hourly</td><td>A page per person and group, "ordered by closeness".</td></tr>
+      <tr><td>Idea curation</td><td class="nw">Daily</td><td>Rates Ideas-tab cards "for feasibility, personal fit, and novelty".</td></tr>
+      <tr><td>Studying</td><td class="nw">Daily, overnight</td><td>Researches briefings for Goals and "occasionally suggests a goal the user implied but never made explicit".</td></tr>
+      <tr><td><b>Dreaming</b></td><td class="nw"><b>Nightly</b></td><td>Writes dated reflections, repair threads and "a synthesis of how to act for this user".</td></tr>
+      <tr><td>Skill review</td><td class="nw">Daily</td><td>Turns recurring workflows into skills and audits old ones. "Changes that measurably don't help are retired."</td></tr>
+      <tr><td>Quiet-moment pass</td><td class="nw">A few times a day</td><td>After a substantial conversation goes quiet, "one bounded sweep internalizes what just happened".</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The same document says: "These runs are the same agent working for the same user, between conversations; you never schedule or run them yourself." This corrects an earlier guide's claim that <code>MEMORY.md</code> is reorganised nightly: fact upkeep is hourly, and Dreaming does not list that file as an output.</p>
+</section>
+
+<section class="panel s6">
+  <h3>What Meta has said in public <span class="ev m">Meta</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Where</th><th>Words</th></tr></thead>
+    <tbody>
+      <tr><td>Launch post, 8 Sep</td><td>Muse is "learning from conversations, reflecting on what matters to them, and getting sharper along the way". The only public phrase that maps onto Dreaming.</td></tr>
+      <tr><td>Safety post, 8 Sep</td><td>Muse "works in the background, launches swarms of subagents, builds its own tools, and edits itself". The self-edit mechanism is not described.</td></tr>
+      <tr><td>Design post, 8 Sep</td><td>"Your Memory files, which you can read and edit directly." No mention of dreams, nightly work or reflection.</td></tr>
+      <tr><td>Spokesperson to TIME, 6 Oct</td><td>"To enhance the overall product, we de-identify learnings", which are "used to improve the overall product rather than being shared directly between individual VMs".</td></tr>
+      <tr><td>Help Centre</td><td>No article on dreams, reflection or self-improvement was found.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:12px">Synthesis file size, by account <span class="ev u">Self-report</span></h3>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td>Account A, before a rebuild</td><td class="n"><span class="hb o" style="--v:4.7"></span> 4.7 KB</td></tr>
+      <tr><td>Account A, after</td><td class="n"><span class="hb o" style="--v:5.8"></span> 5.8 KB</td></tr>
+      <tr><td>Account B</td><td class="n"><span class="hb o" style="--v:6.2"></span> 6.2 KB</td></tr>
+      <tr><td>Account C, one evening</td><td class="n"><span class="hb o" style="--v:49"></span> about 49 KB</td></tr>
+      <tr><td>Account C, next morning</td><td class="n"><span class="hb o" style="--v:58"></span> about 58 KB</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">No size cap is documented. For scale, one user's always-loaded files totalled about 41.6 KB, of which <code>MEMORY.md</code> was 25.5 KB.</p>
+</section>
+
+<section class="panel s7">
+  <h3>Files and records <span class="ev t">3rd party</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Path or record</th><th>What it holds</th><th>In the prompt?</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><code>~/dreams/YYYY-MM-DD.md</code></td><td>The dated reflection. One export's entry noted a liking for short replies, a dislike of repeated follow-ups and no unsolicited NFL scores.</td><td>No: <code>prompt_hoisted: false</code></td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td><code>~/dreams/alignment/derived/ ALIGNMENT_SYNTHESIS.md</code></td><td>"A synthesis of how you and this user have evolved together over time."</td><td>Disputed. The leaked prompt gives it only as a path to consult; several agents say "always included".</td><td><span class="ev t">In-VM doc</span> <span class="ev u">Self-report</span></td></tr>
+      <tr><td><code>~/dreams/alignment/repair/ REPAIR_THREADS.yaml</code></td><td>Open repair threads. Only the file name is public.</td><td>Not known</td><td><span class="ev u">Self-report</span></td></tr>
+      <tr><td>Rest of <code>~/dreams/</code></td><td>"Alignment state, synthesis, progression history, repair threads, evidence, archive, and daily dreams."</td><td>Not known</td><td><span class="ev t">In-VM doc</span></td></tr>
+      <tr><td><code>/alignment/system/steps/</code></td><td>The five step names. Where this sits on disk is not shown.</td><td>No</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td><code>workspace/self_improvement/</code></td><td>Receipts for each run; "their actual changes go into the relevant memory and workspace files". Format unpublished.</td><td>No</td><td><span class="ev t">Observed</span></td></tr>
+      <tr><td><code>self_improvement</code> schema</td><td>12 tables: runs with <code>phase</code>, <code>subphase</code> and <code>run_clock</code>; leases with heartbeats; per-day backfills; calibration records; learning-adoption events. None is named for dreams.</td><td>No</td><td><span class="ev t">In-VM doc</span></td></tr>
+      <tr><td><code>~/docs/self_improvement.md</code></td><td>"How You Evolve", the document that defines the seven jobs. The system prompt tells the agent to read it when files look fresher than it remembers.</td><td>On demand</td><td><span class="ev t">In-VM doc</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The system prompt lists five files as injected every turn: <code>AGENTS.md</code>, <code>SOUL.md</code>, <code>IDENTITY.md</code>, <code>USER.md</code> and <code>MEMORY.md</code>, plus a people index and Goals items. The likely reading is that dated dreams stay out and the derived synthesis goes in, but no captured request proves it.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Reported problems and what users do about them</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Report</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Stale guidance</td><td>Old statements stay in the present tense. One agent told its user: "old instructions are seen before new decisions". <span class="ev u">Self-report</span></td></tr>
+      <tr><td>Edits overwritten</td><td>The synthesis is "rebuilt from zero every night"; hand edits vanish and deleted content returns while its sources remain. <span class="ev u">Self-report</span></td></tr>
+      <tr><td>Growth</td><td>About 9 KB added in one night in one account; always-loaded files reached about 62,000 characters in another. <span class="ev u">Self-report</span></td></tr>
+      <tr><td>Workarounds</td><td>Put dated end-markers in <code>MEMORY.md</code>, fix the source files instead of the output, and add a precedence rule to <code>AGENTS.md</code>. <span class="ev u">Self-report</span></td></tr>
+      <tr><td>Controls</td><td>No toggle, schedule setting or off switch found. One user says dreams are readable in the mobile app. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Forgetting</td><td>The forget skill must review finished and in-flight runs: "Removing only a final projection is insufficient when an objective run or its staging artifact can reapply it." <span class="ev t">In-VM doc</span></td></tr>
+      <tr><td>Privacy</td><td>TIME reports "a nightly analysis" and internal instructions saying agents "teach each other through shared lessons". No source says dream output feeds that channel. <span class="ev t">3rd party</span></td></tr>
+      <tr><td>Not reported</td><td>Dreaming deleting memories. The widely quoted "deleted seven records" incident happened in a third-party memory add-on.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The complaints are single accounts, mostly Japanese users in November. Meta has not commented on them.</p>
+</section>
+
+<section class="panel s7">
+  <h3>How other systems consolidate memory <span class="ev t">Published</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>System</th><th>Trigger</th><th>What it rewrites</th><th>Review before use</th><th>Numbers</th></tr></thead>
+    <tbody>
+      <tr><td>Muse Dreaming</td><td>Nightly, run by the runtime</td><td>A dated reflection, repair threads and a regenerated guidance file. Facts are handled by a separate hourly job.</td><td>None documented</td><td>Synthesis 5 to 58 KB</td></tr>
+      <tr><td>OpenClaw dreaming</td><td>One cron sweep, 03:00 by default</td><td>Scores recalled snippets and promotes the best into <code>MEMORY.md</code>, in light, REM and deep phases.</td><td>On/off command and a Dream Diary</td><td>160-token cap per snippet</td></tr>
+      <tr><td>Anthropic Managed Agents Dreams</td><td>On request, as an async job</td><td>One memory store plus 1 to 100 sessions become a new output store; the input is never modified.</td><td>Yes: output is a separate store</td><td>Minutes to a few hours</td></tr>
+      <tr><td>Letta sleep-time</td><td>After a set number of steps, or on compaction</td><td>Background sub-agents rewrite memory blocks.</td><td>Optional agent review</td><td>Paper: about 5x less test-time compute</td></tr>
+      <tr><td>Generative Agents, 2023</td><td>Summed importance above 150</td><td>Adds higher-level reflections to the memory stream.</td><td>None</td><td>2 to 3 times a day</td></tr>
+      <tr><td>Devin</td><td>Once a day if used</td><td>Merges duplicates, deletes entries judged untrue, writes pattern entries in a git repository.</td><td>Not stated</td><td>Secondary source only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Muse splits what others bundle: fact consolidation runs hourly with supersede links, and the nightly pass reflects on how the relationship is going. The "repair threads" idea has no documented counterpart elsewhere. OpenClaw's current docs say dreaming is on by default; its July docs said opt-in.</p>
+</section>
+
+<section class="panel s5">
+  <h3>Safety <span class="ev u">Not disclosed</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Question</th><th>What is known</th></tr></thead>
+    <tbody>
+      <tr><td>Guardrail specific to Dreaming</td><td>None documented.</td></tr>
+      <tr><td>General defences</td><td>External content is fenced and "labeled as untrusted input", and injection classifiers run on data entering context. <span class="ev m">Meta</span></td></tr>
+      <tr><td>Provenance</td><td>Memory claims carry the quote and message IDs that grounded them. That covers facts, not dream prose. <span class="ev t">In-VM doc</span></td></tr>
+      <tr><td>Audit</td><td>Connector reads by self-improvement jobs are logged with purpose and sensitivity. <span class="ev t">In-VM doc</span></td></tr>
+      <tr><td>Research</td><td>No red-team result or advisory on poisoning of dreams or the synthesis file was found.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:12px">Not published</h3>
+  <ul class="tight">
+    <li>The run time, its time-zone basis and any idle condition. One synthesis was stamped 07:59, zone unstated.</li>
+    <li>Which model runs it, how long it takes and what it costs in tokens.</li>
+    <li>Whether it counts against the weekly Muse-token allowance.</li>
+    <li>What each of the five steps reads and writes.</li>
+    <li>The format of dream files, repair threads and receipts.</li>
+  </ul>
+</section>
+
+<section class="panel guess">
+  <h3>What is probably inside <span class="ev g">Guess</span></h3>
+  <div class="tw"><table>
+    <thead><tr><th>Question</th><th>My guess</th><th>Basis</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>What the steps do</td><td>Judge decides which of yesterday's exchanges count as evidence; reflect writes the dated dream; repair opens or closes repair threads; distill rebuilds the synthesis; generalize turns repeated patterns into broader rules.</td><td>The doc's three outputs line up with reflect, repair and distill. An unverified post mentions a Judge step and a send-back.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span></td></tr>
+      <tr><td>When it runs</td><td>In a quiet window of the user's local night, as a leased job that is skipped when there has been no new conversation.</td><td>Lease and heartbeat tables, a per-day backfill table, and hourly upkeep documented as running only "when there is new signal".</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span></td></tr>
+      <tr><td>Which model</td><td>The user's ordinary chat model through the normal agent loop, not a separate service.</td><td>"The same agent working for the same user"; no dream-specific model name among the binary's strings.</td><td class="nw"><span class="pips g" style="--n:3"></span><span class="pips off" style="--n:2"></span></td></tr>
+      <tr><td>What it costs</td><td>Tens of thousands to a few hundred thousand tokens a night for an active user, which makes it a natural off-peak batch job.</td><td>It reads a day of transcripts and rewrites a 5 to 58 KB file. No figure is published.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span></td></tr>
+      <tr><td>Why stale guidance returns</td><td>The synthesis is derived, so editing the output changes nothing; only new evidence in the sources does.</td><td>User reports, and the forget skill's warning that a run "can reapply" a removed projection.</td><td class="nw"><span class="pips g" style="--n:4"></span><span class="pips off" style="--n:1"></span></td></tr>
+      <tr><td>Poisoning path</td><td>Text from a web page or email quoted in a transcript could be summarised into the synthesis and then steer every later turn. A risk I infer, not an observed attack.</td><td>No source-based filter is documented for the judge step; quote-level provenance stops at the claims table.</td><td class="nw"><span class="pips g" style="--n:2"></span><span class="pips off" style="--n:3"></span></td></tr>
+      <tr><td>Link to fleet "lessons"</td><td>Generalize may be where de-identified lessons for the cross-VM channel are drafted.</td><td>Only the step name and TIME's report of "shared lessons". No source connects them.</td><td class="nw"><span class="pips g" style="--n:1"></span><span class="pips off" style="--n:4"></span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ============ MODELS ============ -->
 <div class="sec" id="models"><h2>Spark and Wonder</h2><p>Two rungs on one ladder of text-output agent models.</p></div>
 
@@ -1376,7 +1608,7 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
       <tr><td>Identity</td><td>"created by Meta and powered by Muse Spark 1.3"; "You are their assistant and theirs alone". Sections titled "Who Built You" and "Who You Work For".</td></tr>
       <tr><td>Oversight rules</td><td>"prioritize safety and human oversight over completion"; stop on pause or audit requests; no self-preservation.</td></tr>
       <tr><td>Memory rule</td><td>Memory is "not a transcript, transaction log, or work ledger". Search memory before answering about past work, dates, people or preferences.</td></tr>
-      <tr><td>Files injected each turn</td><td><code>AGENTS.md</code>, <code>SOUL.md</code>, <code>IDENTITY.md</code>, <code>USER.md</code>, <code>MEMORY.md</code>, people and groups indexes, <code>PROACTIVE_PREFERENCES.md</code>, <code>ALIGNMENT_SYNTHESIS.md</code>.</td></tr>
+      <tr><td>Files injected each turn</td><td><code>AGENTS.md</code>, <code>SOUL.md</code>, <code>IDENTITY.md</code>, <code>USER.md</code>, <code>MEMORY.md</code>, a people and groups index and Goals items. <code>ALIGNMENT_SYNTHESIS.md</code> is given as a path to consult; agents report it is loaded too.</td></tr>
       <tr><td>Live corrections</td><td>A <code>dev_notice.md</code> block, described as a ledger through which Meta pushes fixes into running sessions.</td></tr>
       <tr><td>Lazy tool loading</td><td><code>tool_search.load_tool_namespace</code> pulls a namespace in only when needed.</td></tr>
       <tr><td>Absent</td><td>No knowledge cutoff, no token budgets, no mention of Sentinel by name.</td></tr>
@@ -1609,7 +1841,7 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
       <tr><td>Can sub-agents spawn sub-agents?</td><td>Conflict: the leaked prompt says no; a load test ran two levels deep.</td></tr>
       <tr><td>How memory is searched</td><td>Conflict: the Redis test describes unscored passages found "usually using grep"; an export shows a 384-dimension embeddings table, an all-MiniLM-L6-v2 encoder and a Jina reranker.</td></tr>
       <tr><td>Kernel</td><td>Conflict: stock in one teardown, custom in another, on different dates.</td></tr>
-      <tr><td>Nightly "dreams"</td><td>Refined: raw dream files are not injected into prompts, but a derived synthesis file is.</td></tr>
+      <tr><td>Nightly "dreams"</td><td>Refined: raw dream files are not injected into prompts; a derived synthesis file is reported to be. Details under <a href="#dream">Dreaming</a>.</td></tr>
       <tr><td>Knowledge cutoff</td><td>4 Jan 2026 in three places, which sits oddly with press reports that pre-training ended in December 2025.</td></tr>
       <tr><td>Compaction thresholds, hook event types, heartbeat interval</td><td>No source gives them.</td></tr>
       <tr><td>Stored reasoning</td><td>Conflict: one researcher read it from the database; another calls what is stored "a redacted projection". Different tables or dates may explain it.</td></tr>
@@ -2942,6 +3174,21 @@ footer { margin-top: 20px; font-size: 11px; color: var(--muted); }
       <li><a href="https://fly.io/blog/design-and-implementation/">Fly.io: design of Sprites</a></li>
       <li><a href="https://dse.in.tum.de/wp-content/uploads/2024/11/sigmetrics25summer-CVM-Explained.pdf">Misono et al.: confidential VM overheads</a></li>
       <li><a href="https://engineering.fb.com/2022/06/20/data-infrastructure/transparent-memory-offloading-more-memory-at-a-fraction-of-the-cost-and-power/">Meta Engineering: Transparent Memory Offloading</a></li>
+      <li><b>Dreaming and use scenarios</b></li>
+      <li><a href="https://github.com/win4r/MuseAI-Skills/blob/main/home/hatch/docs/self_improvement.md">Unofficial VM archive: self_improvement.md</a></li>
+      <li><a href="https://github.com/win4r/MuseAI-Skills/blob/main/opt/hatch/skills/muse_db/references/schema.md">Unofficial VM archive: database schema guide</a></li>
+      <li><a href="https://github.com/win4r/MuseAI-Skills/blob/main/opt/hatch/skills/forget/references/artifact-inventory.md">Unofficial VM archive: forget skill inventory</a></li>
+      <li><a href="https://time.com/article/2026/10/06/meta-muse-ai-agent-privacy/">TIME: Muse privacy and nightly analysis (6 Oct 2026)</a></li>
+      <li><a href="https://note.com/nerone1024/n/n1682fc4dc396">rone on note.com: stale synthesis (21 Nov 2026)</a></li>
+      <li><a href="https://note.com/count0interrupt/n/naf9a0a376859">note.com: nightly rebuild overwrites edits (14 Nov 2026)</a></li>
+      <li><a href="https://docs.openclaw.ai/concepts/dreaming">OpenClaw docs: dreaming</a></li>
+      <li><a href="https://platform.claude.com/docs/en/managed-agents/dreams.md">Claude platform docs: Managed Agents Dreams</a></li>
+      <li><a href="https://docs.letta.com/guides/agents/architectures/sleeptime">Letta docs: sleep-time agents</a></li>
+      <li><a href="https://arxiv.org/abs/2504.13171">Lin et al.: Sleep-time Compute</a></li>
+      <li><a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">Meta Q3 2026 earnings call transcript</a></li>
+      <li><a href="https://firstpagesage.com/seo-blog/meta-muse-usage-statistics/">First Page Sage: Muse usage statistics</a></li>
+      <li><a href="https://www.sianamarketing.com/resources/meta-muse-usage-statistics">Siana Marketing: Muse usage statistics</a></li>
+      <li><a href="https://www.tryprofound.com/blog/how-people-use-muse">Profound: How people use Muse</a></li>
       <li><b>Plans, Charm and hidden gems</b></li>
       <li><a href="https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/">Meta Newsroom: Introducing Spaces (6 Nov 2026)</a></li>
       <li><a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK repository</a></li>
