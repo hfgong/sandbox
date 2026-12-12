@@ -1,17 +1,17 @@
 \sect{\emo{chip}八、算力}{Meta 自 2025 年 1 月后未再公布机队规模}
-\begin{card}{\emo{bolt}加速器总量（百万 B300 当量）}
+\begin{card}{\emo{bolt}加速器总量（万个 B300 当量）}
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth,height=3.5cm,ybar stacked,bar width=13pt,ymin=0,ymax=4.6,xmin=0.4,xmax=5.6,
+\begin{axis}[width=\linewidth,height=3.5cm,ybar stacked,bar width=13pt,ymin=0,ymax=460,xmin=0.4,xmax=5.6,
  xtick={1,...,5},xticklabels={2024 底,2025 底,现在,2026 底,2027 底},
  legend style={at={(0.02,0.98)},anchor=north west},legend columns=1,area legend]
-\addplot[cT] coordinates {(1,0.31)(2,0.91)(3,1.12)(4,1.41)(5,2.40)};\addlegendentry{自有 GPU（Epoch AI）}
-\addplot[cG] coordinates {(1,0)(2,0.05)(3,0.20)(4,0.25)(5,0.80)};\addlegendentry{租入（我的估计）}
-\addplot[fill=guesssoft,draw=guess,line width=0.4pt,pattern=north east lines,pattern color=guess] coordinates {(1,0.02)(2,0.08)(3,0.20)(4,0.25)(5,0.60)};\addlegendentry{自研 MTIA（我的估计）}
-\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:1,0.33) {0.33};
-\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:2,1.04) {1.04};
-\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:3,1.52) {1.52};
-\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:4,1.91) {1.91};
-\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:5,3.80) {3.80};
+\addplot[cT] coordinates {(1,31)(2,91)(3,112)(4,141)(5,240)};\addlegendentry{自有 GPU（Epoch AI）}
+\addplot[cG] coordinates {(1,0)(2,5)(3,20)(4,25)(5,80)};\addlegendentry{租入（我的估计）}
+\addplot[fill=guesssoft,draw=guess,line width=0.4pt,pattern=north east lines,pattern color=guess] coordinates {(1,2)(2,8)(3,20)(4,25)(5,60)};\addlegendentry{自研 MTIA（我的估计）}
+\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:1,33) {33};
+\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:2,104) {104};
+\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:3,152) {152};
+\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:4,191) {191};
+\node[font=\fontsize{5.2}{6}\selectfont,anchor=south] at (axis cs:5,380) {380};
 \end{axis}
 \end{tikzpicture}
 
@@ -40,22 +40,22 @@
 \begin{tabularx}{\linewidth}{@{}l r L@{}}\toprule
 \hd{站点} & \hd{规模} & \hd{进度}\\\midrule
 Prometheus（俄亥俄）& \trd{676 MW} & 现在；2027/7 到 868 MW；规划已超 3 GW \tT\\
-Hyperion（路易斯安那）& \trd{0} & 2028 底 1.1 GW；规划 5 GW \tM\\
+Hyperion（路易斯安那）& \trd{0} & 2028 底 1.1 GW（Epoch）；规划 5 GW（Meta）\tT\tM\\
 El Paso、Lebanon & \pub{各 1 GW} & 2027 底至 2028 年投产 \tM\\
 爱荷华（QTS，租赁）& \trd{1 GW} & 在建，2027 底约 1.1 GW \tT\\
 核电合同 & \pub{最多 6.6 GW} & 到 2035 年；Clinton 1.1 GW 自 2027/6 \tM\\
 \bottomrule\end{tabularx}
-\src{两个口径差一倍以上：备忘录的 7 GW 和 14 GW 没有说明是 IT 功率还是合同容量，也可能包含租入的云容量（SemiAnalysis 称 2026 上半年签约超过 5 GW）。Meta 拒绝置评。我倾向于把实际通电的 IT 功率看成 2026 底约 4 GW、2027 底约 8 GW。\tG}
+\src{2027 底的 4.59 GW 是含两处归属存疑站点的上限，只算确定站点是 3.16 GW。两个口径差一倍以上：备忘录的 7 GW 和 14 GW 没有说明是 IT 功率还是合同容量，也可能包含租入的云容量（SemiAnalysis 称 2026 上半年签约超过 5 GW）。Meta 拒绝置评。我倾向于把实际通电的 IT 功率看成 2026 底约 4 GW、2027 底约 8 GW。\tG}
 \end{card}
 
 \begin{card}{\emo{cloud}自有、租入与对外出租}
 \begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
 \hd{项目} & \hd{金额} & \hd{说明}\\\midrule
-不可撤销的合同承诺 & \pub{4,545 亿} & 2026/9/30；其中 2027 年到期 1,214 亿 \tM\\
-已签未起租的租约 & \pub{3,557 亿} & 数据中心、能源、托管，2026--2036 起租 \tM\\
-CoreWeave 两笔 & \trd{约 350 亿} & 142 亿到 2031 年；210 亿 2027--2032 \tT\\
-Nebius 两笔 & \trd{最多 300 亿} & 2027 年初起交付 \tT\\
-Google Cloud & \trd{$\geq$100 亿} & 6 年；另有 TPU 租用 \tT\\
+不可撤销的合同承诺 & \pub{4,545 亿美元} & 2026/9/30；其中 2027 年到期 1,214 亿 \tM\\
+已签未起租的租约 & \pub{3,557 亿美元} & 数据中心、能源、托管，2026--2036 起租 \tM\\
+CoreWeave 两笔 & \trd{约 350 亿美元} & 142 亿到 2031 年；210 亿 2027--2032 \tT\\
+Nebius 两笔 & \trd{最多 300 亿美元} & 2027 年初起交付 \tT\\
+Google Cloud & \trd{$\geq$100 亿美元} & 6 年；另有 TPU 租用 \tT\\
 Crusoe & \trd{1.6 GW} & 两处站点，未获确认 \tT\\
 \bottomrule\end{tabularx}
 
@@ -73,9 +73,9 @@ Crusoe & \trd{1.6 GW} & 两处站点，未获确认 \tT\\
 \begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
 \hd{项目} & \hd{数值} & \hd{来源}\\\midrule
 Meta 披露金额 & — & 2026 Q2 起列为费用增长原因，无数字 \tU\\
-Anthropic & \trd{每月数亿美元} & 压降之后；内部预测峰值 100 亿/年 \tT\\
+Anthropic & \trd{每月数亿美元} & 压降之后；内部预测峰值 100 亿美元/年 \tT\\
 Azure Foundry & \trd{每年数亿美元} & 每周“数万亿”Token \tT\\
-内部用量 & \trd{30 天 60--74 万亿} & 内部排行榜，已下线 \tT\\
+内部用量 & \trd{30 天 60--74 万亿 Token} & 内部排行榜，已下线 \tT\\
 Claude Code 用户 & \trd{6 万 → 3 万} & 6 月起限制，转向自家 Muse Code \tT\\
 2026 全年合计 & \gs{约 35 亿美元} & 区间 20--50 亿，约占总费用 2\% \tG\\
 2027 全年合计 & \gs{约 20 亿美元} & 内部编码迁到自家模型 \tG\\
@@ -105,14 +105,14 @@ Claude Code 用户 & \trd{6 万 → 3 万} & 6 月起限制，转向自家 Muse 
 \src{没有官方比例。锚点：Epoch 估 2025 底前沿实验室占运行机队的 52\%（区间 33--81\%）；2025 年中分析师称 50--60\% 的 GPU 用于推荐；Meta 称“相当大一部分”用于训练，核心业务同样缺算力，Muse 因太耗算力而未全球上线。趋势判断：推理占比随 Muse 放量上升。}
 \end{gcard}
 
-\begin{card}{\emo{bank}资本开支（十亿美元）}
+\begin{card}{\emo{bank}资本开支（亿美元）}
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth,height=2.9cm,ybar,bar width=10pt,ymin=0,ymax=290,xmin=0.5,xmax=5.5,
+\begin{axis}[width=\linewidth,height=2.9cm,ybar,bar width=10pt,ymin=0,ymax=2900,xmin=0.5,xmax=5.5,
  xtick={1,2,3,4,5},xticklabels={2024,2025,2026 指引,2027 一致预期,2027 摩根大通},
  nodes near coords,nodes near coords style={font=\fontsize{5}{6}\selectfont},area legend]
-\addplot[cM] coordinates {(1,39.2)(2,72.2)(3,140)};
-\addplot[cT] coordinates {(4,210)(5,255)};
+\addplot[cM] coordinates {(1,392)(2,722)(3,1400)};
+\addplot[cT] coordinates {(4,2100)(5,2550)};
 \end{axis}
 \end{tikzpicture}
-\src{2026 年指引 1,350--1,450 亿，前三季已花 858 亿，Q3 单季 349 亿，Q3 自由现金流为 -21 亿。\tM\ 2027 年无官方数字，卖方预期 2,100--2,550 亿。\tT}
+\src{2026 年指引 1,350--1,450 亿美元（图中取中值 1,400 亿），前三季已花 858 亿，Q3 单季 349 亿，Q3 自由现金流为 -21 亿。\tM\ 2027 年无官方数字，卖方预期 2,100--2,550 亿。\tT}
 \end{card}

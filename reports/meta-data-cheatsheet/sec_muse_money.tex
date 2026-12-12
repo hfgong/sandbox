@@ -19,7 +19,7 @@
 虚拟机 & \gs{20} & 27\% & 每台每天约 5 美分；只有四分之一的账号当日活跃，所以一个日活摊四台 \\
 安全与浏览器 & \gs{6} & 8\% & 输入输出分类器，无头浏览器会话 \\
 存储 & \gs{4} & 5\% & 每人 100 GB 卷，按实际占用计 \\\midrule
-\hd{合计} & \gs{75} & 100\% & 年化约 19 亿美元（690 万日活）\\
+\hd{合计} & \gs{75} & 100\% & 年化约 19 亿美元（0.75 美元 × 690 万日活 × 365 天）\\
 \bottomrule\end{tabularx}
 \src{对照：大摩的模型是每个用户每月 37.12 美元（区间 3--130），其中推理约 24 美元。\tT\ Meta 只说过 Muse“非常耗算力”，预计一年内成本效率提升 10 倍以上。\tM\ 换算：每个月活每月约 5 美元。不含训练、人员、支付手续费。绝对值可能差一倍，比例更可靠。}
 \end{gcard}
@@ -31,7 +31,7 @@
 Power & \pub{\$20} & \gs{3.2\%} & \gs{约 92 万} & \gs{约 530 万}\\
 Maximum & \pub{\$100} & \gs{0.4\%} & \gs{约 10 万} & \gs{约 70 万}\\\midrule
 \hd{付费合计} &  & \trd{3.6\%} & \trd{约 102 万} & \gs{约 600 万}\\
-年化订阅收入 &  &  & \gs{约 3.4 亿} & \gs{约 21 亿}\\
+年化订阅收入 &  &  & \gs{约 3.4 亿美元} & \gs{约 21 亿美元}\\
 \bottomrule\end{tabularx}
 \src{付费比例来自 First Page Sage 面板（美加，11/22，账号 2,840 万；另一家 11/1 为 3.4\%），可靠度低。\tT\ 没有任何来源拆分 Power 与 Maximum，我按九比一估（区间 5--15\%）。\tG\ 其他：App 内净收入至今约 310 万美元（Sensor Tower，不含网页付款）；网页价据称是 16 和 80 美元；Evercore 调查称近半用户愿意付费；ChatGPT 约 8\% 的周活付费。\tT\ 2027 年按付费率 2.8\%（新兴市场拉低）估算，全年确认收入约 12 亿美元。}
 \end{card}
@@ -39,7 +39,7 @@ Maximum & \pub{\$100} & \gs{0.4\%} & \gs{约 10 万} & \gs{约 70 万}\\\midrule
 \begin{card}{\emo{bars}应用场景：占周活与占任务（\%）}
 \begin{tikzpicture}
 \begin{axis}[width=0.72\linewidth,height=5.1cm,scale only axis,xbar=0.6pt,bar width=3pt,xmin=0,xmax=56,ymin=0.4,ymax=10.6,
- ytick={1,...,10},yticklabels={其他,小生意,健康与健身,陪伴闲聊,旅行与餐饮,个人理财,写作与消息,日历,邮件,购物},
+ ytick={1,...,10},yticklabels={其他,小生意,健康与健身,陪伴闲聊,旅行与餐饮,个人理财,写作与消息,日历,邮件,购物与商品调研},
  legend style={at={(0.98,0.04)},anchor=south east},legend columns=1,xmajorgrids,ymajorgrids=false,
  nodes near coords,nodes near coords style={font=\fontsize{4.6}{5}\selectfont},area legend]
 \addplot[cT] coordinates {(8.1,1)(6.6,2)(14.2,3)(17.8,4)(20.1,5)(22.3,6)(29.1,7)(33.9,8)(38.4,9)(48.6,10)};\addlegendentry{占周活用户}
