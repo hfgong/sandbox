@@ -1,0 +1,49 @@
+\sect{\emo{globe}七、社交 App 用户}{家族日活人数 36.4 亿}
+\begin{card}{\emo{people}家族日活人数 DAP（十亿）与人均收入}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.3cm,ymin=3.15,ymax=3.85,xmin=0.4,xmax=13.6,
+ xtick={1,...,13},xticklabels={Q1\\24,Q2,Q3,Q4,Q1\\25,Q2,Q3,Q4,Q1\\26,Q2,Q3,Q4E,Q4\\27E},xticklabel style={align=center},
+ nodes near coords,point meta=explicit symbolic,nodes near coords style={font=\fontsize{4.6}{5}\selectfont,anchor=south,yshift=1pt}]
+
+\addplot[acc,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(1,3.24)[3.24](2,3.27)[](3,3.29)[3.29](4,3.35)[](5,3.43)[3.43](6,3.48)[](7,3.54)[3.54](8,3.58)[3.58](9,3.56)[3.56](10,3.60)[](11,3.64)[3.64]};
+\addplot[guess,dashed,line width=0.8pt,mark=o,mark size=1.1pt,nodes near coords style={text=guess}] coordinates {(11,3.64)[](12,3.67)[3.67](13,3.74)[3.74]};
+\end{axis}
+\end{tikzpicture}
+\src{纵轴不从零起。DAP 是 Meta 唯一按季披露的用户数，同比增速从 2025 Q3 的 +8\% 降到 2026 Q3 的 +3\%。2026 Q1 首次环比减少 2,000 万。人均收入 ARPP：2025 Q3 为 \$14.46，2026 Q3 为 \$17.72（+22.5\%），增长主要来自每个人身上赚得更多，而不是人更多。\tM\ 虚线为我的估计。\tG}
+\end{card}
+
+\begin{card}{\emo{phone}各 App 日活：现状、增速与 2027 预期}
+\begin{tabularx}{\linewidth}{@{}l r r r L@{}}\toprule
+\hd{App} & \hd{官方口径} & \hd{现在} & \hd{2027 底} & \hd{官方原话的时间}\\\midrule
+Facebook & \pub{$>$20 亿} & \gs{21.5 亿 +2\%} & \gs{21.8 亿} & 2026/7 \tM\\
+Instagram & \pub{20 亿} & \gs{20.6 亿 +9\%} & \gs{22.0 亿} & 2026/7 刚到 20 亿 \tM\\
+WhatsApp & \pub{$>$20 亿} & \gs{24 亿 +6\%} & \gs{25.3 亿} & 2026/1；美国月活 $>$1 亿 \tM\\
+Messenger & \pub{月活 $>$10 亿} & \gs{5 亿 0\%} & \gs{5 亿} & 2025/4，日活未公开 \tM\\
+Threads & \pub{$>$1.5 亿} & \gs{2.0 亿 +35\%} & \gs{2.8 亿} & 2025/10；月活 5 亿（2026/6）\tM\\
+Meta AI & \pub{月活 $>$10 亿} & \gs{2.2 亿} & \gs{3 亿} & 日交互人数较改版前 +60\% \tM\\
+Muse & — & \trd{690 万} & \gs{5,000 万} & 见第一部分 \tT\\\midrule
+\hd{家族去重} & \pub{36.4 亿} & \pub{+3\%} & \gs{37.4 亿} & 2026/9 \tM\\
+\bottomrule\end{tabularx}
+\src{Meta 从 2024 年起不再按 App 披露日活，只在电话会上报整数里程碑。“现在”一列的具体数字和同比都是我的估计，依据是里程碑的间隔（Instagram 1 月“接近 20 亿”，7 月到 20 亿）和第三方数据（Similarweb 测得 Instagram 移动端日活 9.7 亿，口径窄得多）。Threads 官方称月活已超过 X。}
+\end{card}
+
+\begin{gcard}{\emo{brain}用户与时长的增长动力}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=2.5cm,xbar stacked,bar width=7pt,xmin=0,xmax=10.5,ymin=0.4,ymax=2.6,
+ ytick={1,2},yticklabels={日活人数 +3\%,人均时长 约 +8\%},xlabel={同比增速中的百分点},
+ legend style={at={(0.5,1.04)},anchor=south},legend columns=3,xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{5}{6}\selectfont,text=white},area legend]
+\addplot[fill=acc,draw=none] coordinates {(0.5,1)(5,2)};\addlegendentry{AI 技术}
+\addplot[fill=third,draw=none] coordinates {(0.5,1)(2,2)};\addlegendentry{非 AI 技术与产品}
+\addplot[fill=unk,draw=none] coordinates {(2,1)(1,2)};\addlegendentry{有机}
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}l L@{}}\toprule
+\hd{动力} & \hd{内容与依据}\\\midrule
+AI 技术 & 推荐模型换代。Meta 口径：2024--25 年每半年为 Facebook 带来 5--8\%、Instagram 6\% 的时长；2026 Q3 Reels 相关性改进 +4\%，Threads 人均时长 +20\% \tM\\
+非 AI 技术与产品 & Reels 与视频（占 Instagram 时长一半以上）、Edits（活跃用户超 5,000 万）、WhatsApp 动态页（日活超 15 亿）、Threads 功能补齐 \tM\\
+有机 & 新兴市场上网人口、WhatsApp 在美国渗透。成熟市场已无新增空间，2026 Q1 家族日活环比减少 \tM\\
+\bottomrule\end{tabularx}
+\src{点数是我的估计：用户数的增长几乎都是有机的，AI 主要作用在“每个人用多久”上。2027 年的不利因素：澳大利亚未成年人禁令已移除约 154 万账号，英国 16 岁以下禁令 2027/5/26 生效，希腊 2027/1 生效。}
+\end{gcard}

@@ -1,0 +1,117 @@
+\sect{\emo{ads}五、广告收入}{Meta 全公司，2026 Q3 广告收入 631 亿美元}
+\begin{card}{\emo{money}季度广告收入（十亿美元）与同比}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.5cm,ybar,bar width=5.2pt,ymin=0,ymax=88,xmin=0.4,xmax=12.6,
+ xtick={1,...,12},xticklabels={Q1\\24,Q2,Q3,Q4,Q1\\25,Q2,Q3,Q4,Q1\\26,Q2,Q3,Q4E},xticklabel style={align=center},
+ nodes near coords,point meta=explicit symbolic,nodes near coords style={font=\fontsize{4.6}{5}\selectfont,rotate=90,anchor=west},area legend]
+\addplot[cM] coordinates {(1,35.6)[35.6 · +27\%](2,38.3)[38.3 · +22\%](3,39.9)[39.9 · +19\%](4,46.8)[46.8 · +21\%](5,41.4)[41.4 · +16\%](6,46.6)[46.6 · +21\%](7,50.1)[50.1 · +26\%](8,58.1)[58.1 · +24\%](9,55.0)[55.0 · +33\%](10,59.4)[59.4 · +27\%](11,63.1)[63.1 · +26\%]};
+\addplot[cG] coordinates {(12,72.3)[约 72 · +24\%]};
+\end{axis}
+\end{tikzpicture}
+\src{全年：2024 为 1,606 亿（+22\%），2025 为 1,962 亿（+22\%），2026 前三季 1,774 亿（+29\%）。\tM\ Q4 柱是我按总收入指引 730--760 亿减去约 22 亿非广告收入推出的，全年约 2,497 亿（+27\%）。\tG}
+\end{card}
+
+\begin{card}{\emo{scale}增长因子：展示量 × 单价（同比 \%）}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.2cm,ybar=0.6pt,bar width=4.2pt,ymin=0,ymax=28,xmin=0.4,xmax=9.6,
+ xtick={1,...,9},xticklabels={Q1\\25,Q2,Q3,Q4,Q1\\26,Q2,Q3,26E,27E},xticklabel style={align=center},
+ legend style={at={(0.02,1.02)},anchor=north west},legend columns=2,
+ nodes near coords,nodes near coords style={font=\fontsize{4.6}{5}\selectfont},area legend]
+\addplot[cM] coordinates {(1,5)(2,11)(3,14)(4,18)(5,19)(6,14)(7,10)};
+\addlegendentry{展示量}
+\addplot[cT] coordinates {(1,10)(2,9)(3,10)(4,6)(5,12)(6,12)(7,14)};
+\addlegendentry{每条广告均价}
+\addplot[cG,bar shift=-2.4pt,forget plot,nodes near coords={}] coordinates {(8,13)(9,9)};
+\addplot[cG,bar shift=2.4pt,forget plot,nodes near coords={}] coordinates {(8,13)(9,10)};
+\node[font=\fontsize{4.6}{5}\selectfont,text=guess,anchor=south] at (axis cs:8,13.3) {13 / 13};
+\node[font=\fontsize{4.6}{5}\selectfont,text=guess,anchor=south] at (axis cs:9,10.3) {9 / 10};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}l RRRRR@{}}\toprule
+\hd{2026 Q3 同比} & \hd{全球} & \hd{美加} & \hd{欧洲} & \hd{亚太} & \hd{其他}\\\midrule
+广告收入 & \pub{+26\%} & \pub{+33\%} & \pub{+18\%} & \pub{+15\%} & \pub{+33\%}\\
+展示量 & \pub{+10\%} & \pub{+8\%} & \pub{+8\%} & \pub{+14\%} & \pub{+8\%}\\
+均价 & \pub{+14\%} & \pub{+23\%} & \pub{+10\%} & \pub{+1\%} & \pub{+24\%}\\
+收入占比 & 100\% & 45\% & 23\% & 18\% & 14\%\\
+\bottomrule\end{tabularx}
+\src{增长在 2026 年从“量”转向“价”：展示量增速 19\% → 10\%，均价 12\% → 14\%。Meta 对价格的解释是广告效果提升加上宏观好转。\tM\ 26E、27E 两组虚线柱是我的估计（左量右价）；Meta 和卖方都没有给过 2027 年的量价拆分。\tG}
+\end{card}
+
+\begin{gcard}{\emo{phone}各 App 的贡献（十亿美元）}
+\begin{tabularx}{\linewidth}{@{}L rrrr r@{}}\toprule
+\hd{App} & \hd{2025} & \hd{2026E} & \hd{同比} & \hd{2027E} & \hd{占比 26→27}\\\midrule
+Facebook & \gs{114.5} & \gs{134.0} & \gs{+17\%} & \gs{150.0} & 54 → 50\%\\
+Instagram & \gs{77.5} & \gs{107.0} & \gs{+38\%} & \gs{133.0} & 43 → 44\%\\
+WhatsApp（动态广告等）& \gs{0.4} & \gs{3.0} & — & \gs{7.0} & 1.2 → 2.3\%\\
+Threads & \gs{0.2} & \gs{2.3} & — & \gs{4.5} & 0.9 → 1.5\%\\
+Messenger 及其他 & \gs{3.6} & \gs{3.7} & \gs{+3\%} & \gs{5.5} & 1.5 → 1.8\%\\\midrule
+\hd{合计} & \pub{196.2} & \gs{250} & \gs{+27\%} & \gs{300} & \gs{+20\%}\\
+\bottomrule\end{tabularx}
+\src{Meta 不按 App 披露广告收入，整张表是我的拆分。锚点：WARC 称 2026 年全球 Facebook 约 60\%、Instagram 约 40\%；eMarketer 称 2026 年美国 Instagram（528 亿）已超过 Facebook（506 亿）；Tinuiti 面板 2026 Q1 广告主支出 Instagram +28\%、Facebook +4\%；Wolfe 估 Threads 2026 年约 23 亿、2027 年约 40 亿；Barclays 估 WhatsApp 加 Threads 2027 年最多 190 亿（我认为偏高）。\tT\ Meta 只披露过产品口径：Reels 年化超 500 亿（2025 Q3），Advantage+ 超 750 亿，合作广告超 150 亿。\tM}
+\end{gcard}
+
+\begin{gcard}{\emo{brain}增长动力拆解：AI、非 AI 技术、有机}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=2.6cm,xbar stacked,bar width=7pt,xmin=0,xmax=29,ymin=0.4,ymax=2.6,
+ ytick={1,2},yticklabels={2027E +20\%,2026 Q3 +26\%},xlabel={同比增速中的百分点},
+ legend style={at={(0.5,1.04)},anchor=south},legend columns=4,xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{5}{6}\selectfont,text=white},area legend]
+\addplot[fill=acc,draw=none] coordinates {(10,1)(12,2)};\addlegendentry{AI 技术}
+\addplot[fill=third,draw=none] coordinates {(4,1)(5,2)};\addlegendentry{非 AI 技术与产品}
+\addplot[fill=unk,draw=none] coordinates {(5,1)(7,2)};\addlegendentry{有机与宏观}
+\addplot[fill=line,draw=none,nodes near coords style={text=ink}] coordinates {(1,1)(2,2)};\addlegendentry{交叉项}
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}l r L@{}}\toprule
+\hd{2026 Q3 的 26 个点} & \hd{点数} & \hd{归到哪里}\\\midrule
+AI：广告排序与检索 & \gs{8} & 均价。GEM、Andromeda、Lattice 提高转化率\\
+AI：内容推荐带来时长 & \gs{4} & 展示量。Instagram 人均时长双位数增长\\
+非 AI：广告负载与新版位 & \gs{3} & 展示量。负载优化、Threads、WhatsApp 动态\\
+非 AI：广告产品 & \gs{2} & 均价。合作广告、点击发消息、归因工具\\
+有机：用户数 & \gs{3} & 展示量。家族日活人数 +3\%\\
+有机：宏观与需求 & \gs{4} & 均价。Meta 称宏观好于上年同期\\
+\bottomrule\end{tabularx}
+\src{Meta 和卖方都没有公布过“AI 贡献几个点”的拆分；Meta 的原话只有“AI 投资已带来可观的增量广告收入”。这张表是我把官方量价数据按 Meta 各季度给出的原因分配后的估计，误差至少 ±3 个点。Meta 自己披露的单项效果见下表。}
+\end{gcard}
+
+\begin{card}{\emo{lab}Meta 披露的 AI 单项效果}
+\begin{tabularx}{\linewidth}{@{}l L r@{}}\toprule
+\hd{时间} & \hd{系统} & \hd{效果}\\\midrule
+26 Q2 & 用户理解模型 + GEM + 序列学习（Facebook）& \pub{点击 +8.3\%，转化 +15.7\%}\\
+26 Q3 & GEM 扩展到更多版位 & \pub{App 广告转化 +9.6\%}\\
+26 Q3 & 生成式推荐器（Facebook 信息流）& \pub{转化近 +2\%}\\
+26 Q1 & Lattice + GEM（落地页浏览广告）& \pub{转化率 $>$+6\%}\\
+25 Q3 & Andromeda 检索 & \pub{广告质量 +14\%}\\
+26 Q3 & 商家 AI 助手的采用者 & \pub{转化 +5\%，投放 +9\%}\\
+26 Q3 & 生成式创意工具 & \pub{近 1,000 万广告主}\\
+24--25 & 推荐改进带来的时长 & \pub{FB +5$\sim$8\%，IG +6\%}\\
+\bottomrule\end{tabularx}
+\src{均为 Meta 电话会口径，多数是特定版位或测试分组上的提升，不能直接相加成收入贡献。\tM}
+\end{card}
+
+\begin{card}{\emo{target}ROAS 与广告主回报}
+\begin{tabularx}{\linewidth}{@{}L r r L@{}}\toprule
+\hd{口径} & \hd{ROAS} & \hd{CPM} & \hd{说明}\\\midrule
+Triple Whale 中位数，24/11--25/10 & \trd{1.85} & \trd{\$13.83} & 电商品牌 \tT\\
+Triple Whale 中位数，25/11--26/10 & \trd{1.88} & \trd{\$15.72} & ROAS +1.5\%，CPM +13.6\% \tT\\
+Meta：Advantage+ & \pub{\$4.52} & — & 每 1 美元回报，比常规高 22\%，方法未公开 \tM\\
+Tinuiti 面板 2026 Q3 & — & \trd{+14\%} & 支出 +17\%，展示量 +2\% \tT\\
+2027 年预期 & \gs{1.90--1.95} & \gs{+8$\sim$10\%} & 基本持平 \tG\\
+\bottomrule\end{tabularx}
+\src{Meta 不公布 ROAS。价格涨 12--14\% 而中位 ROAS 几乎不动，说明每条广告带来的转化涨得和价格差不多快，效果提升的大部分被 Meta 以涨价形式拿走。第三方数字是平台归因口径，不是增量回报。}
+\end{card}
+
+\begin{card}{\emo{crystal}2026 与 2027 年预期}
+\begin{tabularx}{\linewidth}{@{}L r r@{}}\toprule
+\hd{来源} & \hd{2026} & \hd{2027}\\\midrule
+Meta 指引（总收入）\tM & \pub{2,547--2,577 亿} & 只说“保持强劲增长”\\
+卖方一致预期（总收入）\tT & \trd{2,542 亿} & \trd{3,063 亿，+20.5\%}\\
+摩根大通（广告）\tT & \trd{约 2,507 亿} & \trd{3,068 亿，+22.4\%}\\
+WARC（广告，5 月旧预测）\tT & \trd{约 2,400 亿} & \trd{+12.1\%}\\
+我的基准（广告）\tG & \gs{约 2,500 亿} & \gs{约 3,000 亿，+20\%}\\
+其中：展示量 / 均价 \tG & \gs{+13\% / +13\%} & \gs{+9\% / +10\%}\\
+\bottomrule\end{tabularx}
+\src{2027 年的风险：美国青少年相关诉讼开庭；欧盟“较少个性化广告”方案（欧洲增速已从 Q1 的 +40\% 降到 Q3 的 +18\%）；没有大型体育赛事；Muse 的算力成本。Meta 的 2027 年指引要等 1 月底的 Q4 电话会。}
+\end{card}

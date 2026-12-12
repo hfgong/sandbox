@@ -1,0 +1,139 @@
+\begin{card}{\emo{cart}购物：客单价与成交额}
+\begin{tikzpicture}
+\begin{axis}[width=0.74\linewidth,height=2.5cm,scale only axis,xbar,bar width=3.6pt,xmin=0,xmax=600,ymin=0.4,ymax=6.6,
+ ytick={1,...,6},yticklabels={外卖,数字商品,实物商品,旅行,全部智能体,Muse},xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{4.8}{5.6}\selectfont},xlabel={平均每单金额（美元）},area legend]
+\addplot[cT] coordinates {(120,1)(142,2)(245,3)(513,4)(236,5)(229,6)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
+\hd{指标} & \hd{数值} & \hd{来源}\\\midrule
+Muse 客单价 & \pub{$>$\$200} & Meta，含旅行，10/21 \tM\\
+ & \trd{\$229} & Forter 90 天；面板为 \$178--183 \tT\\
+Muse 占智能体订单 & \trd{49\%} & Forter，9/12--12/10；黑五周 53\% \tT\\
+黑五至网一，Stripe Link & \trd{约 2,000 万美元} & 全部智能体四天合计，纽约时报 \tT\\
+智能体占电商比重 & \trd{0.2--0.4\%} & Bain：金额 0.2\%，笔数 0.4\% \tT\\
+模型推算的 Muse 成交额 & \trd{每周 2.5--3.5 亿} & Seufert、Wingo；按“四分之一周活每周下一单”\tT\\
+Muse 订单数与成交额 & — & Meta、Stripe、Shopify 均未公布 \tU\\
+\bottomrule\end{tabularx}
+
+\vspace{0.6mm}
+\begin{tabularx}{\linewidth}{@{}L r r r@{}}\toprule
+\hd{我的估计} & \hd{现在} & \hd{上线至今} & \hd{2027 全年}\\\midrule
+成交额 & \gs{每天约 300 万} & \gs{约 2 亿美元} & \gs{约 80 亿美元}\\
+订单数 & \gs{每天约 1.4 万} & \gs{约 90 万单} & \gs{约 3,600 万单}\\
+平台抽成收入 & \gs{0} & \gs{0} & \gs{约 1.5 亿美元}\\
+\bottomrule\end{tabularx}
+\src{两组数差十倍以上：按用户行为推算是每周数亿美元，按支付侧实测只有每周约 2,000 万。我采信支付侧。商家的说法也支持小数：DoorDash 称智能体订单“几百单”，Uber 最忙的一周 504 单。2027 年按日活 7 倍、每个日活下单率 3 倍推出，区间 30--200 亿；抽成假设下半年起收 3\%（Meta 未公布费率，卖方假设 4--5\%）。\tG}
+\end{card}
+
+\begin{card}{\emo{store}头部电商的接受度}
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=1.9cm,scale only axis,xbar stacked,bar width=8pt,xmin=0,xmax=100,ymin=0.4,ymax=2.6,
+ ytick={1,2},yticklabels={2027 底,现在},
+ legend style={at={(0.5,1.05)},anchor=south},legend columns=3,xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{5}{6}\selectfont,text=white},area legend]
+\addplot[fill=acc,draw=none] coordinates {(45,1)(20,2)};\addlegendentry{点名欢迎或已接协议}
+\addplot[fill=third!55,draw=none] coordinates {(43,1)(71,2)};\addlegendentry{默认开放，靠网页抓取}
+\addplot[fill=unk,draw=none] coordinates {(12,1)(9,2)};\addlegendentry{屏蔽}
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}l L@{}}\toprule
+\hd{态度} & \hd{商家}\\\midrule
+合作 & Walmart（智能体网关，单笔上限 50/100/200 美元）、Shopify 全量商品与 Shop Pay、Instacart、DoorDash（12/5）、Expedia、Ticketmaster、Sephora \tM\\
+已点名未接入 & Best Buy、Wayfair 等 9 家，Meta 9/23 点名，12/9 仍无连接器 \tT\\
+限制或屏蔽 & Amazon（9/20 起屏蔽 Muse）、eBay、Kohl's、United；摩根大通、嘉信也已屏蔽 \tT\\
+\bottomrule\end{tabularx}
+\src{“现在”一行：Thrad 查了美国前 79 家零售商的书面规则，91\% 欢迎或默认开放，20\% 点名欢迎至少一个智能体（2025 年 6 家，2024 年 1 家），只有 Amazon 点名屏蔽。Blend 实测 200 家，19\% 有可用的智能体结账接口，14.5\% 拒绝自动化浏览器。Forter：78\% 的智能体订单仍靠抓取，22\% 走协议。\tT\ “2027 底”是我的估计，未见任何机构预测。\tG}
+\end{card}
+
+\begin{card}{\emo{plug}连接器增长（个）}
+\begin{tikzpicture}
+\begin{axis}[width=0.84\linewidth,height=2.6cm,scale only axis,ymin=0,ymax=1400,xmin=0.5,xmax=8.5,
+ xtick={1,2,3,4,5,6,7,8},xticklabels={9/25,11/15,11/25,11/26,12/7,12/10,2027/6,2027/12},
+ nodes near coords,nodes near coords style={font=\fontsize{5}{6}\selectfont,anchor=south}]
+
+\addplot[third,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(1,40)(2,88)(3,150)(4,207)(5,215)(6,339)};
+\addplot[guess,dashed,line width=0.9pt,mark=o,mark size=1.1pt,nodes near coords style={text=guess}] coordinates {(6,339)(7,700)(8,1200)};
+\end{axis}
+\end{tikzpicture}
+\src{Meta 只说“数十家伙伴”，不公布数量。数字来自第三方目录追踪；12/10 的 339 只有一份目录支持，两份目录都认可的最后一个数是 12/7 的 215。\tT\ 结构：约 55\% 直接指向商家自己的 MCP 服务，所以新增成本很低；新市场各带本地伙伴（新加坡 8、澳洲 9、英国 14、巴西 20 多）。横轴不等距。虚线为我的估计，Meta 没有给过目标。\tG}
+\end{card}
+
+\begin{card}{\emo{globe}国家与地区：进展与计划}
+\begin{tabularx}{\linewidth}{@{}l L@{}}\toprule
+\hd{时间} & \hd{市场}\\\midrule
+9/8 & \pub{美国} \tM\\
+9/18 & \trd{加拿大}（Meta 10/21 确认）\tT\\
+10/23、10/27 & \pub{日本、新加坡} \tM\\
+11/17、11/24 & \pub{澳大利亚}；\trd{英国}（上线前与竞争监管机构沟通并改了条款）\tT\\
+12/3 & \pub{巴西}，葡语，可在 WhatsApp 内使用 \tM\\
+12/7 & \pub{欧盟 27 国加瑞士}，现合计“超过 30 个国家”\tM\\\midrule
+2027 Q1 & \gs{韩国、新西兰、墨西哥；印度试点}（印度“2027 年初”有报道但无一手来源）\\
+2027 Q2--Q3 & \gs{印度全量、印尼、中东海湾、拉美其余} —— 走 WhatsApp 入口的低价档\\
+2027 Q4 & \gs{东南亚其余、土耳其、南非}，年底约 60 国\\
+\bottomrule\end{tabularx}
+\src{Meta 没有点名下一个市场。分批上线的官方理由：太耗算力，以及各地要补本地连接器。\tM\ 我此前把日本和澳洲排在 2027 年，现已按事实更正；2027 年的顺序是我的估计。\tG}
+\end{card}
+
+\begin{card}{\emo{shield}安全：规则违反与攻击成功率（\%）}
+\begin{tikzpicture}
+\begin{axis}[width=0.66\linewidth,height=2.9cm,scale only axis,xbar,bar width=3.6pt,xmin=0,xmax=13,ymin=0.4,ymax=7.6,
+ ytick={1,...,7},yticklabels={智能体失调行为,技能文件注入,工具调用间接注入,智能体幻觉率,越狱（StrongREJECT）,用户直接要求作恶,浏览器间接注入},
+ xmajorgrids,ymajorgrids=false,nodes near coords,nodes near coords style={font=\fontsize{4.8}{5.6}\selectfont},area legend]
+\addplot[cM] coordinates {(0.6,1)(3.7,2)(4.0,3)(5.4,4)(6.9,5)(10.0,6)(10.0,7)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
+\hd{线上口径} & \hd{数值} & \hd{说明}\\\midrule
+线上任务违规率 & — & Meta 称评测数字“不是部署中的比率”\tU\\
+上线前红队：沙箱逃逸 & \pub{54 次中 2 次} & 早期版本；凭证泄露、数据外传均为 0 \tM\\
+内部事故帖 & \trd{20 多条} & 路透社查看；Meta 称“孤立事件”\tT\\
+任务含违规或越权动作 & \gs{约 0.5\%} & 区间 0.1--2\%；2027 目标 0.1\% \tG\\
+被拦下或转人工批准的调用 & \gs{约 3\%} & 审批模型对工具调用的处置 \tG\\
+\bottomrule\end{tabularx}
+\src{上图是 Meta《Muse Spark 1.3 评测报告》（10/23）里 Muse 智能体在基准攻击下的成功率，越低越好。同一基准上浏览器注入：Claude Opus 5 为 5\%，GPT-5.6 Sol 为 40\%。\tM\ 已公开的漏洞（NebuSec 的完整攻击链、macOS 客户端）均已修复。线上两行是我的估计：基准是在被攻击条件下测的，真实流量里遇到攻击的任务很少。}
+\end{card}
+
+\begin{gcard}{\emo{lab}Muse 研发投入估计（2026 年，十亿美元）}
+\begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
+\hd{项目} & \hd{金额} & \hd{怎么算的}\\\midrule
+训练与研究算力 & \gs{6.0} & 实验室约 100 万 H100 当量 × 全年 × 每小时约 1.2 美元 × 约 60\% 归 Muse 模型\\
+人员 & \gs{0.9} & 模型加产品约 450 人，另算实验室支持团队约 600 人，人均全成本约 85 万美元\\
+数据与评测 & \gs{0.5} & 标注、评测与外部模型调用\\
+上线后的服务成本 & \gs{0.3} & 9--12 月，日活均值约 350 万 × 75 美分\\
+投放 & \gs{0.4} & 10 月以来 Meta 自有广告预算的 41\% 投给 Muse\\\midrule
+\hd{合计} & \gs{约 8} & 区间 5--12；约占全公司研发费用的一成\\
+\bottomrule\end{tabularx}
+\src{Meta 不披露 Muse 或实验室预算。可核对的总量：全公司研发费用 2026 前三季 594 亿美元（+48\%），全年约 800 亿；2026 年总费用指引 1,750--1,790 亿。\tM\ 背景交易：投资 Scale AI 约 143 亿，收购 Manus 超 20 亿。\tT}
+\end{gcard}
+
+\begin{gcard}{\emo{crystal}变现时间点与五年预测（十亿美元）}
+\begin{tikzpicture}
+\begin{axis}[width=0.86\linewidth,height=3.1cm,scale only axis,ymin=0,ymax=50,xmin=0.4,xmax=6.4,
+ xtick={1,2,3,4,5,6},xticklabels={2026,2027,2028,2029,2030,2031},
+ legend style={at={(0.02,0.98)},anchor=north west},legend columns=1]
+
+\addplot[guess,line width=1pt,mark=*,mark size=1.2pt,nodes near coords,point meta=explicit symbolic,nodes near coords style={font=\fontsize{5}{6}\selectfont,text=guess,anchor=south east,xshift=-1pt}] coordinates {(1,0.06)[0.06](2,1.7)[1.7](3,5)[5](4,11)[11](5,19)[19](6,27)[27]};
+\addlegendentry{我的基准}
+\addplot[third,only marks,mark=square*,mark size=1.4pt] coordinates {(1,0.055)(2,1.8)(6,27)};
+\addlegendentry{TD Cowen}
+\addplot[unk,only marks,mark=triangle*,mark size=1.6pt] coordinates {(2,5)(2,10.8)(5,27)(5,28.5)(5,45)};
+\addlegendentry{其他卖方（Wedbush、Jefferies、花旗、Truist、Evercore）}
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}l L@{}}\toprule
+\hd{时间点} & \hd{事件}\\\midrule
+已发生 & 订阅收费（9 月起）；加购 Token（10/17）。App 内净收入至今约 310 万美元 \tT\\
+2027 上半年 & \gs{低价档与年付；小企业版收费放量}\\
+2027 下半年 & \gs{向商家收交易费；赞助推荐试点}。Meta：新 AI 业务“2027 年开始贡献增量收入”\tM\\
+2027 Q3--Q4 & \gs{收入年化超过服务成本}（前提：单位成本降 10 倍）\\
+2028 & 美银、大摩：成规模的收入不早于 2028 年 \tT\\
+2029--2030 & \gs{计入研发后盈亏平衡}\\
+\bottomrule\end{tabularx}
+\src{2027 年 17 亿的构成：订阅 12 亿、交易费 1.5 亿、硬件 2.4 亿、赞助 1 亿。这比我此前路线图里的 35 亿年化目标保守，主要是按支付侧实测下调了交易费。2030 年卖方区间从 24 亿（德银下限）到 2,130 亿（Evercore 上限），图上只画了各家的基准点。}
+\end{gcard}

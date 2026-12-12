@@ -1,0 +1,75 @@
+% 版式：A4 横向三栏速查卡。每个主题一张卡片：一张图或一张表，加一行来源说明。
+\documentclass[8pt,a4paper,landscape]{extarticle}
+\usepackage[a4paper,landscape,margin=7mm,top=6mm,bottom=8mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{DejaVu Sans}[Scale=0.92]
+\setsansfont{DejaVu Sans}[Scale=0.92]
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.12em plus 0.05em minus 0.03em}}
+\usepackage{multicol,booktabs,tabularx,array,xcolor,colortbl,enumitem,ragged2e,microtype}
+\usepackage{tikz,pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns,calc,positioning,arrows.meta}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+% 彩色 emoji 以小图片嵌入，避免依赖排版引擎对彩色字体的支持
+\newcommand{\emo}[1]{\raisebox{-0.2em}{\includegraphics[height=1.08em]{emoji/#1.png}}\hspace{0.18em}}
+\linespread{1.08}
+\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{3.2mm}
+\pagestyle{empty}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{2.4pt}
+\setlist{leftmargin=1.1em,itemsep=0pt,topsep=1pt,parsep=0pt}
+
+% 颜色：青绿 = Meta 公开；蓝 = 第三方；琥珀 = 我的推测；灰 = 未公开
+\definecolor{ink}{HTML}{15212A}\definecolor{muted}{HTML}{56646E}\definecolor{line}{HTML}{CFD8DC}
+\definecolor{wash}{HTML}{F4F6F7}
+\definecolor{acc}{HTML}{0B6F6C}\definecolor{accsoft}{HTML}{DCEFEC}
+\definecolor{third}{HTML}{3555AD}\definecolor{thirdsoft}{HTML}{E3E9F8}
+\definecolor{guess}{HTML}{A9540A}\definecolor{guesssoft}{HTML}{FBEEDA}
+\definecolor{unk}{HTML}{6D737B}\definecolor{unksoft}{HTML}{ECEEF0}
+\color{ink}
+
+\newcommand{\tagbox}[3]{\begingroup\setlength{\fboxsep}{1.1pt}\setlength{\fboxrule}{0.3pt}%
+  \fcolorbox{#1}{#2}{\textcolor{#1}{\fontsize{5.2}{5.2}\selectfont\bfseries #3}}\endgroup}
+\newcommand{\tM}{\tagbox{acc}{accsoft}{公开}}
+\newcommand{\tT}{\tagbox{third}{thirdsoft}{第三方}}
+\newcommand{\tG}{\tagbox{guess}{guesssoft}{推测}}
+\newcommand{\tU}{\tagbox{unk}{unksoft}{未公开}}
+\newcommand{\src}[1]{\par{\fontsize{5.6}{6.9}\selectfont\color{muted}\justifying #1\par}}
+\newcommand{\sm}{\fontsize{6.4}{7.8}\selectfont}
+\newcommand{\num}[1]{{\bfseries #1}}
+\newcommand{\gs}[1]{\textcolor{guess}{#1}}   % 推测数字
+\newcommand{\pub}[1]{\textcolor{acc}{#1}}    % Meta 公开数字
+\newcommand{\trd}[1]{\textcolor{third}{#1}}  % 第三方数字
+
+\newtcolorbox{card}[2][]{enhanced,breakable=false,colback=white,colframe=line,boxrule=0.45pt,arc=1.6pt,
+  left=3.2pt,right=3.2pt,top=2.2pt,bottom=2.6pt,before skip=0pt,after skip=2.6mm,
+  fonttitle=\bfseries\fontsize{7.8}{9}\selectfont,coltitle=ink,colbacktitle=wash,titlerule=0.3pt,
+  toptitle=1.6pt,bottomtitle=1.4pt,title={#2},fontupper=\sm,#1}
+\newtcolorbox{gcard}[2][]{enhanced,breakable=false,colback=white,colframe=guess,boxrule=0.5pt,arc=1.6pt,
+  borderline={0.5pt}{0pt}{guess,dashed},frame hidden,
+  left=3.2pt,right=3.2pt,top=2.2pt,bottom=2.6pt,before skip=0pt,after skip=2.6mm,
+  fonttitle=\bfseries\fontsize{7.8}{9}\selectfont,coltitle=guess,colbacktitle=guesssoft,
+  toptitle=1.6pt,bottomtitle=1.4pt,title={#2\hfill\tG},fontupper=\sm,#1}
+\newcommand{\sect}[2]{\par\penalty-200\vspace{0.3mm}{\noindent\colorbox{ink}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\fontsize{8.6}{10}\selectfont #1\hfill{\mdseries\fontsize{6}{7}\selectfont #2}}}}\par\nobreak\vspace{1.6mm}\nobreak}
+
+\pgfkeys{/pgf/number format/assume math mode=true,/pgf/number format/1000 sep={,}}
+\pgfplotsset{
+  every axis/.append style={font=\fontsize{5.6}{6.6}\selectfont,axis line style={line},tick style={line},
+    major tick length=1.5pt,label style={font=\fontsize{5.6}{6.6}\selectfont,text=muted},
+    tick label style={font=\fontsize{5.4}{6.4}\selectfont,text=ink},
+    legend style={font=\fontsize{5.4}{6.4}\selectfont,draw=none,fill=none,inner sep=0.5pt,legend cell align=left},
+    ymajorgrids,grid style={line,line width=0.2pt},axis lines*=left,clip=false,
+    nodes near coords style={font=\fontsize{5.2}{6}\selectfont,text=ink}},
+  bar/.style={ybar,bar width=#1,draw=none},
+  cM/.style={fill=acc,draw=none},cT/.style={fill=third,draw=none},
+  cG/.style={fill=guesssoft,draw=guess,dashed,line width=0.4pt},cU/.style={fill=unk,draw=none},
+}

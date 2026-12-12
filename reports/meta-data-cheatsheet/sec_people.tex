@@ -1,0 +1,47 @@
+\sect{\emo{people}九、人员}{2026/9/30 全公司 66,775 人，同比 -15\%}
+\begin{card}{\emo{bars}全公司人数（千人）}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.1cm,ymin=62,ymax=84,xmin=0.4,xmax=13.6,
+ xtick={1,...,13},xticklabels={Q1\\24,Q2,Q3,Q4,Q1\\25,Q2,Q3,Q4,Q1\\26,Q2,Q3,Q4E,Q4\\27E},xticklabel style={align=center},
+ nodes near coords,point meta=explicit symbolic,nodes near coords style={font=\fontsize{4.6}{5}\selectfont,anchor=south,yshift=1pt}]
+
+\addplot[acc,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(1,69.3)[69.3](2,70.8)[](3,72.4)[72.4](4,74.1)[](5,76.8)[76.8](6,75.9)[](7,78.5)[78.5](8,78.9)[78.9](9,78.0)[](10,75.5)[75.5](11,66.8)[66.8]};
+\addplot[guess,dashed,line width=0.8pt,mark=o,mark size=1.1pt,nodes near coords style={text=guess}] coordinates {(11,66.8)[](12,67.0)[](13,68.5)[68.5]};
+\end{axis}
+\end{tikzpicture}
+\src{纵轴不从零起。2025 底 78,865 人见顶。2026/5 裁约 8,000 人并取消 6,000 个空缺，遣散费 11.8 亿美元；原定 11 月的第二轮已取消。\tM\ Meta 没有给 2027 年人数或费用指引，财务主管称“不知道公司未来的最佳规模”。虚线是我的估计：AI 与变现继续招人，其他职能持平。\tG}
+\end{card}
+
+\begin{card}{\emo{brain}各组织人数：报道值与我的估计}
+\begin{tabularx}{\linewidth}{@{}L r r r@{}}\toprule
+\hd{组织} & \hd{报道值} & \hd{现在} & \hd{2027 底}\\\midrule
+\multicolumn{4}{@{}l}{\textbf{基础模型：Meta Superintelligence Labs}}\\
+\quad 全体 & \trd{3,000--3,400（2025）} & \gs{3,200} & \gs{3,800}\\
+\quad 核心研究（TBD Lab）& \pub{不到 200，近 100} & \gs{150} & \gs{250}\\
+\quad Muse 模型加产品 & \pub{不到 200（上线时）} & \gs{450} & \gs{1,000}\\
+\multicolumn{4}{@{}l}{\textbf{应用 AI}}\\
+\quad Applied AI Engineering & \trd{2,000 → 6,500} & \gs{6,000} & \gs{7,500}\\
+\quad 四个新 AI 组织合计 & \trd{约 7,000 人调入} & \gs{6,800} & \gs{8,500}\\
+\multicolumn{4}{@{}l}{\textbf{广告与变现}}\\
+\quad 广告基础设施与排序 & \trd{约 2,000（2024）} & \gs{2,600} & \gs{3,000}\\
+\quad 广告工程与产品合计 & — & \gs{9,000} & \gs{9,300}\\
+\quad 销售与客户团队 & — & \gs{7,000} & \gs{6,500}\\
+\multicolumn{4}{@{}l}{\textbf{内容推荐}}\\
+\quad MRS、信息流与 Reels 排序 & — & \gs{4,500} & \gs{4,700}\\\midrule
+Reality Labs & \trd{约 15,000（裁前）} & \gs{11,500} & \gs{10,000}\\
+\hd{全公司} & \pub{66,775} & \gs{67,000} & \gs{68,500}\\
+\bottomrule\end{tabularx}
+\src{公司只披露总人数。报道值多数是转述的内部备忘录：MSL 约 3,400（The Information，2025 年中），2025/10 裁 600；核心研究“接近 100 人”是扎克伯格 2026/10 的原话；Applied AI 约 6,500 来自 Wired 报道的 CTO 备忘录；广告排序约 2,000 是 2024/10 的旧数字。\tT\ 广告、销售、推荐三行没有任何公开数字，是我按研发约占全员 55\%、销售与市场约占 14\% 的费用结构倒推的，误差可能达 ±40\%。\tG}
+\end{card}
+
+\begin{card}{\emo{calendar}人员相关的关键事件}
+\begin{tabularx}{\linewidth}{@{}l L@{}}\toprule
+2025/6 & MSL 成立，TBD Lab 组建；夏季高薪挖来 50 多名研究员 \tT\\
+2025/10 & MSL 裁约 600 人，TBD Lab 不受影响 \tT\\
+2026/1 & Reality Labs 裁约 10\% \tT\\
+2026/3 & Applied AI Engineering 成立，管理幅度最初 50:1，后改为约 20:1 \tT\\
+2026/5 & 全公司裁约 8,000 人；约 7,000 人调入四个新 AI 组织 \tM\\
+2026/9 & Muse 上线；模型加产品团队不到 200 人，产品团队不到 100 人 \tM\\
+2027 & 无指引。卖方只预测费用：大摩约 2,270 亿（+29\%）\tT\\
+\bottomrule\end{tabularx}
+\end{card}

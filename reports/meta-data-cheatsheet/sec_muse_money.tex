@@ -1,0 +1,50 @@
+\sect{\emo{coin}三、Muse 成本、订阅与场景}{Meta 没有披露过 Muse 的成本或收入}
+\begin{gcard}{\emo{money}每个日活每天的成本（美分）}
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=1.9cm,scale only axis,xbar stacked,bar width=8pt,xmin=0,xmax=80,ymin=0.4,ymax=2.6,
+ ytick={1,2},yticklabels={2027 底目标,现在},
+ legend style={at={(0.5,1.05)},anchor=south},legend columns=4,xmajorgrids,ymajorgrids=false,area legend]
+\addplot[fill=acc,draw=none] coordinates {(4,1)(45,2)};\addlegendentry{模型推理}
+\addplot[fill=third,draw=none] coordinates {(1.6,1)(20,2)};\addlegendentry{每人一台虚拟机}
+\addplot[fill=guess!80,draw=none] coordinates {(0.9,1)(6,2)};\addlegendentry{安全与浏览器}
+\addplot[fill=unk,draw=none] coordinates {(0.5,1)(4,2)};\addlegendentry{存储}
+\node[font=\fontsize{5.4}{6}\selectfont,anchor=west] at (axis cs:75.5,2) {75};
+\node[font=\fontsize{5.4}{6}\selectfont,anchor=west] at (axis cs:7.5,1) {7};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}l r r L@{}}\toprule
+\hd{组成} & \hd{美分} & \hd{占比} & \hd{怎么算的}\\\midrule
+模型推理 & \gs{45} & 60\% & 每天约 330 万 Token，九成命中缓存，按 API 标价的一半 \\
+虚拟机 & \gs{20} & 27\% & 每台每天约 5 美分；只有四分之一的账号当日活跃，所以一个日活摊四台 \\
+安全与浏览器 & \gs{6} & 8\% & 输入输出分类器，无头浏览器会话 \\
+存储 & \gs{4} & 5\% & 每人 100 GB 卷，按实际占用计 \\\midrule
+\hd{合计} & \gs{75} & 100\% & 年化约 19 亿美元（690 万日活）\\
+\bottomrule\end{tabularx}
+\src{对照：大摩的模型是每个用户每月 37.12 美元（区间 3--130），其中推理约 24 美元。\tT\ Meta 只说过 Muse“非常耗算力”，预计一年内成本效率提升 10 倍以上。\tM\ 换算：每个月活每月约 5 美元。不含训练、人员、支付手续费。绝对值可能差一倍，比例更可靠。}
+\end{gcard}
+
+\begin{card}{\emo{card}订阅：付费比例与各档人数}
+\begin{tabularx}{\linewidth}{@{}l r r r r@{}}\toprule
+\hd{档位} & \hd{月费} & \hd{占账号} & \hd{人数} & \hd{2027 底}\\\midrule
+免费 & 0 & \trd{96.4\%} & \trd{2,740 万} & \gs{约 2.1 亿}\\
+Power & \pub{\$20} & \gs{3.2\%} & \gs{约 92 万} & \gs{约 530 万}\\
+Maximum & \pub{\$100} & \gs{0.4\%} & \gs{约 10 万} & \gs{约 70 万}\\\midrule
+\hd{付费合计} &  & \trd{3.6\%} & \trd{约 102 万} & \gs{约 600 万}\\
+年化订阅收入 &  &  & \gs{约 3.4 亿} & \gs{约 21 亿}\\
+\bottomrule\end{tabularx}
+\src{付费比例来自 First Page Sage 面板（美加，11/22，账号 2,840 万；另一家 11/1 为 3.4\%），可靠度低。\tT\ 没有任何来源拆分 Power 与 Maximum，我按九比一估（区间 5--15\%）。\tG\ 其他：App 内净收入至今约 310 万美元（Sensor Tower，不含网页付款）；网页价据称是 16 和 80 美元；Evercore 调查称近半用户愿意付费；ChatGPT 约 8\% 的周活付费。\tT\ 2027 年按付费率 2.8\%（新兴市场拉低）估算，全年确认收入约 12 亿美元。}
+\end{card}
+
+\begin{card}{\emo{bars}应用场景：占周活与占任务（\%）}
+\begin{tikzpicture}
+\begin{axis}[width=0.72\linewidth,height=5.1cm,scale only axis,xbar=0.6pt,bar width=3pt,xmin=0,xmax=56,ymin=0.4,ymax=10.6,
+ ytick={1,...,10},yticklabels={其他,小生意,健康与健身,陪伴闲聊,旅行与餐饮,个人理财,写作与消息,日历,邮件,购物},
+ legend style={at={(0.98,0.04)},anchor=south east},legend columns=1,xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{4.6}{5}\selectfont},area legend]
+\addplot[cT] coordinates {(8.1,1)(6.6,2)(14.2,3)(17.8,4)(20.1,5)(22.3,6)(29.1,7)(33.9,8)(38.4,9)(48.6,10)};\addlegendentry{占周活用户}
+\addplot[fill=third!45,draw=none] coordinates {(1.7,1)(3.0,2)(5.0,3)(9.9,4)(7.0,5)(7.9,6)(11.1,7)(12.0,8)(17.0,9)(25.4,10)};\addlegendentry{占任务数}
+\end{axis}
+\end{tikzpicture}
+\src{来源：First Page Sage 面板（11 月），另一家面板逐行相差约 1 个点，分类方法未公开，可靠度低。\tT\ Meta 的口径：购物是第一大场景，超过四分之一的周活使用，平均客单价超过 200 美元；其次是效率和创作。\tM\ “用购物”包含调研和比价，不等于下单：面板称 25.7\% 的周活当周买过东西，但这比支付侧实测高一个数量级，见下一张卡。}
+\end{card}

@@ -1,0 +1,27 @@
+\input{preamble.tex}
+\newcommand{\up}{\textcolor{acc}{▲}}
+\newcommand{\dn}{\textcolor{guess}{▼}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\kpi}[3]{\begin{minipage}[t]{#1}\centering{\fontsize{11}{12}\selectfont\bfseries #2}\\[-0.5pt]{\fontsize{5.4}{6.4}\selectfont\color{muted}#3}\end{minipage}}
+\begin{document}
+% ================= 标题 =================
+{\noindent\fontsize{15}{17}\selectfont\bfseries \emo{chart}Meta × Muse 数据速查表}\hfill
+{\fontsize{6.4}{8}\selectfont\color{muted} 截至 2026-12-12 · 最新财报季为 2026 Q3（10 月 21 日）· 仅用公开来源}\par\vspace{0.8mm}
+{\fontsize{6.2}{8}\selectfont 读法：\tM\ Meta 财报、电话会或官网原话\quad \tT\ 分析师、应用数据商、媒体或调研面板\quad \tG\ 我自己的估算（虚线框、琥珀色数字）\quad \tU\ 没有任何公开数字。
+\textbf{带琥珀色的数字都不是事实，是为了补齐表格而给出的合理估计，后面附了推算依据。}}\par\vspace{1.4mm}
+\begin{multicols}{3}
+\input{sec_muse_users.tex}
+\input{sec_muse_quality.tex}
+\input{sec_muse_money.tex}
+\input{sec_muse_commerce.tex}
+\input{sec_charm.tex}
+\input{sec_ads.tex}
+\input{sec_msg.tex}
+\input{sec_apps.tex}
+\input{sec_compute.tex}
+\input{sec_people.tex}
+\input{sec_extra.tex}
+\end{multicols}
+\end{document}

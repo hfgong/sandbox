@@ -1,0 +1,39 @@
+\sect{\emo{ok}二、Muse 任务质量与安全}{没有任何官方的线上成功率}
+\begin{gcard}{\emo{target}任务成功率：实测与我的估计（\%）}
+\begin{tikzpicture}
+\begin{axis}[width=0.74\linewidth,height=3.5cm,scale only axis,xbar=0.8pt,bar width=3.6pt,xmin=0,xmax=100,ymin=0.4,ymax=5.6,
+ ytick={1,2,3,4,5},yticklabels={下单：浏览器结账,下单：有连接器的商家,下单成功率（合计）,购物调研与比价,全部场景任务},
+ legend style={at={(0.5,1.03)},anchor=south},legend columns=2,xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{4.8}{5.6}\selectfont},area legend]
+\addplot[fill=guess!70,draw=none] coordinates {(96,1)(98,2)(96,3)(96,4)(92,5)};\addlegendentry{2027 底目标}
+\addplot[cG] coordinates {(42,1)(88,2)(65,3)(88,4)(80,5)};\addlegendentry{现在（我的估计）}
+\end{axis}
+\end{tikzpicture}
+
+\begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
+\hd{公开的实测与评测} & \hd{数值} & \hd{来源}\\\midrule
+路透社实测下单 & \trd{16 次成 5 次} & 11 次卡在结账；5 单中 2 单准时送达 \tT\\
+The Verge 黑五下单 & \trd{无一成功} & Walmart 结账 16 分钟后失败，另一单两次被拒 \tT\\
+电话任务（真人代拨）& \trd{95--98\%} & 内部员工测试，路透社；纯 AI 拨打更低，未披露 \tT\\
+Personal Superintelligence Index & \pub{47\% 对 38\%} & Meta 自建评测，对比上一代 \tM\\
+Active Memory 评测 & \pub{90\% 对 76\%} & Meta 自建评测 \tM\\
+外部记忆测试 & \trd{16 题答对 10 题} & 唯一公开的第三方记忆测试 \tT\\
+\bottomrule\end{tabularx}
+\src{口径：成功 = 用户不用返工、任务按原意完成。媒体实测偏向没有连接器的新商家，所以比真实流量差；真实订单集中在 Shop Pay、Instacart 这类已打通的商家。我的合计 65\% 比此前路线图里假设的 78\% 低，是看了两组实测后下调的。区间：全部场景 70--88\%，下单 45--78\%。}
+\end{gcard}
+
+\begin{gcard}{\emo{mag}一笔订单在哪一步失败}
+\begin{tikzpicture}
+\begin{axis}[width=0.9\linewidth,height=1.5cm,scale only axis,xbar stacked,bar width=9pt,xmin=0,xmax=100,ymin=0.5,ymax=1.5,ytick=\empty,
+ legend style={at={(0.5,1.06)},anchor=south},legend columns=3,xmajorgrids,ymajorgrids=false,
+ nodes near coords,nodes near coords style={font=\fontsize{5}{6}\selectfont,text=white},area legend]
+\addplot[fill=acc,draw=none] coordinates {(65,1)};\addlegendentry{下单成功}
+\addplot[fill=third,draw=none] coordinates {(11,1)};\addlegendentry{登录与验证码}
+\addplot[fill=third!55,draw=none] coordinates {(8,1)};\addlegendentry{支付与风控拦截}
+\addplot[fill=guess!80,draw=none] coordinates {(7,1)};\addlegendentry{页面改版或反爬}
+\addplot[fill=unk,draw=none] coordinates {(5,1)};\addlegendentry{缺货或价格变了}
+\addplot[fill=unk!50,draw=none] coordinates {(4,1)};\addlegendentry{用户没批准}
+\end{axis}
+\end{tikzpicture}
+\src{每 100 次发起下单的去向，全部是我的估计。依据：路透社 11 次失败都发生在结账环节；商家侧反爬与登录验证是浏览器智能体最常见的失败原因；用户审批超时属于产品设计而非模型错误。}
+\end{gcard}

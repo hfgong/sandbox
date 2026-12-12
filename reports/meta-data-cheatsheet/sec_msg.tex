@@ -1,0 +1,45 @@
+\sect{\emo{msg}六、消息广告与商家智能体}{“短信广告”按 Meta 的消息类广告理解}
+\begin{card}{\emo{msg}消息业务的三条收入线}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.1cm,ybar,bar width=5.2pt,ymin=0,ymax=1900,xmin=0.4,xmax=13.6,
+ xtick={1,...,13},xticklabels={Q1\\24,Q2,Q3,Q4,Q1\\25,Q2,Q3,Q4,Q1\\26,Q2,Q3,Q4E,Q4\\27E},xticklabel style={align=center},
+ ylabel={百万美元},nodes near coords,nodes near coords style={font=\fontsize{4.6}{5}\selectfont,rotate=90,anchor=west},area legend]
+\addplot[cM] coordinates {(1,380)(2,389)(3,434)(4,519)(5,510)(6,583)(7,690)(8,801)(9,885)(10,1007)(11,1097)};
+\addplot[cG] coordinates {(12,1230)(13,1750)};
+\end{axis}
+\end{tikzpicture}
+\src{上图是“应用家族其他收入”，主要是 WhatsApp 付费消息加订阅（Meta Verified、Meta One）。2024 年 17.2 亿，2025 年 25.8 亿（+50\%），2026 前三季 29.9 亿（+67\%）。\tM\ 虚线柱是我的估计，对应 2026 全年约 42 亿、2027 全年约 60 亿。\tG}
+
+\vspace{0.6mm}
+\begin{tabularx}{\linewidth}{@{}L r r L@{}}\toprule
+\hd{收入线} & \hd{最新公开} & \hd{2027E} & \hd{说明}\\\midrule
+点击发消息广告 & \pub{100 亿（2023/2）} & \gs{约 300 亿} & 计入广告收入。美国 2025 Q4 同比 $>$+50\%；点击到 WhatsApp 2025 Q3 +60\% \tM\\
+WhatsApp 付费消息 & \pub{$>$20 亿（2025 Q4）} & \gs{约 45 亿} & 营销消息是最大来源；2026/10 起服务消息恢复收费 \tM\\
+WhatsApp 动态广告 & — & \gs{约 30 亿} & 动态页日活 $>$15 亿，每天“数亿人”看到广告；Meta 称“未来几年”贡献不大 \tM\\
+\bottomrule\end{tabularx}
+\src{没有发现 Meta 出售手机短信（SMS）广告；它的相关产品是用 WhatsApp 验证消息替代短信验证码。点击发消息广告自 2023 年后再没有公布过规模，我按每年约 30\% 增长外推到 2026 年约 230 亿。第三方对动态广告的预测都是 2025 年 6 月的旧数：大摩 2027 年 30--50 亿，Evercore 2028 年 102 亿。\tT}
+\end{card}
+
+\begin{card}{\emo{robot}商家与企业智能体的关键数据}
+\begin{tabularx}{\linewidth}{@{}L r L@{}}\toprule
+\hd{指标} & \hd{数值} & \hd{时间与来源}\\\midrule
+商家智能体每周对话数 & \pub{$>$100 万 → $>$1,000 万} & 2026/1 → 2026/4 \tM\\
+每周使用的商家数 & \pub{$>$100 万} & 2026/7；6/3 在 WhatsApp 和 Messenger 全球上线 \tM\\
+定价 & \pub{每百万 Token 2 美元} & 2026/8/1 起，约合每条 4--5 美分 \tM\\
+Meta One 订阅与试用 & \pub{$>$1,500 万} & 2026 Q3；商家档 14.99 至 499 美元/月 \tM\\
+小企业版 Muse & — & 2026/9/29 美加上线；付费 20 和 100 美元 \tU\\
+企业平台 & — & 2026/9/28 宣布；无客户名单，无定价 \tU\\
+使用 Meta 产品的商家 & \pub{5 亿} & 自我认定口径，2026/10 \tM\\
+成效案例 & \pub{预订 +44\%} & Movida 一家；85\% 由 AI 解决 \tM\\
+收入 & — & Meta：新 AI 业务“2027 年开始贡献增量收入”\tU\\
+\bottomrule\end{tabularx}
+
+\vspace{0.6mm}
+\begin{tabularx}{\linewidth}{@{}L r r@{}}\toprule
+\hd{我的估计} & \hd{2026} & \hd{2027}\\\midrule
+每周对话数 & \gs{约 4,000 万} & \gs{约 2 亿}\\
+每周活跃商家 & \gs{约 200 万} & \gs{约 600 万}\\
+商家与企业智能体收入 & \gs{约 1.5 亿美元} & \gs{约 10 亿美元}\\
+\bottomrule\end{tabularx}
+\src{2027 年 10 亿美元与 Wedbush 的基准假设一致（仅见于转述）。对照：Salesforce Agentforce 年化收入超 15 亿美元，Intercom Fin 超 1 亿美元、每解决一次对话收 0.99 美元。\tT\ 对话数与商家数自 2026 年年中后没有更新，我按上半年增速减半外推。\tG}
+\end{card}
