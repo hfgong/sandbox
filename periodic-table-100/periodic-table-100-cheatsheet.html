@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First 100 Elements — Visual Periodic Table Cheatsheet (EN / 中文 / Pīnyīn)</title>
+  <style>
+    :root {
+      --bg-page: #f7f4ee;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efeae0;
+      --ink-primary: #18202c;
+      --ink-secondary: #4b586b;
+      --ink-muted: #6e7b8c;
+      --border-soft: #dcd5c8;
+      --border-strong: #bfb6a4;
+      --accent-focus: #1d4ed8;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-tile: 0 1px 2px rgb(24 32 44 / 0.06), 0 3px 8px rgb(24 32 44 / 0.04);
+      --shadow-hover: 0 8px 22px rgb(24 32 44 / 0.14);
+      --font-sans: "Avenir Next", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-zh: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+      /* 10 Category Palettes (WCAG AA contrast + distinct hues + geometric markers) */
+      --cat-nonmetal-ink: #116b4a;         --cat-nonmetal-bg: #ecf9f2;         --cat-nonmetal-bd: #98dcb9;
+      --cat-halogen-ink: #0c6b82;          --cat-halogen-bg: #e9fafe;          --cat-halogen-bd: #8bdbe9;
+      --cat-noble-gas-ink: #5139b8;        --cat-noble-gas-bg: #f3f0ff;        --cat-noble-gas-bd: #c3b5f8;
+      --cat-alkali-metal-ink: #b82f2f;     --cat-alkali-metal-bg: #fff1f0;     --cat-alkali-metal-bd: #f6b2ac;
+      --cat-alkaline-earth-ink: #a44a06;   --cat-alkaline-earth-bg: #fff7e8;   --cat-alkaline-earth-bd: #f2c87d;
+      --cat-metalloid-ink: #7a5c00;        --cat-metalloid-bg: #fdfae5;        --cat-metalloid-bd: #e3d06d;
+      --cat-post-transition-ink: #1e56c5;  --cat-post-transition-bg: #edf4ff;  --cat-post-transition-bd: #a6c8fa;
+      --cat-transition-metal-ink: #8f3261; --cat-transition-metal-bg: #fdf1f7; --cat-transition-metal-bd: #e5b3cc;
+      --cat-lanthanide-ink: #b54708;       --cat-lanthanide-bg: #fff3eb;       --cat-lanthanide-bd: #f7be94;
+      --cat-actinide-ink: #7e22ce;         --cat-actinide-bg: #faf2ff;         --cat-actinide-bd: #d8b4fe;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding-block: 1.15rem 2.25rem;
+      padding-inline: clamp(0.65rem, 1.8vw, 1.5rem);
+      min-block-size: 100dvb;
+    }
+
+    svg { display: block; }
+    button { font: inherit; color: inherit; }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: clip;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-shell {
+      max-inline-size: 1720px;
+      margin-inline: auto;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block-end: 0.8rem;
+      border-block-end: 1.5px solid var(--border-soft);
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .title-group .subtitle {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .title-group .subtitle [lang="zh-Hans"] {
+      font-family: var(--font-zh);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      gap: 2px;
+    }
+
+    .view-btn, .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding-block: 0.4rem;
+      padding-inline: 0.78rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgb(24 32 44 / 0.12);
+    }
+
+    .view-btn:not([aria-pressed="true"]) { color: var(--ink-secondary); }
+
+    .action-btn {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .action-btn:hover, .view-btn:hover { background: #fff; }
+
+    .view-btn:focus-visible,
+    .action-btn:focus-visible,
+    .filter-pill:focus-visible,
+    .range-pill:focus-visible,
+    .mask-toggle input:focus-visible + span,
+    .el-tile:focus-visible,
+    .card-open-btn:focus-visible,
+    .dlg-btn:focus-visible {
+      outline: 2.5px solid var(--accent-focus);
+      outline-offset: 2px;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+      display: grid;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-tile);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.65rem 1.15rem;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      max-inline-size: 460px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0.34rem 0.68rem;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent-focus);
+      box-shadow: 0 0 0 3px rgb(29 78 216 / 0.14);
+      background: #fff;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      inline-size: 100%;
+      min-inline-size: 0;
+      font: inherit;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .search-clear {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+    }
+
+    .search-clear:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+
+    .mask-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .mask-label {
+      color: var(--ink-secondary);
+      font-weight: 700;
+      margin-inline-end: 0.15rem;
+    }
+
+    .mask-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mask-toggle input {
+      position: absolute;
+      opacity: 0;
+      inline-size: 1px;
+      block-size: 1px;
+    }
+
+    .mask-toggle span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.56rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mask-toggle input:checked + span {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #fff;
+    }
+
+    /* Range & Category Filter Strips */
+    .range-bar, .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      gap: 0.36rem;
+    }
+
+    .bar-prefix {
+      font-size: 0.74rem;
+      font-weight: 750;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-inline-end: 0.2rem;
+    }
+
+    .range-pill {
+      padding: 0.24rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .range-pill[aria-pressed="true"] {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #fff;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--pill-bd, var(--border-soft));
+      background: var(--pill-bg, var(--bg-page));
+      color: var(--pill-ink, var(--ink-primary));
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .filter-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgb(24 32 44 / 0.08); }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--pill-ink, var(--ink-primary));
+      border-color: var(--pill-ink, var(--ink-primary));
+      color: #fff;
+    }
+
+    .filter-pill .marker { font-size: 0.7rem; line-height: 1; }
+
+    .match-status {
+      margin-inline-start: auto;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Category custom property bindings */
+    [data-cat="nonmetal"]         { --c-ink: var(--cat-nonmetal-ink);         --c-bg: var(--cat-nonmetal-bg);         --c-bd: var(--cat-nonmetal-bd); }
+    [data-cat="halogen"]          { --c-ink: var(--cat-halogen-ink);          --c-bg: var(--cat-halogen-bg);          --c-bd: var(--cat-halogen-bd); }
+    [data-cat="noble-gas"]        { --c-ink: var(--cat-noble-gas-ink);        --c-bg: var(--cat-noble-gas-bg);        --c-bd: var(--cat-noble-gas-bd); }
+    [data-cat="alkali-metal"]     { --c-ink: var(--cat-alkali-metal-ink);     --c-bg: var(--cat-alkali-metal-bg);     --c-bd: var(--cat-alkali-metal-bd); }
+    [data-cat="alkaline-earth"]   { --c-ink: var(--cat-alkaline-earth-ink);   --c-bg: var(--cat-alkaline-earth-bg);   --c-bd: var(--cat-alkaline-earth-bd); }
+    [data-cat="metalloid"]        { --c-ink: var(--cat-metalloid-ink);        --c-bg: var(--cat-metalloid-bg);        --c-bd: var(--cat-metalloid-bd); }
+    [data-cat="post-transition"]  { --c-ink: var(--cat-post-transition-ink);  --c-bg: var(--cat-post-transition-bg);  --c-bd: var(--cat-post-transition-bd); }
+    [data-cat="transition-metal"] { --c-ink: var(--cat-transition-metal-ink); --c-bg: var(--cat-transition-metal-bg); --c-bd: var(--cat-transition-metal-bd); }
+    [data-cat="lanthanide"]       { --c-ink: var(--cat-lanthanide-ink);       --c-bg: var(--cat-lanthanide-bg);       --c-bd: var(--cat-lanthanide-bd); }
+    [data-cat="actinide"]         { --c-ink: var(--cat-actinide-ink);         --c-bg: var(--cat-actinide-bg);         --c-bd: var(--cat-actinide-bd); }
+
+    /* =============================================
+       PERIODIC TABLE VIEW (Full 18-Col + f-Block)
+       ============================================= */
+    .ptable-scroll {
+      overflow-x: auto;
+      scrollbar-gutter: stable;
+      padding-block: 0.2rem 0.5rem;
+    }
+
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: 22px repeat(18, minmax(78px, 1fr));
+      grid-template-rows: auto repeat(7, minmax(106px, auto)) 14px repeat(2, minmax(106px, auto));
+      gap: 5px;
+      min-inline-size: 1495px;
+      align-items: stretch;
+    }
+
+    .group-label {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .period-label {
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .fblock-row-label {
+      grid-column: 1 / 4;
+      display: grid;
+      align-content: center;
+      justify-items: end;
+      gap: 2px;
+      padding-inline-end: 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      text-align: right;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Center Cavity Panel (Periods 1-3, Groups 3-12) */
+    .table-cavity {
+      grid-column: 4 / 14;
+      grid-row: 2 / 5;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.9rem;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 0.65rem;
+      align-content: space-between;
+      box-shadow: var(--shadow-tile);
+    }
+
+    .cavity-banner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+    }
+
+    .banner-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.28rem 0.45rem;
+      font-size: 0.67rem;
+      line-height: 1.3;
+    }
+
+    .banner-pill strong {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-primary);
+    }
+
+    .banner-pill span {
+      color: var(--ink-secondary);
+    }
+
+    .cavity-cols {
+      display: grid;
+      grid-template-columns: 0.92fr 1.15fr 1.38fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    .cavity-block {
+      display: grid;
+      gap: 0.35rem;
+      align-content: start;
+      padding-inline-end: 0.7rem;
+      border-inline-end: 1px solid var(--border-soft);
+    }
+
+    .cavity-block:last-child {
+      padding-inline-end: 0;
+      border-inline-end: 0;
+    }
+
+    .cavity-block h2 {
+      margin: 0;
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: var(--ink-secondary);
+    }
+
+    .anatomy-demo {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .anatomy-sample {
+      background: var(--cat-nonmetal-bg);
+      border: 1.5px solid var(--cat-nonmetal-bd);
+      border-radius: 8px;
+      padding: 4px 5px;
+      display: grid;
+      gap: 1px;
+      text-align: center;
+    }
+
+    .anatomy-sample .a-top { display: flex; justify-content: space-between; font-size: 0.64rem; font-weight: 800; color: var(--cat-nonmetal-ink); }
+    .anatomy-sample .a-sym { display: flex; align-items: baseline; justify-content: center; gap: 3px; font-weight: 800; }
+    .anatomy-sample .a-sym strong { font-size: 0.98rem; color: var(--ink-primary); }
+    .anatomy-sample .a-sym span { font-family: var(--font-zh); font-size: 0.88rem; color: var(--cat-nonmetal-ink); }
+    .anatomy-sample .a-py { font-size: 0.62rem; color: var(--ink-secondary); }
+    .anatomy-sample .a-en { font-size: 0.62rem; font-weight: 700; color: var(--ink-primary); }
+
+    .anatomy-notes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.22rem;
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+    }
+
+    .anatomy-notes li strong { color: var(--ink-primary); }
+
+    .radical-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.28rem;
+      font-size: 0.7rem;
+    }
+
+    .radical-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .rad-badge {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 24px;
+      block-size: 22px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-zh);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .latin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.28rem;
+    }
+
+    .latin-chip {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.2rem 0.35rem;
+      font-size: 0.67rem;
+      line-height: 1.22;
+    }
+
+    .latin-chip strong { color: var(--ink-primary); font-size: 0.72rem; }
+    .latin-chip span { color: var(--ink-secondary); }
+    .latin-chip em { display: block; color: var(--ink-muted); font-size: 0.6rem; font-style: italic; }
+
+    /* Element Tile Button */
+    .el-tile {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 31px auto auto auto;
+      align-content: space-between;
+      justify-items: center;
+      gap: 1px;
+      padding: 4px 3px 5px;
+      background: var(--c-bg);
+      border: 1.5px solid var(--c-bd);
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.18s ease, border-color 0.14s ease;
+      overflow: clip;
+    }
+
+    .el-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--c-ink);
+      z-index: 3;
+    }
+
+    .el-tile.is-dimmed {
+      opacity: 0.15;
+      filter: saturate(0.2);
+    }
+
+    .el-tile.is-dimmed:hover { opacity: 0.8; }
+
+    .tile-head {
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 2px;
+      line-height: 1;
+    }
+
+    .tile-num {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--c-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile-marker { font-size: 0.58rem; color: var(--c-ink); opacity: 0.85; }
+
+    .tile-svg { inline-size: 42px; block-size: 31px; margin-inline: auto; }
+    .tile-svg svg { inline-size: 100%; block-size: 100%; }
+
+    .tile-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1.05;
+    }
+
+    .tile-sym {
+      font-size: 0.98rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .tile-zh {
+      font-family: var(--font-zh);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--c-ink);
+    }
+
+    .tile-py {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.1;
+    }
+
+    .tile-en {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.12;
+      max-inline-size: 100%;
+      white-space: nowrap;
+      overflow: clip;
+      text-overflow: ellipsis;
+    }
+
+    .series-placeholder {
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: 2px;
+      border-radius: 9px;
+      background: var(--c-bg);
+      border: 1.5px dashed var(--c-bd);
+      color: var(--c-ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px;
+      user-select: none;
+    }
+
+    .series-placeholder span { font-size: 0.6rem; font-weight: 600; opacity: 0.85; }
+
+    .ghost-tile {
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: 1px;
+      border: 1.5px dashed var(--border-soft);
+      border-radius: 9px;
+      color: var(--ink-muted);
+      background: rgb(255 255 255 / 0.35);
+      opacity: 0.5;
+      font-size: 0.66rem;
+      user-select: none;
+    }
+
+    .ghost-tile strong { font-size: 0.82rem; font-weight: 700; }
+
+    /* =============================================
+       STUDY CARDS VIEW
+       ============================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .study-card {
+      container: card / inline-size;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--c-bd);
+      border-block-start: 4px solid var(--c-ink);
+      border-radius: var(--radius-md);
+      padding: 0.82rem;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .study-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .study-card.is-hidden { display: none; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-num-mass { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+    .card-num { font-weight: 800; font-size: 0.86rem; color: var(--c-ink); }
+    .card-mass { color: var(--ink-muted); font-weight: 600; }
+
+    .card-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.14rem 0.46rem;
+      border-radius: 999px;
+      background: var(--c-bg);
+      color: var(--c-ink);
+      font-size: 0.67rem;
+      font-weight: 700;
+    }
+
+    .card-hero {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 0.65rem;
+      align-items: center;
+      background: var(--c-bg);
+      border-radius: 10px;
+      padding: 0.52rem 0.62rem;
+    }
+
+    .card-svg-wrap { inline-size: 78px; block-size: 58px; display: grid; place-items: center; }
+    .card-svg-wrap svg { inline-size: 100%; block-size: 100%; }
+
+    .card-identity { display: grid; gap: 0.1rem; min-inline-size: 0; }
+    .card-sym-row { display: flex; align-items: baseline; gap: 0.42rem; line-height: 1.08; }
+    .card-sym { font-size: 1.55rem; font-weight: 850; letter-spacing: -0.03em; color: var(--ink-primary); }
+    .card-zh { font-family: var(--font-zh); font-size: 1.38rem; font-weight: 700; color: var(--c-ink); }
+    .card-py { font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary); }
+    .card-en { font-size: 0.92rem; font-weight: 800; color: var(--ink-primary); }
+
+    .card-memory { display: grid; gap: 0.22rem; align-content: start; }
+    .card-hook { margin: 0; font-size: 0.82rem; font-weight: 750; color: var(--c-ink); }
+    .card-fact { margin: 0; font-size: 0.76rem; color: var(--ink-secondary); line-height: 1.4; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-start: 0.38rem;
+      border-block-start: 1px solid var(--bg-subtle);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .card-open-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      border-radius: 7px;
+      padding: 0.22rem 0.56rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-open-btn:hover { background: var(--c-bg); border-color: var(--c-ink); color: var(--c-ink); }
+
+    /* Self-Test Hide Masks */
+    body.hide-symbol .tile-sym,
+    body.hide-symbol .card-sym,
+    body.hide-english .tile-en,
+    body.hide-english .card-en,
+    body.hide-chinese .tile-zh,
+    body.hide-chinese .card-zh,
+    body.hide-pinyin .tile-py,
+    body.hide-pinyin .card-py {
+      color: transparent !important;
+      background: rgb(24 32 44 / 0.13);
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    .view-section[hidden], .empty-state[hidden] { display: none; }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    /* =============================================
+       NATIVE <dialog> ELEMENT DETAIL MODAL
+       ============================================= */
+    dialog#element-dialog {
+      border: 0;
+      padding: 0;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      inline-size: min(560px, calc(100% - 2rem));
+      max-block-size: calc(100dvb - 2rem);
+      box-shadow: 0 24px 60px rgb(15 23 42 / 0.28);
+      overflow: auto;
+    }
+
+    dialog#element-dialog[open] { display: grid; }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgb(15 23 42 / 0.52);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dlg-banner {
+      background: var(--c-bg);
+      border-block-end: 1.5px solid var(--c-bd);
+      padding: 1.15rem 1.35rem;
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .dlg-svg {
+      inline-size: 118px;
+      block-size: 88px;
+      background: rgb(255 255 255 / 0.78);
+      border: 1px solid var(--c-bd);
+      border-radius: 12px;
+      padding: 7px;
+      display: grid;
+      place-items: center;
+    }
+
+    .dlg-svg svg { inline-size: 100%; block-size: 100%; }
+    .dlg-heading-group { display: grid; gap: 0.2rem; }
+
+    .dlg-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      inline-size: fit-content;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--c-bd);
+      color: var(--c-ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .dlg-heading-group h1 {
+      margin: 0.1rem 0 0;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .dlg-zh-big { font-family: var(--font-zh); font-size: 1.48rem; color: var(--c-ink); }
+    .dlg-py-big { font-size: 0.98rem; font-weight: 600; color: var(--ink-secondary); }
+    .dlg-close-form { align-self: start; }
+
+    .dlg-close-btn {
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--c-bd);
+      background: #fff;
+      color: var(--ink-primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .dlg-close-btn:hover { background: var(--ink-primary); color: #fff; border-color: var(--ink-primary); }
+
+    .dlg-body { padding: 1.2rem 1.35rem; display: grid; gap: 0.95rem; }
+
+    .dlg-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .stat-cell {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 0.48rem 0.58rem;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .stat-value {
+      display: block;
+      margin-block-start: 0.14rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dlg-section h2 {
+      margin: 0 0 0.38rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .dlg-hook-banner {
+      background: var(--c-bg);
+      border-inline-start: 4px solid var(--c-ink);
+      border-radius: 8px;
+      padding: 0.62rem 0.82rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .dlg-facts {
+      margin: 0.52rem 0 0;
+      padding-inline-start: 1.15rem;
+      display: grid;
+      gap: 0.32rem;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .dlg-extra-notes { display: flex; flex-wrap: wrap; gap: 0.48rem; }
+
+    .note-chip {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.38rem 0.62rem;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .note-chip strong { color: var(--ink-primary); }
+
+    .dlg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.82rem 1.35rem 1.05rem;
+      border-block-start: 1px solid var(--border-soft);
+      background: var(--bg-page);
+    }
+
+    .dlg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.44rem 0.82rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dlg-btn:hover:not(:disabled) { background: var(--ink-primary); border-color: var(--ink-primary); color: #fff; }
+    .dlg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .page-footer {
+      border-block-start: 1px solid var(--border-soft);
+      padding-block-start: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .dlg-banner { grid-template-columns: 86px 1fr auto; }
+      .dlg-svg { inline-size: 86px; block-size: 64px; }
+      .dlg-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Print Poster Mode */
+    @page { size: landscape; margin: 6mm; }
+    @media print {
+      html, body { background: #fff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .controls-panel, .header-actions, .card-open-btn, dialog { display: none !important; }
+      .page-header { padding-block-end: 0.3rem; margin-block-end: 0.3rem; }
+      .ptable-scroll { overflow: visible; padding: 0; }
+      .ptable-grid {
+        min-inline-size: 0;
+        inline-size: 100%;
+        grid-template-columns: 14px repeat(18, minmax(0, 1fr));
+        grid-template-rows: auto repeat(7, minmax(66px, auto)) 8px repeat(2, minmax(66px, auto));
+        gap: 2px;
+      }
+      .el-tile { box-shadow: none; padding: 2px 1px; border-radius: 5px; grid-template-rows: auto 20px auto auto auto; }
+      .tile-svg { inline-size: 28px; block-size: 20px; }
+      .tile-sym { font-size: 0.72rem; }
+      .tile-zh  { font-size: 0.68rem; }
+      .tile-py  { font-size: 0.48rem; }
+      .tile-en  { font-size: 0.45rem; }
+      .table-cavity { padding: 0.4rem 0.5rem; gap: 0.45rem; box-shadow: none; }
+      .study-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="title-group">
+        <h1>Periodic Table Cheatsheet — First 100 Elements</h1>
+        <p class="subtitle">
+          Hydrogen (1) to Fermium (100) · English, <span lang="zh-Hans">中文</span> &amp; <span lang="zh-Latn">Pīnyīn</span> · 100 Custom Memory Icons · Click any tile for detailed study notes
+        </p>
+      </div>
+      <div class="header-actions">
+        <div class="view-switcher" role="group" aria-label="Layout view">
+          <button type="button" class="view-btn" id="btn-view-table" aria-pressed="true">Periodic Table</button>
+          <button type="button" class="view-btn" id="btn-view-cards" aria-pressed="false">Study Cards</button>
+        </div>
+        <button type="button" class="action-btn" id="btn-print">Print Poster</button>
+      </div>
+    </header>
+
+    <section class="controls-panel" aria-label="Search, study ranges, filters, and self-test controls">
+      <div class="controls-top">
+        <search class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+          </svg>
+          <label for="search-input" class="sr-only">Filter elements by symbol, name, Chinese, Pinyin, atomic number, or memory cue</label>
+          <input type="search" id="search-input" placeholder="Search #1–100, symbol, English, 中文, pinyin, or use…" autocomplete="off">
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>✕</button>
+        </search>
+
+        <div class="mask-controls" role="group" aria-label="Self-test hide fields">
+          <span class="mask-label">Self-Test Hide:</span>
+          <label class="mask-toggle"><input type="checkbox" data-mask="hide-symbol"><span>Symbol</span></label>
+          <label class="mask-toggle"><input type="checkbox" data-mask="hide-english"><span>English</span></label>
+          <label class="mask-toggle"><input type="checkbox" data-mask="hide-chinese"><span lang="zh-Hans">中文</span></label>
+          <label class="mask-toggle"><input type="checkbox" data-mask="hide-pinyin"><span>Pīnyīn</span></label>
+        </div>
+      </div>
+
+      <div class="range-bar" id="range-bar" role="group" aria-label="Study chunk filter">
+        <span class="bar-prefix">Study Chunk:</span>
+        <button type="button" class="range-pill" data-range="all" aria-pressed="true">All (1–100)</button>
+        <button type="button" class="range-pill" data-range="1-20" aria-pressed="false">1–20 Core</button>
+        <button type="button" class="range-pill" data-range="21-50" aria-pressed="false">21–50</button>
+        <button type="button" class="range-pill" data-range="51-80" aria-pressed="false">51–80</button>
+        <button type="button" class="range-pill" data-range="81-100" aria-pressed="false">81–100</button>
+        <button type="button" class="range-pill" data-range="latin" aria-pressed="false">11 Latin Symbols</button>
+        <button type="button" class="range-pill" data-range="liquids-gases" aria-pressed="false">Liquids &amp; Gases (13)</button>
+      </div>
+
+      <div class="category-bar" id="category-bar" role="group" aria-label="Filter by element category"></div>
+    </section>
+
+    <main>
+      <section id="table-view" class="view-section" aria-label="Periodic table of the first 100 elements">
+        <div class="ptable-scroll">
+          <div class="ptable-grid" id="ptable-grid"></div>
+        </div>
+      </section>
+
+      <section id="cards-view" class="view-section" aria-label="Detailed study cards for the first 100 elements" hidden>
+        <div class="cards-grid" id="cards-grid"></div>
+      </section>
+
+      <div id="empty-state" class="empty-state" role="status" hidden>
+        <p><strong>No elements match your current filters.</strong> Try clearing the search box or switching back to "All (1–100)".</p>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span>Atomic weights follow IUPAC reference values (parentheses = most stable radioactive isotope) · Mandarin pronunciations follow Modern Standard Chinese (<span lang="zh-Hans">现代汉语词典</span>).</span>
+      <span>Tip: Study in <strong>Chunks</strong> (1–20 → 21–50 → 51–80 → 81–100) using <strong>Self-Test Hide</strong>, then click any tile to check your recall!</span>
+    </footer>
+  </div>
+
+  <!-- Native Modal Dialog (per modern HTML <dialog> best practices) -->
+  <dialog id="element-dialog" closedby="any" aria-labelledby="dlg-title" data-cat="nonmetal">
+    <div class="dlg-banner">
+      <div class="dlg-svg" id="dlg-svg"></div>
+      <div class="dlg-heading-group">
+        <span class="dlg-meta-pill" id="dlg-meta-pill"></span>
+        <h1 id="dlg-title"></h1>
+        <span class="dlg-py-big" id="dlg-py-big" lang="zh-Latn"></span>
+      </div>
+      <form method="dialog" class="dlg-close-form">
+        <button type="submit" class="dlg-close-btn" value="close" aria-label="Close element details" autofocus>✕</button>
+      </form>
+    </div>
+
+    <div class="dlg-body">
+      <div class="dlg-stats" id="dlg-stats"></div>
+
+      <div class="dlg-section">
+        <h2>Visual Memory Cue &amp; Key Facts</h2>
+        <div class="dlg-hook-banner" id="dlg-hook"></div>
+        <ul class="dlg-facts" id="dlg-facts"></ul>
+      </div>
+
+      <div class="dlg-section">
+        <h2>Name &amp; Radical Breakdown</h2>
+        <div class="dlg-extra-notes" id="dlg-notes"></div>
+      </div>
+    </div>
+
+    <div class="dlg-footer">
+      <button type="button" class="dlg-btn" id="dlg-prev">← Previous</button>
+      <span id="dlg-counter" style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);font-variant-numeric:tabular-nums;"></span>
+      <button type="button" class="dlg-btn" id="dlg-next">Next →</button>
+    </div>
+  </dialog>
+
+  <script>
+    const CATEGORIES = {
+      'nonmetal':         { label: 'Nonmetals',         marker: '●', ink: '#116b4a', bg: '#ecf9f2', bd: '#98dcb9' },
+      'halogen':          { label: 'Halogens',          marker: '◆', ink: '#0c6b82', bg: '#e9fafe', bd: '#8bdbe9' },
+      'noble-gas':        { label: 'Noble Gases',       marker: '✦', ink: '#5139b8', bg: '#f3f0ff', bd: '#c3b5f8' },
+      'alkali-metal':     { label: 'Alkali Metals',     marker: '▲', ink: '#b82f2f', bg: '#fff1f0', bd: '#f6b2ac' },
+      'alkaline-earth':   { label: 'Alkaline Earth',    marker: '■', ink: '#a44a06', bg: '#fff7e8', bd: '#f2c87d' },
+      'metalloid':        { label: 'Metalloids',        marker: '⬡', ink: '#7a5c00', bg: '#fdfae5', bd: '#e3d06d' },
+      'post-transition':  { label: 'Post-Transition',   marker: '▼', ink: '#1e56c5', bg: '#edf4ff', bd: '#a6c8fa' },
+      'transition-metal': { label: 'Transition Metals', marker: '★', ink: '#8f3261', bg: '#fdf1f7', bd: '#e5b3cc' },
+      'lanthanide':       { label: 'Lanthanides',       marker: '◈', ink: '#b54708', bg: '#fff3eb', bd: '#f7be94' },
+      'actinide':         { label: 'Actinides',         marker: '❖', ink: '#7e22ce', bg: '#faf2ff', bd: '#d8b4fe' }
+    };
+
+    const LATIN_NUMS = new Set([11, 19, 26, 29, 47, 50, 51, 74, 79, 80, 82]);
+    const ELEMENTS = [{"n": 1, "sym": "H", "en": "Hydrogen", "zh": "氢", "py": "qīng", "pyPlain": "qing", "mass": "1.008", "period": 1, "group": 1, "cat": "nonmetal", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Rocket fuel & powers the Sun", "facts": ["Lightest and most abundant element in the universe (~75% of normal matter).", "Liquid H₂ powers rockets; bonds with oxygen to form water (H₂O).", "Chinese 氢 sounds like 轻 (light) with the gas radical 气."]}, {"n": 2, "sym": "He", "en": "Helium", "zh": "氦", "py": "hài", "pyPlain": "hai", "mass": "4.003", "period": 1, "group": 18, "cat": "noble-gas", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Floating balloons & MRI cooling", "facts": ["Second lightest element, completely non-flammable and chemically inert.", "Fills party balloons and cools superconducting MRI magnets.", "First spotted in the Sun's spectrum (Greek helios) before Earth."]}, {"n": 3, "sym": "Li", "en": "Lithium", "zh": "锂", "py": "lǐ", "pyPlain": "li", "mass": "6.94", "period": 2, "group": 1, "cat": "alkali-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "EV & smartphone batteries", "facts": ["Lightest of all metals — floats and fizzes vigorously on water.", "Powers rechargeable Li-ion batteries in phones, laptops, and EVs.", "Burns with a vivid crimson-red flame."]}, {"n": 4, "sym": "Be", "en": "Beryllium", "zh": "铍", "py": "pí", "pyPlain": "pi", "mass": "9.012", "period": 2, "group": 2, "cat": "alkaline-earth", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Emeralds & James Webb mirrors", "facts": ["Core ingredient of emerald and aquamarine gemstones (beryl).", "Ultra-stiff and lightweight: used in James Webb Space Telescope mirrors.", "Pronunciation note: 铍 as the element is read pí (2nd tone)."]}, {"n": 5, "sym": "B", "en": "Boron", "zh": "硼", "py": "péng", "pyPlain": "peng", "mass": "10.81", "period": 2, "group": 13, "cat": "metalloid", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Heat-proof Pyrex lab glass", "facts": ["Creates thermal-shock-resistant borosilicate (Pyrex) lab glassware.", "Used in borax laundry cleaner, fiberglass, and neodymium magnets.", "Pure crystalline boron is nearly as hard as diamond."]}, {"n": 6, "sym": "C", "en": "Carbon", "zh": "碳", "py": "tàn", "pyPlain": "tan", "mass": "12.011", "period": 2, "group": 14, "cat": "nonmetal", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Diamonds, pencils & all life", "facts": ["Forms 4 covalent bonds — backbone of DNA, proteins, and all organic life.", "Pure carbon forms soft graphite, sparkling diamonds, and graphene.", "Carbon-14 enables radiocarbon dating of ancient artifacts."]}, {"n": 7, "sym": "N", "en": "Nitrogen", "zh": "氮", "py": "dàn", "pyPlain": "dan", "mass": "14.007", "period": 2, "group": 15, "cat": "nonmetal", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "78% of Earth's air & fertilizers", "facts": ["Makes up 78% of Earth's atmosphere as triple-bonded N₂ gas.", "Fixed into ammonia fertilizers and essential in proteins and DNA.", "Liquid nitrogen boils at −196 °C for instant flash-freezing."]}, {"n": 8, "sym": "O", "en": "Oxygen", "zh": "氧", "py": "yǎng", "pyPlain": "yang", "mass": "15.999", "period": 2, "group": 16, "cat": "nonmetal", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Air we breathe & sustains fire", "facts": ["Makes up ~21% of air and ~46% of Earth's crust by mass.", "Drives cellular respiration in living organisms and fuels combustion.", "As stratospheric ozone (O₃), blocks harmful solar UV radiation."]}, {"n": 9, "sym": "F", "en": "Fluorine", "zh": "氟", "py": "fú", "pyPlain": "fu", "mass": "18.998", "period": 2, "group": 17, "cat": "halogen", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Toothpaste shield & Teflon", "facts": ["Most electronegative and chemically reactive element on the table.", "Fluoride hardens tooth enamel against acid decay.", "Bonds tightly with carbon to make non-stick Teflon coatings."]}, {"n": 10, "sym": "Ne", "en": "Neon", "zh": "氖", "py": "nǎi", "pyPlain": "nai", "mass": "20.180", "period": 2, "group": 18, "cat": "noble-gas", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Glowing red-orange neon signs", "facts": ["Glows brilliant red-orange in high-voltage glass discharge tubes.", "Noble gas with a full octet of 8 valence electrons — forms no stable compounds.", "Used in helium-neon lasers and cryogenic cooling."]}, {"n": 11, "sym": "Na", "en": "Sodium", "zh": "钠", "py": "nà", "pyPlain": "na", "mass": "22.990", "period": 3, "group": 1, "cat": "alkali-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "Natrium (Na)", "hook": "Table salt (NaCl) · fizzes in water", "facts": ["Symbol Na comes from Latin natrium — one of the 11 Latin-root symbols!", "Forms everyday table salt (NaCl) and baking soda (NaHCO₃).", "Pure metal reacts explosively with water and glows yellow in streetlamps."]}, {"n": 12, "sym": "Mg", "en": "Magnesium", "zh": "镁", "py": "měi", "pyPlain": "mei", "mass": "24.305", "period": 3, "group": 2, "cat": "alkaline-earth", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Blinding white fireworks & leaves", "facts": ["Burns with a dazzling white flame used in flares and sparklers.", "Center atom of every chlorophyll molecule that makes plants green.", "Ultralight alloy metal in laptop shells and car wheels."]}, {"n": 13, "sym": "Al", "en": "Aluminum", "zh": "铝", "py": "lǚ", "pyPlain": "lv lu", "mass": "26.982", "period": 3, "group": 13, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": "UK: Aluminium", "hook": "Soda cans, kitchen foil & planes", "facts": ["Most abundant metal in Earth's crust (~8%); light and endlessly recyclable.", "Self-sealing oxide layer prevents rusting.", "Used in beverage cans, foil, aircraft bodies, and power cables."]}, {"n": 14, "sym": "Si", "en": "Silicon", "zh": "硅", "py": "guī", "pyPlain": "gui", "mass": "28.085", "period": 3, "group": 14, "cat": "metalloid", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Microchips, solar panels & sand", "facts": ["Semiconductor heart of computer CPUs, smartphones, and solar cells.", "Second most abundant element in Earth's crust (quartz sand and glass).", "Named 'Silicon Valley' in California after silicon microchip pioneers."]}, {"n": 15, "sym": "P", "en": "Phosphorus", "zh": "磷", "py": "lín", "pyPlain": "lin", "mass": "30.974", "period": 3, "group": 15, "cat": "nonmetal", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Matchbox strikers, DNA & glow", "facts": ["Red phosphorus coats safety matchboxes; white phosphorus glows in the dark.", "Forms the phosphate backbone of DNA, ATP energy, and bones.", "Name means 'light-bearer' in Greek (phosphoros)."]}, {"n": 16, "sym": "S", "en": "Sulfur", "zh": "硫", "py": "liú", "pyPlain": "liu", "mass": "32.06", "period": 3, "group": 16, "cat": "nonmetal", "state": "Solid", "radical": "石 (solid)", "latin": "UK: Sulphur", "hook": "Bright yellow volcanic crystals", "facts": ["Forms vivid lemon-yellow crystals around volcanic vents.", "Causes the sharp smell of rotten eggs (H₂S), garlic, and onions.", "Vulcanizes car tire rubber and produces industrial sulfuric acid."]}, {"n": 17, "sym": "Cl", "en": "Chlorine", "zh": "氯", "py": "lǜ", "pyPlain": "lv lu", "mass": "35.45", "period": 3, "group": 17, "cat": "halogen", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Swimming pool sanitizer & bleach", "facts": ["Yellow-green gas (Chinese 氯 sounds like 绿 green!).", "Purifies drinking water and swimming pools worldwide.", "Key element in bleach, PVC pipes, and table salt (NaCl)."]}, {"n": 18, "sym": "Ar", "en": "Argon", "zh": "氩", "py": "yà", "pyPlain": "ya", "mass": "39.948", "period": 3, "group": 18, "cat": "noble-gas", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Light bulb filler & 1% of air", "facts": ["Third most abundant gas in Earth's air (~0.93% — far more than CO₂).", "Greek argos ('lazy'): shields hot light bulb filaments and welds from oxygen.", "Fills insulated double-pane windows."]}, {"n": 19, "sym": "K", "en": "Potassium", "zh": "钾", "py": "jiǎ", "pyPlain": "jia", "mass": "39.098", "period": 4, "group": 1, "cat": "alkali-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "Kalium (K)", "hook": "Bananas & nerve signals", "facts": ["Symbol K comes from Neo-Latin kalium (Arabic plant ash).", "Essential electrolyte in bananas powering nerve impulses and heartbeats.", "Reacts explosively with water with a lilac-violet flame."]}, {"n": 20, "sym": "Ca", "en": "Calcium", "zh": "钙", "py": "gài", "pyPlain": "gai", "mass": "40.078", "period": 4, "group": 2, "cat": "alkaline-earth", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Strong bones, teeth & marble", "facts": ["Most abundant mineral in the human body — builds bones and teeth.", "Forms seashells, coral reefs (CaCO₃), limestone, marble, and cement.", "Triggers muscle contractions and blood clotting."]}, {"n": 21, "sym": "Sc", "en": "Scandium", "zh": "钪", "py": "kàng", "pyPlain": "kang", "mass": "44.956", "period": 4, "group": 3, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Pro racing bike alloys", "facts": ["Tiny additions supercharge aluminum for pro bikes, baseball bats, and jets.", "Used in bright stadium lamps mimicking natural sunlight.", "First transition metal; named after Scandinavia."]}, {"n": 22, "sym": "Ti", "en": "Titanium", "zh": "钛", "py": "tài", "pyPlain": "tai", "mass": "47.867", "period": 4, "group": 4, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Supersonic jets & surgical implants", "facts": ["Strong as steel at ~45% less weight; resists seawater corrosion.", "Biocompatible with bone for hip joints and dental implants.", "TiO₂ is the bright white pigment in paint and mineral sunscreen."]}, {"n": 23, "sym": "V", "en": "Vanadium", "zh": "钒", "py": "fán", "pyPlain": "fan", "mass": "50.942", "period": 4, "group": 5, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Chrome-vanadium steel wrenches", "facts": ["Makes shock-resistant steel alloys for tools, axles, and springs.", "Named after Norse goddess Vanadís for its rainbow-colored ions.", "Powers grid-scale vanadium redox flow batteries."]}, {"n": 24, "sym": "Cr", "en": "Chromium", "zh": "铬", "py": "gè", "pyPlain": "ge", "mass": "51.996", "period": 4, "group": 6, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Mirror chrome & stainless steel", "facts": ["Key ingredient (≥10.5%) that prevents stainless steel from rusting.", "Creates mirror car chrome and colors rubies red and emeralds green.", "Pronunciation note: 铬 is standardly read gè (4th tone)."]}, {"n": 25, "sym": "Mn", "en": "Manganese", "zh": "锰", "py": "měng", "pyPlain": "meng", "mass": "54.938", "period": 4, "group": 7, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Steel railway tracks & AA cells", "facts": ["Makes ultra-tough Hadfield steel for railway tracks and vault doors.", "MnO₂ is the cathode inside standard alkaline AA/AAA batteries.", "Don't mix up with Mg (Magnesium) — Mn has the 'n' in MaNganese."]}, {"n": 26, "sym": "Fe", "en": "Iron", "zh": "铁", "py": "tiě", "pyPlain": "tie", "mass": "55.845", "period": 4, "group": 8, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "Ferrum (Fe)", "hook": "Steel, magnets & red blood cells", "facts": ["Symbol Fe comes from Latin ferrum — backbone of steel worldwide.", "Earth's molten iron core generates our protective magnetic field.", "Iron in hemoglobin carries oxygen and makes blood red."]}, {"n": 27, "sym": "Co", "en": "Cobalt", "zh": "钴", "py": "gǔ", "pyPlain": "gu", "mass": "58.933", "period": 4, "group": 9, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Deep cobalt-blue glass & EV cells", "facts": ["Famous for intense royal cobalt-blue porcelain and stained glass.", "Key in jet turbine superalloys and EV battery cathodes.", "Central atom of Vitamin B₁₂; strongly magnetic like Fe and Ni."]}, {"n": 28, "sym": "Ni", "en": "Nickel", "zh": "镍", "py": "niè", "pyPlain": "nie", "mass": "58.693", "period": 4, "group": 10, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Coins, stainless steel & batteries", "facts": ["Silvery, corrosion-resistant metal in coins, guitar strings, and stainless steel.", "Abundant alongside iron in metallic meteorites and Earth's core.", "Used in rechargeable NiMH and high-nickel EV batteries."]}, {"n": 29, "sym": "Cu", "en": "Copper", "zh": "铜", "py": "tóng", "pyPlain": "tong", "mass": "63.546", "period": 4, "group": 11, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "Cuprum (Cu)", "hook": "Electrical wiring & Statue of Liberty", "facts": ["Symbol Cu comes from Latin cuprum (island of Cyprus).", "Reddish-orange metal with elite electrical and heat conductivity.", "Weathers to green patina (Statue of Liberty); alloys make bronze & brass."]}, {"n": 30, "sym": "Zn", "en": "Zinc", "zh": "锌", "py": "xīn", "pyPlain": "xin", "mass": "65.38", "period": 4, "group": 12, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Anti-rust galvanizing & sunscreen", "facts": ["Galvanizing steel with zinc protects bridges, bolts, and roofs from rust.", "Zinc oxide (ZnO) provides gentle broad-spectrum UV sunscreen.", "Combines with copper to make golden brass."]}, {"n": 31, "sym": "Ga", "en": "Gallium", "zh": "镓", "py": "jiā", "pyPlain": "jia", "mass": "69.723", "period": 4, "group": 13, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Melts in your hand (29.8 °C) & LEDs", "facts": ["Solid at room temp yet melts right in the palm of your hand (29.8 °C)!", "Gallium nitride (GaN) powers blue/white LEDs and compact fast chargers.", "Named after Gallia (Latin for France)."]}, {"n": 32, "sym": "Ge", "en": "Germanium", "zh": "锗", "py": "zhě", "pyPlain": "zhe", "mass": "72.630", "period": 4, "group": 14, "cat": "metalloid", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Fiber-optics & infrared night lenses", "facts": ["Built the world's very first solid-state transistors in 1947.", "Transparent to infrared light — prized for thermal night-vision cameras.", "Used inside fiber-optic cores and high-efficiency space solar cells."]}, {"n": 33, "sym": "As", "en": "Arsenic", "zh": "砷", "py": "shēn", "pyPlain": "shen", "mass": "74.922", "period": 4, "group": 15, "cat": "metalloid", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Historic poison & GaAs radar chips", "facts": ["Notorious historical poison — now carefully monitored in groundwater.", "Gallium arsenide (GaAs) powers ultra-fast 5G smartphone chips and lasers.", "Metalloid directly below phosphorus in Group 15."]}, {"n": 34, "sym": "Se", "en": "Selenium", "zh": "硒", "py": "xī", "pyPlain": "xi", "mass": "78.971", "period": 4, "group": 16, "cat": "nonmetal", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Photocopiers, light sensors & glass", "facts": ["Photoconductive: conducts electricity much better in bright light than darkness.", "Enabled early xerographic photocopiers and light meters.", "Essential trace nutrient (rich in Brazil nuts); named after Moon goddess Selene."]}, {"n": 35, "sym": "Br", "en": "Bromine", "zh": "溴", "py": "xiù", "pyPlain": "xiu", "mass": "79.904", "period": 4, "group": 17, "cat": "halogen", "state": "Liquid", "radical": "氵 (liquid)", "latin": null, "hook": "ONLY nonmetal liquid (red-brown!)", "facts": ["One of only TWO liquid elements at room temp (the other is Mercury!).", "Heavy dark reddish-brown liquid that gives off pungent fumes (Greek bromos = stench).", "Notice the water radical 氵 in 溴 — instant giveaway that it's a liquid!"]}, {"n": 36, "sym": "Kr", "en": "Krypton", "zh": "氪", "py": "kè", "pyPlain": "ke", "mass": "83.798", "period": 4, "group": 18, "cat": "noble-gas", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "High-speed camera flashes & lasers", "facts": ["Produces blinding white light in high-speed photography flashes and airport runway lights.", "Name means 'hidden one' (Greek kryptos); inspired Superman's home planet.", "Used in excimer lasers for precision eye surgery (LASIK)."]}, {"n": 37, "sym": "Rb", "en": "Rubidium", "zh": "铷", "py": "rú", "pyPlain": "ru", "mass": "85.468", "period": 5, "group": 1, "cat": "alkali-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "GPS atomic clocks & deep-red flame", "facts": ["Powers compact, ultra-accurate rubidium atomic clocks in GPS satellites and cell towers.", "Named after Latin rubidus (deep red) for its bright ruby-red spectral lines.", "Soft alkali metal that ignites spontaneously in air and explodes in water."]}, {"n": 38, "sym": "Sr", "en": "Strontium", "zh": "锶", "py": "sī", "pyPlain": "si", "mass": "87.62", "period": 5, "group": 2, "cat": "alkaline-earth", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Brilliant crimson red fireworks", "facts": ["Gives Fourth-of-July fireworks and highway emergency flares their intense crimson red.", "Powers next-generation optical clocks accurate to 1 second in billions of years.", "Used in glow-in-the-dark toys (strontium aluminate)."]}, {"n": 39, "sym": "Y", "en": "Yttrium", "zh": "钇", "py": "yǐ", "pyPlain": "yi", "mass": "88.906", "period": 5, "group": 3, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "White LEDs & YAG surgical lasers", "facts": ["YAG (Yttrium Aluminum Garnet) crystals power industrial and medical lasers.", "Yttrium phosphors convert blue LED light into warm white room lighting.", "First of FOUR elements named after tiny Swedish village Ytterby (Y, Yb, Tb, Er)!"]}, {"n": 40, "sym": "Zr", "en": "Zirconium", "zh": "锆", "py": "gào", "pyPlain": "gao", "mass": "91.224", "period": 5, "group": 4, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Cubic zirconia gems & ceramic knives", "facts": ["Zirconium dioxide creates sparkling cubic zirconia gems and razor-sharp ceramic knives.", "Barely absorbs neutrons and resists steam corrosion — ideal for nuclear fuel cladding.", "Zircon crystals are the oldest known minerals on Earth (~4.4 billion years!)."]}, {"n": 41, "sym": "Nb", "en": "Niobium", "zh": "铌", "py": "ní", "pyPlain": "ni", "mass": "92.906", "period": 5, "group": 5, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "MRI superconducting magnets", "facts": ["Nb-Ti alloys form the superconducting magnet coils inside MRI scanners and the LHC.", "Tiny traces dramatically strengthen steel pipelines and rocket nozzles.", "Hypoallergenic metal that anodizes into vivid rainbow jewelry colors."]}, {"n": 42, "sym": "Mo", "en": "Molybdenum", "zh": "钼", "py": "mù", "pyPlain": "mu", "mass": "95.95", "period": 5, "group": 6, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Ultra-tough drill bits & engines", "facts": ["Very high melting point (2,623 °C) — hardens high-speed drill bits, armor, and jet engines.", "MoS₂ is a high-temperature dry lubricant stronger than grease.", "Essential trace enzyme metal that lets soil bacteria fix atmospheric nitrogen."]}, {"n": 43, "sym": "Tc", "en": "Technetium", "zh": "锝", "py": "dé", "pyPlain": "de", "mass": "(98)", "period": 5, "group": 7, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "1st man-made element · hospital scans", "facts": ["Lightest element with NO stable isotopes — first element ever synthesized (1937).", "Name comes from Greek technetos ('artificial').", "Tc-99m is used in tens of millions of medical heart and bone scans every year."]}, {"n": 44, "sym": "Ru", "en": "Ruthenium", "zh": "钌", "py": "liǎo", "pyPlain": "liao", "mass": "101.07", "period": 5, "group": 8, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Hard drive platters & pen tips", "facts": ["Microscopic ruthenium layers multiplied modern hard-disk storage density.", "Hardens platinum and palladium for ultra-durable fountain pen nibs and electrical contacts.", "Key Nobel-prize-winning catalyst in organic chemistry (Grubbs catalyst)."]}, {"n": 45, "sym": "Rh", "en": "Rhodium", "zh": "铑", "py": "lǎo", "pyPlain": "lao", "mass": "102.91", "period": 5, "group": 9, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Car catalytic converters (ultra-rare)", "facts": ["Often the single most expensive precious metal on Earth!", "Over 80% goes into car catalytic converters that break down smog-forming NOx.", "Ultra-reflective tarnish-free plating on white-gold jewelry."]}, {"n": 46, "sym": "Pd", "en": "Palladium", "zh": "钯", "py": "bǎ", "pyPlain": "ba", "mass": "106.42", "period": 5, "group": 10, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Hydrogen sponge (900×!) & catalysts", "facts": ["Absorbs up to 900 times its own volume of hydrogen gas like a metallic sponge!", "Essential in gasoline catalytic converters and hydrogen purification membranes.", "Named after the asteroid Pallas."]}, {"n": 47, "sym": "Ag", "en": "Silver", "zh": "银", "py": "yín", "pyPlain": "yin", "mass": "107.87", "period": 5, "group": 11, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "Argentum (Ag)", "hook": "#1 electrical conductor & mirrors", "facts": ["Symbol Ag comes from Latin argentum (which also named Argentina!).", "Highest electrical conductivity, thermal conductivity, and reflectivity of any element.", "Naturally antimicrobial — used in solar-cell contacts, mirrors, and medical dressings."]}, {"n": 48, "sym": "Cd", "en": "Cadmium", "zh": "镉", "py": "gé", "pyPlain": "ge", "mass": "112.41", "period": 5, "group": 12, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Vivid yellow artist pigments & QLED", "facts": ["Creates famously bright cadmium-yellow and cadmium-red oil paints.", "Used in quantum-dot (QLED) displays and thin-film CdTe solar cells.", "Toxic heavy metal largely phased out from older NiCd batteries."]}, {"n": 49, "sym": "In", "en": "Indium", "zh": "铟", "py": "yīn", "pyPlain": "yin", "mass": "114.82", "period": 5, "group": 13, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Smartphone & tablet touchscreens", "facts": ["Indium tin oxide (ITO) is both transparent AND electrically conductive — used in nearly every touchscreen!", "So soft you can chew it or scratch it with a fingernail; emits a crisp 'tin cry' when bent.", "Named for its vivid indigo spectral line."]}, {"n": 50, "sym": "Sn", "en": "Tin", "zh": "锡", "py": "xī", "pyPlain": "xi", "mass": "118.71", "period": 5, "group": 14, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": "Stannum (Sn)", "hook": "Electronics solder & bronze alloy", "facts": ["Symbol Sn comes from Latin stannum — one of the 11 Latin-root symbols!", "Forms lead-free solder joining components on every circuit board.", "Alloyed with copper ~5,000 years ago to launch the Bronze Age."]}, {"n": 51, "sym": "Sb", "en": "Antimony", "zh": "锑", "py": "tī", "pyPlain": "ti", "mass": "121.76", "period": 5, "group": 15, "cat": "metalloid", "state": "Solid", "radical": "钅 (metal)", "latin": "Stibium (Sb)", "hook": "Flame-retardant fabrics & alloys", "facts": ["Symbol Sb comes from Latin stibium (ancient black kohl eyeliner).", "Antimony trioxide is a widely used flame retardant in plastics, clothes, and aircraft seats.", "Expands slightly when freezing — once prized for crisp metal printing type."]}, {"n": 52, "sym": "Te", "en": "Tellurium", "zh": "碲", "py": "dì", "pyPlain": "di", "mass": "127.60", "period": 5, "group": 16, "cat": "metalloid", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Thin-film solar panels & coolers", "facts": ["Cadmium telluride (CdTe) powers utility-scale thin-film solar farms.", "Bismuth telluride drives solid-state thermoelectric mini-fridges.", "Named after Latin tellus (Earth) — rarer in Earth's crust than platinum!"]}, {"n": 53, "sym": "I", "en": "Iodine", "zh": "碘", "py": "diǎn", "pyPlain": "dian", "mass": "126.90", "period": 5, "group": 17, "cat": "halogen", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Purple vapor, thyroid & antiseptic", "facts": ["Dark glossy solid that sublimes directly into gorgeous violet gas (Greek ioeides = violet).", "Added to iodized table salt to keep the thyroid gland healthy.", "Classic reddish-brown antiseptic wound cleaner and starch indicator (turns deep blue-black)."]}, {"n": 54, "sym": "Xe", "en": "Xenon", "zh": "氙", "py": "xiān", "pyPlain": "xian", "mass": "131.29", "period": 5, "group": 18, "cat": "noble-gas", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Spacecraft ion thrusters & headlights", "facts": ["Propellant of choice for NASA/Starlink electric ion thrusters in space!", "Creates brilliant daylight-white car headlights and IMAX cinema projectors.", "First noble gas ever forced to form a chemical compound (XePtF₆, 1962)."]}, {"n": 55, "sym": "Cs", "en": "Cesium", "zh": "铯", "py": "sè", "pyPlain": "se", "mass": "132.91", "period": 6, "group": 1, "cat": "alkali-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "UK: Caesium", "hook": "Defines 1 exact second (atomic clock)", "facts": ["The SI second is officially defined by 9,192,631,770 oscillations of a Cesium-133 atom!", "Most chemically reactive stable metal; explodes violently even on ice.", "Pale golden metal that melts at just 28.5 °C (near room temperature)."]}, {"n": 56, "sym": "Ba", "en": "Barium", "zh": "钡", "py": "bèi", "pyPlain": "bei", "mass": "137.33", "period": 6, "group": 2, "cat": "alkaline-earth", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Medical X-ray scans & green fireworks", "facts": ["Insoluble barium sulfate ('barium meal') coats the stomach for crisp X-ray imaging.", "Produces vibrant emerald-green fireworks.", "Heavy mineral barite weights down oil-drilling mud (Greek barys = heavy)."]}, {"n": 57, "sym": "La", "en": "Lanthanum", "zh": "镧", "py": "lán", "pyPlain": "lan", "mass": "138.91", "period": 8, "group": 3, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "High-end camera lenses & hybrid cars", "facts": ["Gives the entire Lanthanide row (57–71) its name.", "Makes high-refractive-index glass for sharp camera and telescope lenses.", "Major component of hybrid car NiMH batteries and petroleum cracking catalysts."]}, {"n": 58, "sym": "Ce", "en": "Cerium", "zh": "铈", "py": "shì", "pyPlain": "shi", "mass": "140.12", "period": 8, "group": 4, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Lighter flints & self-cleaning ovens", "facts": ["Most abundant rare-earth element (more common in Earth's crust than copper!).", "Ferrocerium alloy strikes showers of hot sparks in lighters and camping firestarters.", "Cerium oxide polishes smartphone glass and coats self-cleaning oven walls."]}, {"n": 59, "sym": "Pr", "en": "Praseodymium", "zh": "镨", "py": "pǔ", "pyPlain": "pu", "mass": "140.91", "period": 8, "group": 5, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Glassblower safety goggles & jets", "facts": ["Filters out blinding yellow sodium flare in welder and glassblower goggles.", "Creates bright yellow-green glass and ultra-strong magnesium jet-engine alloys.", "Greek prasios didymos = 'green twin' (separated from twin Neodymium)."]}, {"n": 60, "sym": "Nd", "en": "Neodymium", "zh": "钕", "py": "nǚ", "pyPlain": "nv nu", "mass": "144.24", "period": 8, "group": 6, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "World's strongest permanent magnets", "facts": ["Nd₂Fe₁₄B forms the strongest permanent magnets known — powering earbuds, EVs, and wind turbines!", "Nd:YAG lasers cut steel and remove tattoos.", "Greek neos didymos = 'new twin'; watch the ü vowel in 钕 (nǚ)."]}, {"n": 61, "sym": "Pm", "en": "Promethium", "zh": "钷", "py": "pǒ", "pyPlain": "po", "mass": "(145)", "period": 8, "group": 7, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Only radioactive lanthanide · glow", "facts": ["The ONLY completely radioactive element among all 15 lanthanides!", "Named after Titan Prometheus who brought fire to humanity.", "Used in tiny long-life betavoltaic nuclear micro-batteries and luminous paint."]}, {"n": 62, "sym": "Sm", "en": "Samarium", "zh": "钐", "py": "shān", "pyPlain": "shan", "mass": "150.36", "period": 8, "group": 8, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "High-heat SmCo magnets & guitars", "facts": ["Samarium-cobalt magnets stay powerful at extreme heat where neodymium demagnetizes.", "Prized in electric guitar pickups, precision headphones, and aerospace actuators.", "Absorbs neutrons to help control nuclear reactors."]}, {"n": 63, "sym": "Eu", "en": "Europium", "zh": "铕", "py": "yǒu", "pyPlain": "you", "mass": "151.96", "period": 8, "group": 9, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "UV anti-counterfeit Euro banknotes", "facts": ["Glows brilliant red and blue under UV light — printed as anti-counterfeit ink on Euro bills!", "Named after Europe; also made classic color TVs display vivid red.", "Most reactive of the lanthanide metals."]}, {"n": 64, "sym": "Gd", "en": "Gadolinium", "zh": "钆", "py": "gá", "pyPlain": "ga", "mass": "157.25", "period": 8, "group": 10, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "MRI medical scan contrast dye", "facts": ["7 unpaired electrons make it strongly magnetic — standard IV contrast agent for crisp MRI scans!", "Highest thermal neutron capture cross-section of any stable element.", "Pronunciation note: 钆 is read gá (2nd tone)."]}, {"n": 65, "sym": "Tb", "en": "Terbium", "zh": "铽", "py": "tè", "pyPlain": "te", "mass": "158.93", "period": 8, "group": 11, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Bright green phosphors & sonar", "facts": ["Glows intense emerald green in fluorescent lamps, LEDs, and security inks.", "Terfenol-D alloy changes shape in a magnetic field — used in sonar and 'surface speakers'.", "Second of the four Ytterby village elements (Y, Tb, Er, Yb)."]}, {"n": 66, "sym": "Dy", "en": "Dysprosium", "zh": "镝", "py": "dī", "pyPlain": "di", "mass": "162.50", "period": 8, "group": 12, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Heat-proofs EV & wind-turbine magnets", "facts": ["Added to neodymium magnets so electric vehicle motors and wind turbines don't demagnetize when hot.", "Greek dysprositos = 'hard to get' — took 30+ purification steps to isolate.", "Also used in nuclear control rods and movie-set daylight lamps."]}, {"n": 67, "sym": "Ho", "en": "Holmium", "zh": "钬", "py": "huǒ", "pyPlain": "huo", "mass": "164.93", "period": 8, "group": 13, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Strongest magnetic moment · lasers", "facts": ["Has the highest magnetic strength (magnetic moment) of any naturally occurring element!", "Concentrates magnetic fields inside the world's strongest lab magnets.", "Holmium lasers safely break up kidney stones without cutting tissue; named after Stockholm (Holmia)."]}, {"n": 68, "sym": "Er", "en": "Erbium", "zh": "铒", "py": "ěr", "pyPlain": "er", "mass": "167.26", "period": 8, "group": 14, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Undersea internet fiber amplifiers", "facts": ["Erbium-doped fiber amplifiers boost global internet signals across ocean cables without converting to electricity!", "Ions give glass and sunglasses a distinctive rose-pink tint.", "Third element named after Ytterby, Sweden."]}, {"n": 69, "sym": "Tm", "en": "Thulium", "zh": "铥", "py": "diū", "pyPlain": "diu", "mass": "168.93", "period": 8, "group": 15, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Pocket portable X-ray & surgical laser", "facts": ["Least abundant non-radioactive rare-earth metal on Earth.", "Bombarded Tm-170 acts as a compact, electricity-free portable X-ray source for field clinics.", "Named after Thule, ancient mythical far-northern land."]}, {"n": 70, "sym": "Yb", "en": "Ytterbium", "zh": "镱", "py": "yì", "pyPlain": "yi", "mass": "173.05", "period": 8, "group": 16, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Ultra-precise optical atomic clocks", "facts": ["Ytterbium optical lattice clocks tick so steadily they wouldn't lose 1 second in the age of the universe!", "Powers high-efficiency industrial fiber lasers and earthquake stress gauges.", "Fourth and final element named after Ytterby, Sweden."]}, {"n": 71, "sym": "Lu", "en": "Lutetium", "zh": "镥", "py": "lǔ", "pyPlain": "lu", "mass": "174.97", "period": 8, "group": 17, "cat": "lanthanide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "PET medical scanners · densest rare earth", "facts": ["Densest, hardest, and highest-melting of all 15 lanthanides.", "Lutetium crystals detect gamma rays inside hospital PET scanners.", "Named after Lutetia, the Roman name for Paris."]}, {"n": 72, "sym": "Hf", "en": "Hafnium", "zh": "铪", "py": "hā", "pyPlain": "ha", "mass": "178.49", "period": 6, "group": 4, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "CPU micro-insulators & nuclear rods", "facts": ["Hafnium oxide insulates nanometer-scale transistors inside modern CPUs!", "Hungry neutron absorber — ideal for nuclear submarine control rods (opposite of twin Zr).", "Named after Hafnia (Latin for Copenhagen); read hā (1st tone)."]}, {"n": 73, "sym": "Ta", "en": "Tantalum", "zh": "钽", "py": "tǎn", "pyPlain": "tan", "mass": "180.95", "period": 6, "group": 5, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Tiny capacitors in every smartphone", "facts": ["Builds ultra-compact, reliable capacitors found in phones, laptops, and pacemakers.", "Nearly immune to strong acids — even aqua regia below 150 °C.", "Named after mythological Tantalus."]}, {"n": 74, "sym": "W", "en": "Tungsten", "zh": "钨", "py": "wū", "pyPlain": "wu", "mass": "183.84", "period": 6, "group": 6, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": "Wolfram (W)", "hook": "HIGHEST metal melting point (3422 °C)", "facts": ["Symbol W comes from German wolfram (ore wolframite) — key exam favorite!", "Highest melting point of all pure metals (3,422 °C): iconic light bulb filaments.", "Tungsten carbide makes nearly indestructible drill tips and scratch-proof rings."]}, {"n": 75, "sym": "Re", "en": "Rhenium", "zh": "铼", "py": "lái", "pyPlain": "lai", "mass": "186.21", "period": 6, "group": 7, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Jet engine single-crystal blades", "facts": ["One of Earth's rarest elements — 2nd highest melting point among metals (3,186 °C).", "Over 70% strengthens superalloy turbine blades inside commercial & fighter jet engines.", "Last stable element ever discovered (1925); named after the Rhine River."]}, {"n": 76, "sym": "Os", "en": "Osmium", "zh": "锇", "py": "é", "pyPlain": "e", "mass": "190.23", "period": 6, "group": 8, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "DENSEST element on Earth (22.6 g/cm³)", "facts": ["Densest naturally occurring element — twice as heavy as lead per cubic centimeter!", "Bluish-silver ultra-hard metal used in fountain pen tips and electrical contacts.", "Greek osme ('smell') because its oxide OsO₄ has a sharp, toxic odor."]}, {"n": 77, "sym": "Ir", "en": "Iridium", "zh": "铱", "py": "yī", "pyPlain": "yi", "mass": "192.22", "period": 6, "group": 9, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Dinosaur-asteroid marker & spark plugs", "facts": ["Thin worldwide layer of iridium-rich clay proved an asteroid wiped out the dinosaurs 66M years ago!", "Most corrosion-resistant metal known; tips ultra-long-life car spark plugs.", "Named after rainbow goddess Iris for its brightly colored salts."]}, {"n": 78, "sym": "Pt", "en": "Platinum", "zh": "铂", "py": "bó", "pyPlain": "bo", "mass": "195.08", "period": 6, "group": 10, "cat": "transition-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Precious jewelry & fuel-cell catalyst", "facts": ["Dense, lustrous silver-white precious metal that never tarnishes.", "Critical catalyst in car exhaust converters, hydrogen fuel cells, and anti-cancer drugs (cisplatin).", "Spanish platina = 'little silver'."]}, {"n": 79, "sym": "Au", "en": "Gold", "zh": "金", "py": "jīn", "pyPlain": "jin", "mass": "196.97", "period": 6, "group": 11, "cat": "transition-metal", "state": "Solid", "radical": "金 (metal)", "latin": "Aurum (Au)", "hook": "Bullion bars, electronics & space visors", "facts": ["Symbol Au comes from Latin aurum ('shining dawn').", "Never rusts or corrodes; a single gram beats into a 1 m² translucent sheet!", "Coats reliable smartphone contacts and astronaut helmet visors against solar radiation."]}, {"n": 80, "sym": "Hg", "en": "Mercury", "zh": "汞", "py": "gǒng", "pyPlain": "gong", "mass": "200.59", "period": 6, "group": 12, "cat": "transition-metal", "state": "Liquid", "radical": "水 (liquid)", "latin": "Hydrargyrum (Hg)", "hook": "ONLY liquid metal (quicksilver!)", "facts": ["Symbol Hg comes from Greek hydrargyrum ('liquid silver') — ONLY metal liquid at room temp!", "Notice 水 (water) at the bottom of 汞 — shows its liquid state at 25 °C!", "Historically used in thermometers and barometers; now carefully restricted due to toxicity."]}, {"n": 81, "sym": "Tl", "en": "Thallium", "zh": "铊", "py": "tā", "pyPlain": "ta", "mass": "204.38", "period": 6, "group": 13, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Green spectrum, IR optics & heart scan", "facts": ["Named from Greek thallos ('green shoot') for its bright green spectral line.", "Used in specialized infrared lenses and medical Tl-201 cardiac stress tests.", "Extremely toxic heavy metal; read tā (1st tone) in Mandarin."]}, {"n": 82, "sym": "Pb", "en": "Lead", "zh": "铅", "py": "qiān", "pyPlain": "qian", "mass": "207.2", "period": 6, "group": 14, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": "Plumbum (Pb)", "hook": "X-ray aprons & car lead-acid batteries", "facts": ["Symbol Pb comes from Latin plumbum — where the English word 'plumber' comes from!", "Dense, soft metal that blocks X-rays and gamma radiation in hospital aprons.", "Powers car starter batteries; removed from paint and gasoline due to neurotoxicity."]}, {"n": 83, "sym": "Bi", "en": "Bismuth", "zh": "铋", "py": "bì", "pyPlain": "bi", "mass": "208.98", "period": 6, "group": 15, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Rainbow stair crystals & Pepto-Bismol", "facts": ["Forms jaw-dropping iridescent rainbow 'hopper' crystals via thin-film oxide interference!", "Surprisingly non-toxic heavy metal: active soothing ingredient in pink Pepto-Bismol.", "Heaviest 'practically stable' element (half-life > billion times the universe's age!)."]}, {"n": 84, "sym": "Po", "en": "Polonium", "zh": "钋", "py": "pō", "pyPlain": "po", "mass": "(209)", "period": 6, "group": 16, "cat": "post-transition", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Curie's discovery · static eliminator", "facts": ["Discovered by Marie & Pierre Curie in 1898 and named after Marie's homeland Poland.", "Intense alpha-particle emitter once used in anti-static brushes and Soviet lunar rovers.", "Extremely radioactive and hazardous in microscopic amounts."]}, {"n": 85, "sym": "At", "en": "Astatine", "zh": "砹", "py": "ài", "pyPlain": "ai", "mass": "(210)", "period": 6, "group": 17, "cat": "halogen", "state": "Solid", "radical": "石 (solid)", "latin": null, "hook": "Rarest natural element (~25 g on Earth!)", "facts": ["Rarest naturally occurring element in Earth's entire crust — less than an ounce exists at once!", "Greek astatos = 'unstable': longest half-life is just 8.1 hours.", "Heaviest natural halogen; researched for targeted alpha-particle cancer therapy."]}, {"n": 86, "sym": "Rn", "en": "Radon", "zh": "氡", "py": "dōng", "pyPlain": "dong", "mass": "(222)", "period": 6, "group": 18, "cat": "noble-gas", "state": "Gas", "radical": "气 (gas)", "latin": null, "hook": "Radioactive basement gas detector", "facts": ["Dense, colorless radioactive noble gas formed as underground uranium decays.", "Can accumulate in home basements — tested with simple radon detectors.", "Heaviest naturally occurring gas (over 7× denser than air!)."]}, {"n": 87, "sym": "Fr", "en": "Francium", "zh": "钫", "py": "fāng", "pyPlain": "fang", "mass": "(223)", "period": 7, "group": 1, "cat": "alkali-metal", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Named for France · 22-min half-life", "facts": ["Second rarest natural element; longest-lived isotope decays in just 22 minutes!", "Discovered in 1939 by Marguerite Perey in Paris and named after France.", "Lowest electronegativity among alkali metals (bottom-left corner of the table)."]}, {"n": 88, "sym": "Ra", "en": "Radium", "zh": "镭", "py": "léi", "pyPlain": "lei", "mass": "(226)", "period": 7, "group": 2, "cat": "alkaline-earth", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Vintage glowing watch dials (Curies)", "facts": ["Isolated by Marie & Pierre Curie in 1898 — Latin radius ('ray').", "Once painted on glow-in-the-dark watch dials before radiation hazards were understood.", "Used historically in early cancer radiotherapy; behaves chemically like calcium."]}, {"n": 89, "sym": "Ac", "en": "Actinium", "zh": "锕", "py": "ā", "pyPlain": "a", "mass": "(227)", "period": 9, "group": 3, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Glows eerie blue in the dark", "facts": ["Names the entire Actinide series (89–103) — Greek aktis ('ray/beam').", "Intense radioactivity ionizes surrounding air, making it glow pale blue in darkness!", "Ac-225 is a promising targeted alpha-emitter for precision cancer therapy."]}, {"n": 90, "sym": "Th", "en": "Thorium", "zh": "钍", "py": "tǔ", "pyPlain": "tu", "mass": "232.04", "period": 9, "group": 4, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Bright lantern mantles & future fuel", "facts": ["Named after Thor, Norse god of thunder; 3× more abundant in Earth's crust than uranium.", "Thorium dioxide glows dazzling white in classic camping gas lantern mantles.", "Researched for safer molten-salt thorium nuclear reactors."]}, {"n": 91, "sym": "Pa", "en": "Protactinium", "zh": "镤", "py": "pú", "pyPlain": "pu", "mass": "231.04", "period": 9, "group": 5, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Radioactive bridge (U → Pa → Ac)", "facts": ["Name means 'parent of actinium' because it decays directly into Actinium.", "One of the scarcest and most toxic naturally occurring radioactive metals.", "Pronunciation note: 镤 is read pú (2nd tone)."]}, {"n": 92, "sym": "U", "en": "Uranium", "zh": "铀", "py": "yóu", "pyPlain": "you", "mass": "238.03", "period": 9, "group": 6, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Nuclear power fuel & Earth's heat", "facts": ["Primary fuel of nuclear reactors worldwide (fission of U-235).", "Heaviest abundant natural element; radioactive decay of U & Th heats Earth's mantle!", "Named after planet Uranus; U-238 dating reveals Earth's 4.5-billion-year age."]}, {"n": 93, "sym": "Np", "en": "Neptunium", "zh": "镎", "py": "ná", "pyPlain": "na", "mass": "(237)", "period": 9, "group": 7, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "1st transuranium · named for Neptune", "facts": ["First synthetic transuranium element — created at UC Berkeley in 1940!", "Named after planet Neptune (next planet past Uranus → next element past Uranium).", "Used to breed Pu-238 for deep-space spacecraft batteries."]}, {"n": 94, "sym": "Pu", "en": "Plutonium", "zh": "钚", "py": "bù", "pyPlain": "bu", "mass": "(244)", "period": 9, "group": 8, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "NASA Mars rovers & Voyager power", "facts": ["Pu-238 radioisotope batteries power NASA's Perseverance rover and Voyager 1 & 2 probes!", "Follows the planetary sequence: Uranium → Neptunium → Plutonium (Pluto).", "Discovered at UC Berkeley in 1940; also a fissile nuclear fuel."]}, {"n": 95, "sym": "Am", "en": "Americium", "zh": "镅", "py": "méi", "pyPlain": "mei", "mass": "(243)", "period": 9, "group": 9, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Inside household smoke detectors!", "facts": ["A microscopic, safely sealed speck of Am-241 sits inside almost every ionization smoke detector!", "Named after the Americas (directly below Europium on the periodic table!).", "Synthesized during the Manhattan Project in 1944."]}, {"n": 96, "sym": "Cm", "en": "Curium", "zh": "锔", "py": "jú", "pyPlain": "ju", "mass": "(247)", "period": 9, "group": 10, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Mars rover rock analyzer (Curies)", "facts": ["Named after Marie & Pierre Curie (directly below Gadolinium, named for Johan Gadolin).", "NASA Mars rovers use Cm-244 X-ray spectrometers to analyze Martian soil chemistry!", "Pronunciation note: 锔 as Curium is read jú (2nd tone)."]}, {"n": 97, "sym": "Bk", "en": "Berkelium", "zh": "锫", "py": "péi", "pyPlain": "pei", "mass": "(247)", "period": 9, "group": 11, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Discovered at UC Berkeley, CA!", "facts": ["Synthesized in 1949 at Lawrence Berkeley Lab in California — named after Berkeley, CA!", "Sits directly below Terbium (named after Ytterby) — city-below-city symmetry!", "Used as a target material to synthesize superheavy element Tennessine (117)."]}, {"n": 98, "sym": "Cf", "en": "Californium", "zh": "锎", "py": "kāi", "pyPlain": "kai", "mass": "(251)", "period": 9, "group": 12, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Named for California · neutron beam", "facts": ["Discovered in 1950 at UC Berkeley and named after California & the University of California!", "Just 1 microgram of Cf-252 emits 170 million neutrons/minute — starts nuclear reactors & scans coal/ores.", "One of the most expensive substances ever produced (~$27 million per gram)."]}, {"n": 99, "sym": "Es", "en": "Einsteinium", "zh": "锿", "py": "āi", "pyPlain": "ai", "mass": "(252)", "period": 9, "group": 13, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Named for Albert Einstein (E = mc²)", "facts": ["Named in honor of physicist Albert Einstein; first discovered in 1952 H-bomb test debris.", "Glows bright blue in the dark from intense self-radiation.", "Produced only in tiny microgram quantities for cutting-edge nuclear research."]}, {"n": 100, "sym": "Fm", "en": "Fermium", "zh": "镄", "py": "fèi", "pyPlain": "fei", "mass": "(257)", "period": 9, "group": 14, "cat": "actinide", "state": "Solid", "radical": "钅 (metal)", "latin": null, "hook": "Element #100 · named for Enrico Fermi", "facts": ["Element #100 — named after Enrico Fermi, creator of the first nuclear reactor!", "Heaviest element that can be formed by neutron bombardment of lighter elements.", "Discovered alongside Einsteinium in 1952; never produced in visible bulk amounts."]}];
+    const ELEMENT_SVGS = {"1": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Rocket launching with hydrogen fuel\"> <circle cx=\"11\" cy=\"11\" r=\"1.5\" fill=\"#94a3b8\"/><circle cx=\"53\" cy=\"13\" r=\"1.5\" fill=\"#94a3b8\"/> <path d=\"M27 33 L32 45 L37 33 Z\" fill=\"#f97316\"/><path d=\"M29.5 33 L32 41 L34.5 33 Z\" fill=\"#fde047\"/> <path d=\"M25 27 L19 34 L25 32 Z\" fill=\"#ef4444\" stroke=\"#18202c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/> <path d=\"M39 27 L45 34 L39 32 Z\" fill=\"#ef4444\" stroke=\"#18202c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/> <path d=\"M32 5 C26 11 25 20 25 32 L39 32 C39 20 38 11 32 5 Z\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <path d=\"M32 5 C29.5 8 28 11 27.2 14 L36.8 14 C36 11 34.5 8 32 5 Z\" fill=\"#ef4444\"/> <circle cx=\"32\" cy=\"21\" r=\"4\" fill=\"#38bdf8\" stroke=\"#18202c\" stroke-width=\"1.4\"/><circle cx=\"30.8\" cy=\"19.8\" r=\"1.1\" fill=\"#fff\"/> </svg>", "2": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Floating helium balloons\"> <path d=\"M23 29 Q21 37 25 44\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/> <path d=\"M41 26 Q44 35 39 44\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/> <ellipse cx=\"23\" cy=\"18\" rx=\"9.5\" ry=\"11.5\" fill=\"#fb7185\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M19 12 Q20 9 23 9.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.8\"/> <ellipse cx=\"41\" cy=\"15\" rx=\"9.5\" ry=\"11.5\" fill=\"#60a5fa\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M37 9 Q38 6 41 6.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.8\"/> </svg>", "3": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Lithium rechargeable battery\"> <rect x=\"9\" y=\"13\" width=\"42\" height=\"22\" rx=\"4\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <rect x=\"51\" y=\"19\" width=\"4.5\" height=\"10\" rx=\"1.5\" fill=\"#18202c\"/> <rect x=\"13\" y=\"17\" width=\"8\" height=\"14\" rx=\"1.5\" fill=\"#22c55e\"/><rect x=\"23\" y=\"17\" width=\"8\" height=\"14\" rx=\"1.5\" fill=\"#22c55e\"/> <rect x=\"33\" y=\"17\" width=\"8\" height=\"14\" rx=\"1.5\" fill=\"#4ade80\"/> <polygon points=\"32,12 24,25 30,25 27,36 39,22 32.5,22\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/> </svg>", "4": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Emerald gemstone with beryllium\"> <polygon points=\"20,8 44,8 52,20 32,42 12,20\" fill=\"#10b981\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <polygon points=\"24,13 40,13 44,20 32,34 20,20\" fill=\"#34d399\"/> <polygon points=\"20,8 24,13 20,20 12,20\" fill=\"#6ee7b7\"/><polygon points=\"32,34 44,20 52,20 32,42\" fill=\"#047857\"/> <path d=\"M51 7 L52.5 11 L56.5 12.5 L52.5 14 L51 18 L49.5 14 L45.5 12.5 L49.5 11 Z\" fill=\"#facc15\"/> </svg>", "5": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Heat-resistant Pyrex boron lab flask\"> <path d=\"M26 39 Q32 31 38 39 Q35 45 32 45 Q29 45 26 39 Z\" fill=\"#3b82f6\"/> <path d=\"M27 7 L27 16 L17 34 Q16 37 19 37 L45 37 Q48 37 47 34 L37 16 L37 7 Z\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <path d=\"M21.5 26 L42.5 26 L45.5 34.5 Q46 35.5 44.5 35.5 L19.5 35.5 Q18 35.5 18.5 34.5 Z\" fill=\"#fbbf24\" opacity=\"0.88\"/> <rect x=\"25\" y=\"5\" width=\"14\" height=\"3\" rx=\"1.2\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.4\"/> </svg>", "6": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Sparkling carbon diamond\"> <polygon points=\"18,12 46,12 54,22 32,43 10,22\" fill=\"#bae6fd\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <polygon points=\"18,12 26,22 10,22\" fill=\"#e0f2fe\"/><polygon points=\"38,22 54,22 46,12\" fill=\"#7dd3fc\"/> <polygon points=\"26,22 38,22 32,43\" fill=\"#38bdf8\"/> <line x1=\"10\" y1=\"22\" x2=\"54\" y2=\"22\" stroke=\"#18202c\" stroke-width=\"1.1\"/> <path d=\"M13 6 L14.2 9 L17 10 L14.2 11 L13 14 L11.8 11 L9 10 L11.8 9 Z\" fill=\"#facc15\"/> </svg>", "7": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"78 percent nitrogen air cloud and sprout\"> <path d=\"M16 28 C11 28 9 23 12 19 C13 13 20 10 26 13 C30 8 40 9 43 15 C49 15 52 22 48 27 C46 28 44 28 42 28 Z\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <text x=\"30\" y=\"23.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"800\" fill=\"#0369a1\">78%</text> <line x1=\"32\" y1=\"43\" x2=\"32\" y2=\"30\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\"/> <path d=\"M32 36 C25 36 22 31 24 29 C28 29 31 32 32 36 Z\" fill=\"#22c55e\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <path d=\"M32 34 C39 34 42 29 40 27 C36 27 33 30 32 34 Z\" fill=\"#4ade80\" stroke=\"#18202c\" stroke-width=\"1.2\"/> </svg>", "8": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Human lungs breathing oxygen\"> <path d=\"M32 7 L32 23 M32 19 L24 23 M32 19 L40 23\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/> <path d=\"M28 16 C20 16 14 25 14 34 C14 39 18 41 23 39 C27 37 28 33 28 28 Z\" fill=\"#fda4af\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M36 16 C44 16 50 25 50 34 C50 39 46 41 41 39 C37 37 36 33 36 28 Z\" fill=\"#fb7185\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <circle cx=\"19\" cy=\"11\" r=\"3\" fill=\"#38bdf8\" stroke=\"#18202c\" stroke-width=\"1.1\"/><circle cx=\"46\" cy=\"10\" r=\"2.3\" fill=\"#7dd3fc\" stroke=\"#18202c\" stroke-width=\"1.1\"/> </svg>", "9": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Fluoride protected sparkling tooth\"> <path d=\"M22 10 C15 10 13 17 15 24 C17 31 19 41 24 41 C27 41 28 33 32 33 C36 33 37 41 40 41 C45 41 47 31 49 24 C51 17 49 10 42 10 C37 10 35 13 32 13 C29 13 27 10 22 10 Z\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <path d=\"M20 15 Q23 13 26 15\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-linecap=\"round\"/> <path d=\"M51 9 L52.6 13.4 L57 15 L52.6 16.6 L51 21 L49.4 16.6 L45 15 L49.4 13.4 Z\" fill=\"#06b6d4\"/> </svg>", "10": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Glowing red-orange neon sign\"> <rect x=\"8\" y=\"10\" width=\"48\" height=\"28\" rx=\"6\" fill=\"#1e1b4b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"11.5\" y=\"13.5\" width=\"41\" height=\"21\" rx=\"4\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"3.2\" opacity=\"0.45\"/> <rect x=\"11.5\" y=\"13.5\" width=\"41\" height=\"21\" rx=\"4\" fill=\"none\" stroke=\"#ff5722\" stroke-width=\"1.5\"/> <text x=\"32\" y=\"28.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13.5\" font-weight=\"900\" fill=\"#ffedd5\" stroke=\"#f97316\" stroke-width=\"0.6\">NEON</text> </svg>", "11": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Sodium table salt shaker\"> <path d=\"M22 17 L42 17 L45 38 Q45 41 42 41 L22 41 Q19 41 19 38 Z\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M21 26 L43 26 L44.3 38 Q44.3 39.8 42 39.8 L22 39.8 Q19.7 39.8 19.7 38 Z\" fill=\"#e2e8f0\"/> <path d=\"M23 17 C23 10 27 8 32 8 C37 8 41 10 41 17 Z\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"49\" y=\"13\" width=\"3.5\" height=\"3.5\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1\"/><rect x=\"11\" y=\"15\" width=\"3\" height=\"3\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1\"/> </svg>", "12": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Bright white magnesium firework burst\"> <rect x=\"9\" y=\"6\" width=\"46\" height=\"36\" rx=\"7\" fill=\"#1e293b\"/> <g stroke=\"#fde047\" stroke-width=\"1.8\" stroke-linecap=\"round\"> <line x1=\"32\" y1=\"9\" x2=\"32\" y2=\"17\"/><line x1=\"32\" y1=\"31\" x2=\"32\" y2=\"39\"/> <line x1=\"17\" y1=\"24\" x2=\"25\" y2=\"24\"/><line x1=\"39\" y1=\"24\" x2=\"47\" y2=\"24\"/> <line x1=\"21\" y1=\"13\" x2=\"27\" y2=\"19\"/><line x1=\"37\" y1=\"29\" x2=\"43\" y2=\"35\"/> <line x1=\"43\" y1=\"13\" x2=\"37\" y2=\"19\"/><line x1=\"27\" y1=\"29\" x2=\"21\" y2=\"35\"/> </g> <circle cx=\"32\" cy=\"24\" r=\"6.5\" fill=\"#fef08a\"/><circle cx=\"32\" cy=\"24\" r=\"3.5\" fill=\"#fff\"/> </svg>", "13": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Silver aluminum soda can\"> <path d=\"M21 12 L24 8 L40 8 L43 12 L43 38 L40 42 L24 42 L21 38 Z\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"21.5\" y=\"16\" width=\"21\" height=\"17\" fill=\"#3b82f6\"/> <rect x=\"25\" y=\"12\" width=\"4\" height=\"29\" fill=\"#fff\" opacity=\"0.35\"/> <ellipse cx=\"32\" cy=\"8.5\" rx=\"8\" ry=\"2.2\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.3\"/> </svg>", "14": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Silicon computer microchip\"> <g stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\"> <line x1=\"23\" y1=\"6\" x2=\"23\" y2=\"12\"/><line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"12\"/><line x1=\"41\" y1=\"6\" x2=\"41\" y2=\"12\"/> <line x1=\"23\" y1=\"36\" x2=\"23\" y2=\"42\"/><line x1=\"32\" y1=\"36\" x2=\"32\" y2=\"42\"/><line x1=\"41\" y1=\"36\" x2=\"41\" y2=\"42\"/> <line x1=\"12\" y1=\"17\" x2=\"18\" y2=\"17\"/><line x1=\"12\" y1=\"24\" x2=\"18\" y2=\"24\"/><line x1=\"12\" y1=\"31\" x2=\"18\" y2=\"31\"/> <line x1=\"46\" y1=\"17\" x2=\"52\" y2=\"17\"/><line x1=\"46\" y1=\"24\" x2=\"52\" y2=\"24\"/><line x1=\"46\" y1=\"31\" x2=\"52\" y2=\"31\"/> </g> <rect x=\"18\" y=\"12\" width=\"28\" height=\"24\" rx=\"3\" fill=\"#1e293b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"23\" y=\"17\" width=\"18\" height=\"14\" rx=\"1.5\" fill=\"#334155\" stroke=\"#fbbf24\" stroke-width=\"1.2\"/> <circle cx=\"32\" cy=\"24\" r=\"3\" fill=\"#fbbf24\"/> </svg>", "15": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Lit phosphorus matchstick\"> <line x1=\"16\" y1=\"40\" x2=\"36\" y2=\"20\" stroke=\"#d97706\" stroke-width=\"4.2\" stroke-linecap=\"round\"/> <path d=\"M40 6 C46 11 49 18 45 24 C42 28 36 27 35 23 C33 17 37 11 40 6 Z\" fill=\"#f97316\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <path d=\"M40.5 12 C43.5 15.5 44.5 19.5 42.5 22.5 C40.8 24.5 38 23.8 37.5 21.5 Z\" fill=\"#fde047\"/> <ellipse cx=\"37\" cy=\"20\" rx=\"4.5\" ry=\"3.2\" transform=\"rotate(-45 37 20)\" fill=\"#dc2626\" stroke=\"#18202c\" stroke-width=\"1.3\"/> </svg>", "16": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Volcano with bright yellow sulfur crystals\"> <circle cx=\"31\" cy=\"10\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"36\" cy=\"8\" r=\"3.2\" fill=\"#e2e8f0\"/> <polygon points=\"10,41 25,18 39,18 54,41\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <polygon points=\"25,18 39,18 42,24 35,21 31,26 26,22 22,25\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <polygon points=\"17,41 21,33 25,41\" fill=\"#fde047\" stroke=\"#18202c\" stroke-width=\"1.1\"/> <polygon points=\"40,41 44,34 48,41\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.1\"/> </svg>", "17": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Sanitized swimming pool water with chlorine\"> <rect x=\"8\" y=\"17\" width=\"48\" height=\"24\" rx=\"5\" fill=\"#22d3ee\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M13 25 Q19 22 25 25 T37 25 T49 25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/> <path d=\"M15 33 Q21 30 27 33 T39 33 T51 33\" fill=\"none\" stroke=\"#cffafe\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> <path d=\"M22 20 L22 10 Q22 7 25 7 Q28 7 28 10 L28 17\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\"/> <path d=\"M36 20 L36 10 Q36 7 39 7 Q42 7 42 10 L42 17\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\"/> <line x1=\"22\" y1=\"14\" x2=\"36\" y2=\"14\" stroke=\"#64748b\" stroke-width=\"2\"/> </svg>", "18": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Argon-filled incandescent light bulb\"> <path d=\"M22 23 C20 15 24 8 32 8 C40 8 44 15 42 23 C41 26 38 28 38 32 L26 32 C26 28 23 26 22 23 Z\" fill=\"#ddd6fe\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M29 31 L29 22 L32 24.5 L35 22 L35 31\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"1.5\" stroke-linecap=\"round\"/> <rect x=\"26\" y=\"32\" width=\"12\" height=\"6\" rx=\"1.5\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M28 38 L36 38 L34.5 41.5 L29.5 41.5 Z\" fill=\"#475569\"/> </svg>", "19": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Yellow potassium-rich banana\"> <path d=\"M16 33 C28 36 42 27 46 11 L50 13 C48 31 33 43 14 38 C12 37 13 33 16 33 Z\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M19 35 C30 36 41 28 45 15\" fill=\"none\" stroke=\"#fef08a\" stroke-width=\"2\" stroke-linecap=\"round\"/> <rect x=\"46\" y=\"8\" width=\"4.5\" height=\"5\" rx=\"1\" transform=\"rotate(14 48 10)\" fill=\"#78350f\" stroke=\"#18202c\" stroke-width=\"1.2\"/> </svg>", "20": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Strong calcium bone and milk drop\"> <path d=\"M19 20 C15 17 11 20 13 24 C11 28 15 31 19 28 L45 28 C49 31 53 28 51 24 C53 20 49 17 45 20 Z\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <path d=\"M32 7 C29 11 27 13 27 15.5 C27 18.2 29.2 20 32 20 C34.8 20 37 18.2 37 15.5 C37 13 35 11 32 7 Z\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.3\"/> </svg>", "21": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Scandium alloy racing bicycle\"> <circle cx=\"17\" cy=\"33\" r=\"8.5\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"2\"/> <circle cx=\"47\" cy=\"33\" r=\"8.5\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"2\"/> <polyline points=\"17,33 27,20 41,20 31,33 17,33\" fill=\"none\" stroke=\"#ec4899\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/> <line x1=\"47\" y1=\"33\" x2=\"39\" y2=\"14\" stroke=\"#ec4899\" stroke-width=\"2.2\" stroke-linecap=\"round\"/> <path d=\"M39 14 L46 14 Q48 16 45 18\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> <line x1=\"23\" y1=\"18\" x2=\"30\" y2=\"18\" stroke=\"#18202c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/> </svg>", "22": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Supersonic titanium aerospace jet\"> <path d=\"M55 24 L42 19 L28 8 L23 8 L29 19 L15 20 L10 14 L7 14 L10 24 L7 34 L10 34 L15 28 L29 29 L23 40 L28 40 L42 29 Z\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <path d=\"M41 21 L49 24 L41 27 Z\" fill=\"#38bdf8\"/> </svg>", "23": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Vanadium steel wrench\"> <path d=\"M19 36 L38 17 C36 12 40 7 45 8 L42 12 L46 16 L50 13 C51 18 46 22 41 20 L22 39 C19 42 15 41 14 38 C13 35 16 33 19 36 Z\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <circle cx=\"17.5\" cy=\"37.5\" r=\"1.6\" fill=\"#f8fafc\"/> </svg>", "24": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Shiny chrome wheel rim\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <circle cx=\"32\" cy=\"24\" r=\"11.5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.4\"/> <g stroke=\"#94a3b8\" stroke-width=\"2.4\" stroke-linecap=\"round\"> <line x1=\"32\" y1=\"13\" x2=\"32\" y2=\"35\"/><line x1=\"22.5\" y1=\"18.5\" x2=\"41.5\" y2=\"29.5\"/><line x1=\"41.5\" y1=\"18.5\" x2=\"22.5\" y2=\"29.5\"/> </g> <circle cx=\"32\" cy=\"24\" r=\"4\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M51 8 L52.5 12 L56.5 13.5 L52.5 15 L51 19 L49.5 15 L45.5 13.5 L49.5 12 Z\" fill=\"#facc15\"/> </svg>", "25": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Tough manganese steel railway tracks\"> <g stroke=\"#78350f\" stroke-width=\"3.2\" stroke-linecap=\"round\"> <line x1=\"11\" y1=\"39\" x2=\"53\" y2=\"39\"/><line x1=\"16\" y1=\"31\" x2=\"48\" y2=\"31\"/> <line x1=\"20\" y1=\"24\" x2=\"44\" y2=\"24\"/><line x1=\"23\" y1=\"18\" x2=\"41\" y2=\"18\"/><line x1=\"26\" y1=\"13\" x2=\"38\" y2=\"13\"/> </g> <line x1=\"17\" y1=\"42\" x2=\"28\" y2=\"8\" stroke=\"#475569\" stroke-width=\"3.4\" stroke-linecap=\"round\"/> <line x1=\"47\" y1=\"42\" x2=\"36\" y2=\"8\" stroke=\"#475569\" stroke-width=\"3.4\" stroke-linecap=\"round\"/> <line x1=\"17\" y1=\"42\" x2=\"28\" y2=\"8\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/><line x1=\"47\" y1=\"42\" x2=\"36\" y2=\"8\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/> </svg>", "26": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Red iron horseshoe magnet\"> <path d=\"M19 36 L19 20 C19 11 25 8 32 8 C39 8 45 11 45 20 L45 36 L37 36 L37 20 C37 16 35 15 32 15 C29 15 27 16 27 20 L27 36 Z\" fill=\"#ef4444\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"19\" y=\"30\" width=\"8\" height=\"7\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <rect x=\"37\" y=\"30\" width=\"8\" height=\"7\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M23 41 Q32 45 41 41\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/> </svg>", "27": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Deep cobalt-blue ceramic vase\"> <path d=\"M26 9 L38 9 L36 16 C43 20 45 29 41 38 L39 41 L25 41 L23 38 C19 29 21 20 28 16 Z\" fill=\"#1d4ed8\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <ellipse cx=\"32\" cy=\"9\" rx=\"6.5\" ry=\"2.2\" fill=\"#3b82f6\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M26 21 Q24 27 27 34\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2.2\" stroke-linecap=\"round\"/> </svg>", "28": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Silver nickel coin\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <circle cx=\"32\" cy=\"24\" r=\"12.5\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 1.5\"/> <text x=\"32\" y=\"29\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#334155\">5¢</text> </svg>", "29": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Coiled orange copper electrical wire\"> <rect x=\"8\" y=\"20\" width=\"16\" height=\"8\" rx=\"2\" fill=\"#334155\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M24 24 C29 24 28 12 34 12 C40 12 39 36 45 36 C50 36 50 24 55 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4.2\" stroke-linecap=\"round\"/> <path d=\"M24 24 C29 24 28 12 34 12 C40 12 39 36 45 36 C50 36 50 24 55 24\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> <polygon points=\"54,13 51,19 54,19 52,24 58,17.5 54.5,17.5\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"0.9\"/> </svg>", "30": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Galvanized zinc anti-rust shield\"> <path d=\"M32 9 L47 14 L47 25 C47 34 40 39 32 42 C24 39 17 34 17 25 L17 14 Z\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <path d=\"M32 13 L43 16.8 L43 25 C43 31.5 38 35.5 32 38 Z\" fill=\"#cbd5e1\"/> <path d=\"M26 25 L30.5 29.5 L39 20.5\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <path d=\"M12 10 C10 13 9 14.5 12 16 C15 14.5 14 13 12 10 Z\" fill=\"#f97316\"/> <path d=\"M53 10 C51 13 50 14.5 53 16 C56 14.5 55 13 53 10 Z\" fill=\"#38bdf8\"/> </svg>", "31": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Silver gallium droplet melting on a warm hand\"> <path d=\"M10 34 Q18 28 31 30 L48 29 Q53 29 52 33 Q51 37 44 38 L22 40 Q13 40 10 34 Z\" fill=\"#fed7aa\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M24 29 C23 21 29 14 33 10 C37 14 43 21 42 29 C40 32 26 32 24 29 Z\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M29 22 Q31 18 33 16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/> <text x=\"52\" y=\"15\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8\" font-weight=\"800\" fill=\"#ea580c\">30°C</text> </svg>", "32": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Germanium infrared night-vision camera lens\"> <rect x=\"11\" y=\"14\" width=\"42\" height=\"24\" rx=\"5\" fill=\"#334155\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"21\" y=\"9\" width=\"16\" height=\"6\" rx=\"2\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"32\" cy=\"26\" r=\"9.5\" fill=\"#0f172a\" stroke=\"#94a3b8\" stroke-width=\"2\"/> <circle cx=\"32\" cy=\"26\" r=\"5.5\" fill=\"#ef4444\" opacity=\"0.85\"/> <circle cx=\"29.5\" cy=\"23.5\" r=\"2\" fill=\"#fca5a5\"/> <circle cx=\"46\" cy=\"20\" r=\"2\" fill=\"#22c55e\"/> </svg>", "33": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Arsenic historic poison bottle\"> <rect x=\"26\" y=\"7\" width=\"12\" height=\"5\" rx=\"1.5\" fill=\"#78350f\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M27 12 L27 17 L18 24 L18 39 Q18 42 21 42 L43 42 Q46 42 46 39 L46 24 L37 17 L37 12 Z\" fill=\"#a855f7\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"22\" y=\"24\" width=\"20\" height=\"14\" rx=\"2\" fill=\"#fef9c3\" stroke=\"#18202c\" stroke-width=\"1.1\"/> <circle cx=\"32\" cy=\"29.5\" r=\"3.2\" fill=\"#18202c\"/> <line x1=\"27\" y1=\"35.5\" x2=\"37\" y2=\"33\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/> <line x1=\"27\" y1=\"33\" x2=\"37\" y2=\"35.5\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/> </svg>", "34": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Selenium photoconductive light sensor\"> <circle cx=\"17\" cy=\"14\" r=\"6\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M24 18 L34 25\" stroke=\"#f59e0b\" stroke-width=\"2\" stroke-linecap=\"round\"/> <polygon points=\"34,25 32,21 29.5,24.5\" fill=\"#f59e0b\"/> <rect x=\"30\" y=\"24\" width=\"24\" height=\"16\" rx=\"3\" fill=\"#1e293b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M34 32 L38 28 L42 36 L46 28 L50 32\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> </svg>", "35": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Red-brown fuming liquid bromine flask\"> <path d=\"M29 9 Q26 5 30 4 Q35 3 34 8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.7\"/> <path d=\"M36 10 Q40 6 37 4\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.6\"/> <path d=\"M27 11 L27 18 L18 35 Q17 40 22 40 L42 40 Q47 40 46 35 L37 18 L37 11 Z\" fill=\"#ffedd5\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M21 29 L43 29 L45.3 36 Q46 39 42 39 L22 39 Q18 39 18.7 36 Z\" fill=\"#9a3412\"/> <rect x=\"25\" y=\"9\" width=\"14\" height=\"3\" rx=\"1\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.3\"/> </svg>", "36": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Krypton high-speed camera flash\"> <rect x=\"10\" y=\"19\" width=\"38\" height=\"22\" rx=\"4\" fill=\"#334155\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"29\" cy=\"30\" r=\"7.5\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <circle cx=\"29\" cy=\"30\" r=\"4\" fill=\"#0f172a\"/> <rect x=\"33\" y=\"12\" width=\"13\" height=\"7\" rx=\"2\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <path d=\"M48 6 L50 12 L56 14 L50 16 L48 22 L46 16 L40 14 L46 12 Z\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"0.9\"/> </svg>", "37": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Rubidium GPS atomic clock satellite\"> <rect x=\"8\" y=\"17\" width=\"14\" height=\"14\" rx=\"1.5\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <rect x=\"42\" y=\"17\" width=\"14\" height=\"14\" rx=\"1.5\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <line x1=\"22\" y1=\"24\" x2=\"26\" y2=\"24\" stroke=\"#18202c\" stroke-width=\"2\"/> <line x1=\"38\" y1=\"24\" x2=\"42\" y2=\"24\" stroke=\"#18202c\" stroke-width=\"2\"/> <rect x=\"26\" y=\"15\" width=\"12\" height=\"18\" rx=\"2.5\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <circle cx=\"32\" cy=\"24\" r=\"3.5\" fill=\"#dc2626\"/> <path d=\"M27 37 Q32 42 37 37\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> </svg>", "38": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Crimson red strontium fireworks burst\"> <rect x=\"9\" y=\"6\" width=\"46\" height=\"36\" rx=\"7\" fill=\"#1e1b4b\"/> <g stroke=\"#ef4444\" stroke-width=\"2\" stroke-linecap=\"round\"> <line x1=\"32\" y1=\"9\" x2=\"32\" y2=\"17\"/><line x1=\"32\" y1=\"31\" x2=\"32\" y2=\"39\"/> <line x1=\"17\" y1=\"24\" x2=\"25\" y2=\"24\"/><line x1=\"39\" y1=\"24\" x2=\"47\" y2=\"24\"/> <line x1=\"21\" y1=\"13\" x2=\"27\" y2=\"19\"/><line x1=\"37\" y1=\"29\" x2=\"43\" y2=\"35\"/> <line x1=\"43\" y1=\"13\" x2=\"37\" y2=\"19\"/><line x1=\"27\" y1=\"29\" x2=\"21\" y2=\"35\"/> </g> <circle cx=\"32\" cy=\"24\" r=\"5\" fill=\"#fca5a5\"/><circle cx=\"32\" cy=\"24\" r=\"2.2\" fill=\"#fff\"/> </svg>", "39": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Yttrium YAG laser crystal beam\"> <rect x=\"9\" y=\"17\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <polygon points=\"27,19 36,16 36,32 27,29\" fill=\"#f43f5e\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <line x1=\"36\" y1=\"24\" x2=\"55\" y2=\"24\" stroke=\"#ef4444\" stroke-width=\"3.2\" stroke-linecap=\"round\"/> <line x1=\"36\" y1=\"24\" x2=\"55\" y2=\"24\" stroke=\"#fecdd3\" stroke-width=\"1.2\"/> <path d=\"M53 17 L55 22 L60 24 L55 26 L53 31 L51 26 L46 24 L51 22 Z\" fill=\"#facc15\"/> </svg>", "40": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Sparkling cubic zirconia ring\"> <circle cx=\"32\" cy=\"30\" r=\"11\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"3.6\"/> <circle cx=\"32\" cy=\"30\" r=\"11\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <polygon points=\"24,14 40,14 43,19 32,25 21,19\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <polygon points=\"28,14 36,14 32,25\" fill=\"#7dd3fc\"/> <path d=\"M47 7 L48.5 11 L52 12 L48.5 13 L47 17 L45.5 13 L42 12 L45.5 11 Z\" fill=\"#facc15\"/> </svg>", "41": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Niobium superconducting MRI scanner\"> <rect x=\"13\" y=\"8\" width=\"38\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"32\" cy=\"24\" r=\"11\" fill=\"#3b82f6\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"32\" cy=\"24\" r=\"6.5\" fill=\"#1e293b\"/> <rect x=\"24\" y=\"29\" width=\"16\" height=\"5\" rx=\"1.5\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.2\"/> </svg>", "42": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Molybdenum heavy industrial drill bit\"> <rect x=\"26\" y=\"6\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M27 16 L37 16 L36 36 L32 43 L28 36 Z\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <path d=\"M27 20 L37 24 M27 26 L36.5 30 M28 32 L35.5 35.5\" stroke=\"#18202c\" stroke-width=\"2\" stroke-linecap=\"round\"/> </svg>", "43": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Technetium hospital nuclear heart scan\"> <rect x=\"9\" y=\"8\" width=\"46\" height=\"32\" rx=\"5\" fill=\"#0f172a\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M32 34 C22 27 19 21 22 16 C25 13 29 14 32 18 C35 14 39 13 42 16 C45 21 42 27 32 34 Z\" fill=\"#22c55e\" opacity=\"0.85\" stroke=\"#86efac\" stroke-width=\"1.2\"/> <polyline points=\"14,25 22,25 26,18 30,30 34,21 38,25 50,25\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> </svg>", "44": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Ruthenium hard drive platter and fountain pen nib\"> <rect x=\"11\" y=\"7\" width=\"42\" height=\"34\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"32\" cy=\"24\" r=\"12.5\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"32\" cy=\"24\" r=\"4.5\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <path d=\"M16 36 L30 27\" stroke=\"#3b82f6\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg>", "45": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Rhodium catalytic converter cleaning exhaust\"> <line x1=\"7\" y1=\"24\" x2=\"18\" y2=\"24\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/> <line x1=\"46\" y1=\"24\" x2=\"56\" y2=\"24\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/> <rect x=\"17\" y=\"15\" width=\"30\" height=\"18\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <g stroke=\"#94a3b8\" stroke-width=\"1.4\"><line x1=\"23\" y1=\"18\" x2=\"23\" y2=\"30\"/><line x1=\"29\" y1=\"18\" x2=\"29\" y2=\"30\"/><line x1=\"35\" y1=\"18\" x2=\"35\" y2=\"30\"/><line x1=\"41\" y1=\"18\" x2=\"41\" y2=\"30\"/></g> <circle cx=\"56\" cy=\"14\" r=\"3\" fill=\"#86efac\"/><circle cx=\"51\" cy=\"10\" r=\"2\" fill=\"#bbf7d0\"/> </svg>", "46": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Palladium metallic sponge absorbing hydrogen gas\"> <rect x=\"14\" y=\"15\" width=\"36\" height=\"24\" rx=\"5\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"23\" cy=\"23\" r=\"3\" fill=\"#38bdf8\"/><circle cx=\"33\" cy=\"29\" r=\"3.4\" fill=\"#38bdf8\"/> <circle cx=\"42\" cy=\"22\" r=\"2.6\" fill=\"#7dd3fc\"/><circle cx=\"24\" cy=\"33\" r=\"2.2\" fill=\"#7dd3fc\"/> <circle cx=\"41\" cy=\"33\" r=\"2.5\" fill=\"#38bdf8\"/> <text x=\"32\" y=\"12\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8.5\" font-weight=\"800\" fill=\"#0284c7\">900× H₂</text> </svg>", "47": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Gleaming silver medal\"> <polygon points=\"22,6 29,6 32,16 25,16\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <polygon points=\"42,6 35,6 32,16 39,16\" fill=\"#3b82f6\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <circle cx=\"32\" cy=\"29\" r=\"13.5\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <circle cx=\"32\" cy=\"29\" r=\"10\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/> <polygon points=\"32,21 34.4,26 39.8,26.6 35.8,30.2 36.9,35.5 32,32.7 27.1,35.5 28.2,30.2 24.2,26.6 29.6,26\" fill=\"#94a3b8\"/> </svg>", "48": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Bright cadmium yellow artist paint tube\"> <rect x=\"9\" y=\"19\" width=\"6\" height=\"10\" rx=\"1.5\" fill=\"#1e293b\"/> <path d=\"M15 17 L45 14 L49 18 L49 30 L45 34 L15 31 Z\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <rect x=\"21\" y=\"19.5\" width=\"18\" height=\"9\" rx=\"1.5\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1\"/> <path d=\"M49 24 C53 20 57 22 57 26 C57 30 52 31 49 27 Z\" fill=\"#ef4444\" stroke=\"#18202c\" stroke-width=\"1.2\"/> </svg>", "49": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Indium transparent touchscreen smartphone\"> <rect x=\"19\" y=\"6\" width=\"26\" height=\"36\" rx=\"4\" fill=\"#1e293b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"22\" y=\"10\" width=\"20\" height=\"26\" rx=\"1.5\" fill=\"#38bdf8\"/> <circle cx=\"32\" cy=\"22\" r=\"5\" fill=\"#fff\" opacity=\"0.45\"/> <circle cx=\"32\" cy=\"22\" r=\"2.2\" fill=\"#fff\"/> <circle cx=\"32\" cy=\"39\" r=\"1.4\" fill=\"#94a3b8\"/> </svg>", "50": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Tin electronics soldering iron\"> <path d=\"M10 38 L22 26 L26 30 L14 42 Z\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M24 28 L43 13 L46 16 L27 31 Z\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <polygon points=\"43,13 51,9 46,16\" fill=\"#f97316\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <ellipse cx=\"50\" cy=\"36\" rx=\"7\" ry=\"4\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"50\" cy=\"24\" r=\"2.6\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.2\"/> </svg>", "51": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Antimony flame-retardant shield stopping fire\"> <path d=\"M32 7 L47 13 L47 25 C47 34 40 39 32 42 C24 39 17 34 17 25 L17 13 Z\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M32 14 C37 19 39 24 37 29 C35 33 29 33 27 29 C25 24 28 19 32 14 Z\" fill=\"#f97316\"/> <line x1=\"22\" y1=\"33\" x2=\"42\" y2=\"15\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg>", "52": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Tellurium thin-film solar panel\"> <polygon points=\"14,13 54,13 48,35 8,35\" fill=\"#1e3a8a\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <g stroke=\"#60a5fa\" stroke-width=\"1.2\"> <line x1=\"24\" y1=\"13\" x2=\"18\" y2=\"35\"/><line x1=\"34\" y1=\"13\" x2=\"28\" y2=\"35\"/><line x1=\"44\" y1=\"13\" x2=\"38\" y2=\"35\"/> <line x1=\"12\" y1=\"20\" x2=\"52\" y2=\"20\"/><line x1=\"10\" y1=\"28\" x2=\"50\" y2=\"28\"/> </g> <circle cx=\"53\" cy=\"8\" r=\"4\" fill=\"#facc15\"/> </svg>", "53": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Iodine violet vapor flask\"> <circle cx=\"30\" cy=\"11\" r=\"5\" fill=\"#c084fc\" opacity=\"0.7\"/><circle cx=\"36\" cy=\"9\" r=\"4\" fill=\"#a855f7\" opacity=\"0.65\"/> <path d=\"M27 13 L27 20 L18 36 Q17 40 22 40 L42 40 Q47 40 46 36 L37 20 L37 13 Z\" fill=\"#f3e8ff\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <polygon points=\"24,38 29,31 35,38\" fill=\"#581c87\"/><polygon points=\"31,38 36,30 41,38\" fill=\"#7e22ce\"/> </svg>", "54": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Xenon bright spacecraft ion thruster\"> <path d=\"M12 15 L28 15 L34 20 L34 28 L28 33 L12 33 Z\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <polygon points=\"34,19 56,12 56,36 34,29\" fill=\"#38bdf8\" opacity=\"0.55\"/> <polygon points=\"34,21.5 54,18 54,30 34,26.5\" fill=\"#bae6fd\"/> <line x1=\"34\" y1=\"24\" x2=\"55\" y2=\"24\" stroke=\"#fff\" stroke-width=\"2\"/> </svg>", "55": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Cesium precision atomic clock\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <circle cx=\"32\" cy=\"24\" r=\"12.5\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"1.2\"/> <line x1=\"32\" y1=\"24\" x2=\"32\" y2=\"14\" stroke=\"#18202c\" stroke-width=\"2\" stroke-linecap=\"round\"/> <line x1=\"32\" y1=\"24\" x2=\"40\" y2=\"24\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> <circle cx=\"32\" cy=\"24\" r=\"2\" fill=\"#18202c\"/> <text x=\"53\" y=\"13\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8.5\" font-weight=\"800\" fill=\"#b45309\">1s</text> </svg>", "56": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Barium medical X-ray scan\"> <rect x=\"12\" y=\"7\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#0f172a\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <g stroke=\"#e0f2fe\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"> <line x1=\"32\" y1=\"12\" x2=\"32\" y2=\"36\"/> <path d=\"M21 16 Q32 19 43 16\"/><path d=\"M20 22 Q32 25 44 22\"/><path d=\"M22 28 Q32 31 42 28\"/> </g> <circle cx=\"47\" cy=\"12\" r=\"3\" fill=\"#22c55e\"/> </svg>", "57": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Lanthanum high-refractive camera telephoto lens\"> <rect x=\"11\" y=\"13\" width=\"32\" height=\"22\" rx=\"3\" fill=\"#334155\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <line x1=\"21\" y1=\"13\" x2=\"21\" y2=\"35\" stroke=\"#64748b\" stroke-width=\"2\"/> <line x1=\"33\" y1=\"13\" x2=\"33\" y2=\"35\" stroke=\"#f59e0b\" stroke-width=\"2\"/> <ellipse cx=\"45\" cy=\"24\" rx=\"7\" ry=\"11\" fill=\"#38bdf8\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <ellipse cx=\"44\" cy=\"21\" rx=\"2.2\" ry=\"4\" fill=\"#fff\" opacity=\"0.65\"/> </svg>", "58": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Cerium ferrocerium sparking flint lighter\"> <rect x=\"18\" y=\"21\" width=\"22\" height=\"20\" rx=\"3\" fill=\"#ef4444\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"20\" y=\"15\" width=\"18\" height=\"6\" rx=\"1\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"36\" cy=\"14\" r=\"3\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <g stroke=\"#facc15\" stroke-width=\"2\" stroke-linecap=\"round\"> <line x1=\"39\" y1=\"11\" x2=\"48\" y2=\"6\"/><line x1=\"41\" y1=\"15\" x2=\"52\" y2=\"14\"/><line x1=\"40\" y1=\"19\" x2=\"49\" y2=\"23\"/> </g> <circle cx=\"51\" cy=\"8\" r=\"1.8\" fill=\"#f97316\"/> </svg>", "59": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Praseodymium green-tinted glassblower safety goggles\"> <rect x=\"9\" y=\"16\" width=\"20\" height=\"16\" rx=\"5\" fill=\"#4ade80\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <rect x=\"35\" y=\"16\" width=\"20\" height=\"16\" rx=\"5\" fill=\"#4ade80\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <path d=\"M29 22 Q32 19 35 22\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"2.2\"/> <line x1=\"13\" y1=\"20\" x2=\"19\" y2=\"20\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.7\"/> <line x1=\"39\" y1=\"20\" x2=\"45\" y2=\"20\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.7\"/> </svg>", "60": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Neodymium super-strong rare-earth cylinder magnet\"> <rect x=\"11\" y=\"16\" width=\"20\" height=\"16\" rx=\"2\" fill=\"#dc2626\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"31\" y=\"16\" width=\"20\" height=\"16\" rx=\"2\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <text x=\"21\" y=\"27.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"800\" fill=\"#fff\">N</text> <text x=\"41\" y=\"27.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"800\" fill=\"#fff\">S</text> <path d=\"M18 12 Q31 4 44 12\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/> <path d=\"M18 36 Q31 44 44 36\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/> </svg>", "61": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Promethium glowing radioactive watch dial\"> <rect x=\"25\" y=\"4\" width=\"14\" height=\"40\" rx=\"3\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"32\" cy=\"24\" r=\"13\" fill=\"#0f172a\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <circle cx=\"32\" cy=\"24\" r=\"9.5\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.4\" stroke-dasharray=\"2 3\"/> <line x1=\"32\" y1=\"24\" x2=\"32\" y2=\"16\" stroke=\"#86efac\" stroke-width=\"2\" stroke-linecap=\"round\"/> <line x1=\"32\" y1=\"24\" x2=\"38\" y2=\"27\" stroke=\"#4ade80\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> </svg>", "62": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Samarium high-heat electric guitar pickup magnet\"> <rect x=\"10\" y=\"15\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#1e293b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <g fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.8\"> <circle cx=\"19\" cy=\"24\" r=\"2.3\"/><circle cx=\"25.5\" cy=\"24\" r=\"2.3\"/><circle cx=\"32\" cy=\"24\" r=\"2.3\"/> <circle cx=\"38.5\" cy=\"24\" r=\"2.3\"/><circle cx=\"45\" cy=\"24\" r=\"2.3\"/> </g> <path d=\"M22 10 Q32 6 42 10\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> <path d=\"M22 38 Q32 42 42 38\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> </svg>", "63": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Europium UV glowing Euro banknote\"> <rect x=\"8\" y=\"12\" width=\"48\" height=\"26\" rx=\"3\" fill=\"#1e1b4b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"12\" y=\"16\" width=\"40\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/> <text x=\"32\" y=\"29\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#f43f5e\">€</text> <circle cx=\"18\" cy=\"25\" r=\"2.2\" fill=\"#38bdf8\"/><circle cx=\"46\" cy=\"25\" r=\"2.2\" fill=\"#facc15\"/> </svg>", "64": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Gadolinium MRI brain scan contrast\"> <rect x=\"11\" y=\"7\" width=\"42\" height=\"34\" rx=\"5\" fill=\"#0f172a\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M32 13 C23 13 18 19 20 27 C21 33 26 36 32 35 C38 36 43 33 44 27 C46 19 41 13 32 13 Z\" fill=\"#38bdf8\" opacity=\"0.4\" stroke=\"#7dd3fc\" stroke-width=\"1.5\"/> <line x1=\"32\" y1=\"14\" x2=\"32\" y2=\"34\" stroke=\"#bae6fd\" stroke-width=\"1.2\"/> <circle cx=\"26\" cy=\"23\" r=\"3\" fill=\"#fde047\"/> </svg>", "65": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Terbium bright emerald green phosphor screen\"> <rect x=\"10\" y=\"9\" width=\"44\" height=\"28\" rx=\"4\" fill=\"#1e293b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"14\" y=\"13\" width=\"36\" height=\"20\" rx=\"2\" fill=\"#10b981\"/> <rect x=\"18\" y=\"16\" width=\"12\" height=\"14\" rx=\"1.5\" fill=\"#6ee7b7\" opacity=\"0.7\"/> <rect x=\"26\" y=\"37\" width=\"12\" height=\"4\" fill=\"#64748b\"/> <line x1=\"20\" y1=\"41\" x2=\"44\" y2=\"41\" stroke=\"#18202c\" stroke-width=\"2\" stroke-linecap=\"round\"/> </svg>", "66": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Dysprosium heat-resistant wind turbine\"> <line x1=\"32\" y1=\"22\" x2=\"32\" y2=\"42\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/> <path d=\"M32 22 L29 7 L34 7 Z\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/> <path d=\"M32 22 L46 28 L44 32 Z\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/> <path d=\"M32 22 L18 28 L20 32 Z\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/> <circle cx=\"32\" cy=\"22\" r=\"3\" fill=\"#0ea5e9\" stroke=\"#18202c\" stroke-width=\"1.3\"/> </svg>", "67": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Holmium strongest magnetic field concentrator\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/> <circle cx=\"32\" cy=\"24\" r=\"11\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.6\"/> <polygon points=\"32,9 36,24 32,20 28,24\" fill=\"#dc2626\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <polygon points=\"32,39 36,24 32,28 28,24\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <circle cx=\"32\" cy=\"24\" r=\"2.5\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1.2\"/> </svg>", "68": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Erbium pink optical fiber internet amplifier\"> <path d=\"M8 28 Q16 14 24 28 T40 28 T56 20\" fill=\"none\" stroke=\"#f472b6\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.45\"/> <path d=\"M8 28 Q16 14 24 28 T40 28 T56 20\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"2.2\" stroke-linecap=\"round\"/> <polygon points=\"50,15 58,19 52,25\" fill=\"#db2777\"/> <circle cx=\"16\" cy=\"21\" r=\"2\" fill=\"#facc15\"/><circle cx=\"32\" cy=\"34\" r=\"2\" fill=\"#facc15\"/> </svg>", "69": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Thulium portable mini X-ray emitter\"> <rect x=\"11\" y=\"13\" width=\"24\" height=\"22\" rx=\"4\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"23\" cy=\"24\" r=\"5\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <polygon points=\"35,19 54,11 54,37 35,29\" fill=\"#38bdf8\" opacity=\"0.45\"/> <line x1=\"37\" y1=\"24\" x2=\"52\" y2=\"24\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/> </svg>", "70": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Ytterbium optical lattice laser clock\"> <rect x=\"12\" y=\"10\" width=\"40\" height=\"28\" rx=\"4\" fill=\"#1e1b4b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <g stroke=\"#38bdf8\" stroke-width=\"1.2\" opacity=\"0.65\"> <line x1=\"16\" y1=\"19\" x2=\"48\" y2=\"19\"/><line x1=\"16\" y1=\"29\" x2=\"48\" y2=\"29\"/> <line x1=\"25\" y1=\"13\" x2=\"25\" y2=\"35\"/><line x1=\"39\" y1=\"13\" x2=\"39\" y2=\"35\"/> </g> <circle cx=\"25\" cy=\"19\" r=\"2.6\" fill=\"#facc15\"/><circle cx=\"39\" cy=\"19\" r=\"2.6\" fill=\"#facc15\"/> <circle cx=\"25\" cy=\"29\" r=\"2.6\" fill=\"#facc15\"/><circle cx=\"39\" cy=\"29\" r=\"2.6\" fill=\"#facc15\"/> </svg>", "71": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Lutetium PET medical scanner detector ring\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <circle cx=\"32\" cy=\"24\" r=\"9.5\" fill=\"#fff\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"32\" cy=\"24\" r=\"2.5\" fill=\"#ef4444\"/> <line x1=\"20\" y1=\"14\" x2=\"44\" y2=\"34\" stroke=\"#f97316\" stroke-width=\"1.8\" stroke-dasharray=\"2.5 2\"/> <circle cx=\"20\" cy=\"14\" r=\"2.3\" fill=\"#22c55e\"/><circle cx=\"44\" cy=\"34\" r=\"2.3\" fill=\"#22c55e\"/> </svg>", "72": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Hafnium nuclear control rods\"> <rect x=\"12\" y=\"20\" width=\"40\" height=\"20\" rx=\"3\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"19\" y=\"8\" width=\"5\" height=\"27\" rx=\"1.5\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <rect x=\"29.5\" y=\"8\" width=\"5\" height=\"27\" rx=\"1.5\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <rect x=\"40\" y=\"8\" width=\"5\" height=\"27\" rx=\"1.5\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <rect x=\"15\" y=\"6\" width=\"34\" height=\"4\" rx=\"1.5\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.3\"/> </svg>", "73": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Tantalum miniature smartphone capacitor\"> <rect x=\"11\" y=\"13\" width=\"42\" height=\"22\" rx=\"4\" fill=\"#f59e0b\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"11\" y=\"13\" width=\"11\" height=\"22\" rx=\"3\" fill=\"#b45309\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <line x1=\"16.5\" y1=\"20\" x2=\"16.5\" y2=\"28\" stroke=\"#fff\" stroke-width=\"2\"/> <line x1=\"13\" y1=\"24\" x2=\"20\" y2=\"24\" stroke=\"#fff\" stroke-width=\"2\"/> <rect x=\"8\" y=\"18\" width=\"3\" height=\"12\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.1\"/> <rect x=\"53\" y=\"18\" width=\"3\" height=\"12\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.1\"/> </svg>", "74": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Tungsten glowing high-heat light filament\"> <path d=\"M21 22 C19 14 24 7 32 7 C40 7 45 14 43 22 C41.5 26 38 28 38 32 L26 32 C26 28 22.5 26 21 22 Z\" fill=\"#fef08a\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <polyline points=\"27,32 27,21 29.5,17 32,21 34.5,17 37,21 37,32\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linejoin=\"round\"/> <rect x=\"26\" y=\"32\" width=\"12\" height=\"6\" rx=\"1.5\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <text x=\"53\" y=\"14\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"7.5\" font-weight=\"800\" fill=\"#dc2626\">3422°</text> </svg>", "75": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Rhenium jet engine turbine fan blades\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"#334155\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <g fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1\"> <polygon points=\"32,24 29,9 35,9\"/><polygon points=\"32,24 29,39 35,39\"/> <polygon points=\"32,24 17,21 17,27\"/><polygon points=\"32,24 47,21 47,27\"/> <polygon points=\"32,24 21,13 25,10\"/><polygon points=\"32,24 43,35 39,38\"/> <polygon points=\"32,24 43,13 39,10\"/><polygon points=\"32,24 21,35 25,38\"/> </g> <circle cx=\"32\" cy=\"24\" r=\"4.5\" fill=\"#f97316\" stroke=\"#18202c\" stroke-width=\"1.4\"/> </svg>", "76": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Osmium heaviest dense weight block\"> <path d=\"M23 13 C23 8 41 8 41 13 L39 17 L25 17 Z\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"3\"/> <polygon points=\"18,17 46,17 51,40 13,40\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/> <text x=\"32\" y=\"33\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"900\" fill=\"#f8fafc\">22.6</text> </svg>", "77": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Iridium meteorite asteroid impact\"> <path d=\"M12 10 L31 24 M17 7 L34 21 M9 16 L27 27\" stroke=\"#f97316\" stroke-width=\"2.4\" stroke-linecap=\"round\"/> <polygon points=\"34,20 45,23 49,31 41,38 31,35 28,26\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <circle cx=\"37\" cy=\"28\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"43\" cy=\"32\" r=\"1.8\" fill=\"#334155\"/> <path d=\"M24 41 Q39 37 54 41\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/> </svg>", "78": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Precious platinum diamond ring\"> <circle cx=\"32\" cy=\"29\" r=\"12\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4.5\"/> <circle cx=\"32\" cy=\"29\" r=\"12\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <polygon points=\"24,11 40,11 44,16 32,23 20,16\" fill=\"#f0f9ff\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <polygon points=\"28,11 36,11 32,23\" fill=\"#bae6fd\"/> </svg>", "79": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Stack of gleaming gold bullion bars\"> <polygon points=\"10,39 15,28 31,28 35,39\" fill=\"#f59e0b\" stroke=\"#18202c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <polygon points=\"29,39 34,28 50,28 54,39\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <polygon points=\"19,28 24,16 40,16 45,28\" fill=\"#fde047\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <path d=\"M51 8 L52.5 11.5 L56 13 L52.5 14.5 L51 18 L49.5 14.5 L46 13 L49.5 11.5 Z\" fill=\"#facc15\"/> </svg>", "80": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Liquid mercury thermometer\"> <rect x=\"27\" y=\"6\" width=\"10\" height=\"27\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"32\" cy=\"35\" r=\"7\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"30\" y=\"15\" width=\"4\" height=\"19\" fill=\"#94a3b8\"/> <circle cx=\"30\" cy=\"33\" r=\"2\" fill=\"#e2e8f0\"/> <g stroke=\"#64748b\" stroke-width=\"1.2\"><line x1=\"39\" y1=\"12\" x2=\"43\" y2=\"12\"/><line x1=\"39\" y1=\"17\" x2=\"43\" y2=\"17\"/><line x1=\"39\" y1=\"22\" x2=\"43\" y2=\"22\"/></g> </svg>", "81": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Thallium bright green spectral line\"> <rect x=\"9\" y=\"10\" width=\"46\" height=\"28\" rx=\"4\" fill=\"#0f172a\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <line x1=\"32\" y1=\"12\" x2=\"32\" y2=\"36\" stroke=\"#4ade80\" stroke-width=\"6\" opacity=\"0.45\"/> <line x1=\"32\" y1=\"12\" x2=\"32\" y2=\"36\" stroke=\"#22c55e\" stroke-width=\"2.6\"/> <line x1=\"20\" y1=\"14\" x2=\"20\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/> <line x1=\"44\" y1=\"14\" x2=\"44\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/> </svg>", "82": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Lead heavy car battery and radiation shield\"> <rect x=\"11\" y=\"15\" width=\"42\" height=\"25\" rx=\"3\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"17\" y=\"10\" width=\"7\" height=\"5\" rx=\"1\" fill=\"#dc2626\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <rect x=\"40\" y=\"10\" width=\"7\" height=\"5\" rx=\"1\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <text x=\"20.5\" y=\"29\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"900\" fill=\"#fca5a5\">+</text> <text x=\"43.5\" y=\"29\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#e2e8f0\">−</text> <polygon points=\"33,19 28,28 32,28 30,36 37,26 33,26\" fill=\"#facc15\"/> </svg>", "83": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Iridescent rainbow bismuth stair-step hopper crystal\"> <rect x=\"12\" y=\"8\" width=\"40\" height=\"32\" rx=\"2\" fill=\"#a855f7\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"17\" y=\"12\" width=\"30\" height=\"24\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <rect x=\"22\" y=\"16\" width=\"20\" height=\"16\" rx=\"1\" fill=\"#22c55e\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <rect x=\"27\" y=\"20\" width=\"10\" height=\"8\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.1\"/> </svg>", "84": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Polonium radioactive trefoil warning\"> <circle cx=\"32\" cy=\"24\" r=\"16\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <path d=\"M32 24 L25 12 A13 13 0 0 1 39 12 Z\" fill=\"#18202c\"/> <path d=\"M32 24 L45 24 A13 13 0 0 1 38 35 Z\" fill=\"#18202c\"/> <path d=\"M32 24 L26 35 A13 13 0 0 1 19 24 Z\" fill=\"#18202c\"/> <circle cx=\"32\" cy=\"24\" r=\"3.6\" fill=\"#facc15\"/><circle cx=\"32\" cy=\"24\" r=\"2\" fill=\"#18202c\"/> </svg>", "85": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Astatine rarest decaying hourglass\"> <line x1=\"20\" y1=\"8\" x2=\"44\" y2=\"8\" stroke=\"#18202c\" stroke-width=\"2.4\" stroke-linecap=\"round\"/> <line x1=\"20\" y1=\"40\" x2=\"44\" y2=\"40\" stroke=\"#18202c\" stroke-width=\"2.4\" stroke-linecap=\"round\"/> <path d=\"M23 8 C23 18 30 22 32 24 C34 22 41 18 41 8 Z\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <path d=\"M23 40 C23 30 30 26 32 24 C34 26 41 30 41 40 Z\" fill=\"#e0f2fe\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <polygon points=\"27,39 32,31 37,39\" fill=\"#0d9488\"/> <circle cx=\"32\" cy=\"27\" r=\"1.4\" fill=\"#0d9488\"/> </svg>", "86": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Radon house basement gas detector\"> <polygon points=\"12,24 32,9 52,24\" fill=\"#94a3b8\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <rect x=\"16\" y=\"24\" width=\"32\" height=\"16\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"16\" y=\"32\" width=\"32\" height=\"8\" fill=\"#c084fc\" opacity=\"0.65\"/> <path d=\"M24 38 Q26 33 24 28 M32 38 Q34 33 32 28 M40 38 Q42 33 40 28\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.6\" stroke-linecap=\"round\"/> </svg>", "87": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Francium named for France with Eiffel tower\"> <path d=\"M32 6 L35 20 L43 40 L37 40 L34 32 L30 32 L27 40 L21 40 L29 20 Z\" fill=\"#ef4444\" stroke=\"#18202c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <line x1=\"26\" y1=\"26\" x2=\"38\" y2=\"26\" stroke=\"#18202c\" stroke-width=\"2\"/> <text x=\"51\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8\" font-weight=\"800\" fill=\"#dc2626\">22m</text> </svg>", "88": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Radium vintage glowing clock\"> <circle cx=\"32\" cy=\"25\" r=\"15\" fill=\"#1e293b\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <circle cx=\"32\" cy=\"25\" r=\"11\" fill=\"#064e3b\" stroke=\"#4ade80\" stroke-width=\"1.4\"/> <line x1=\"32\" y1=\"25\" x2=\"32\" y2=\"17\" stroke=\"#86efac\" stroke-width=\"2\" stroke-linecap=\"round\"/> <line x1=\"32\" y1=\"25\" x2=\"39\" y2=\"25\" stroke=\"#86efac\" stroke-width=\"2\" stroke-linecap=\"round\"/> <path d=\"M18 11 L23 15 M46 11 L41 15\" stroke=\"#f59e0b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/> </svg>", "89": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Actinium blue-glowing radioactive vial\"> <circle cx=\"32\" cy=\"27\" r=\"15\" fill=\"#38bdf8\" opacity=\"0.28\"/> <rect x=\"24\" y=\"13\" width=\"16\" height=\"27\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"25.5\" y=\"23\" width=\"13\" height=\"15.5\" rx=\"2.5\" fill=\"#0284c7\"/> <rect x=\"26\" y=\"8\" width=\"12\" height=\"5\" rx=\"1.5\" fill=\"#64748b\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"30\" cy=\"30\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"35\" cy=\"27\" r=\"1.3\" fill=\"#fff\"/> </svg>", "90": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Thorium bright camping gas lantern\"> <path d=\"M24 12 Q32 4 40 12\" fill=\"none\" stroke=\"#18202c\" stroke-width=\"1.8\"/> <rect x=\"22\" y=\"12\" width=\"20\" height=\"4\" rx=\"1.5\" fill=\"#dc2626\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <rect x=\"23\" y=\"16\" width=\"18\" height=\"17\" rx=\"2\" fill=\"#fef9c3\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <ellipse cx=\"32\" cy=\"24.5\" rx=\"4.5\" ry=\"6\" fill=\"#fff\" stroke=\"#facc15\" stroke-width=\"2\"/> <rect x=\"21\" y=\"33\" width=\"22\" height=\"8\" rx=\"2.5\" fill=\"#dc2626\" stroke=\"#18202c\" stroke-width=\"1.5\"/> </svg>", "91": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Protactinium decay bridge between Uranium and Actinium\"> <circle cx=\"14\" cy=\"24\" r=\"7.5\" fill=\"#22c55e\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <text x=\"14\" y=\"27.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" font-weight=\"800\" fill=\"#fff\">U</text> <circle cx=\"32\" cy=\"24\" r=\"8.5\" fill=\"#a855f7\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <text x=\"32\" y=\"27.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8.5\" font-weight=\"800\" fill=\"#fff\">Pa</text> <circle cx=\"50\" cy=\"24\" r=\"7.5\" fill=\"#0284c7\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <text x=\"50\" y=\"27.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8.5\" font-weight=\"800\" fill=\"#fff\">Ac</text> <path d=\"M21.5 24 L23.5 24 M40.5 24 L42.5 24\" stroke=\"#18202c\" stroke-width=\"2\"/> </svg>", "92": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Uranium nuclear power plant cooling tower\"> <circle cx=\"29\" cy=\"10\" r=\"4.5\" fill=\"#e2e8f0\"/><circle cx=\"36\" cy=\"8\" r=\"5\" fill=\"#f1f5f9\"/> <path d=\"M22 15 Q26 27 17 41 L47 41 Q38 27 42 15 Z\" fill=\"#cbd5e1\" stroke=\"#18202c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/> <circle cx=\"32\" cy=\"30\" r=\"5.5\" fill=\"#22c55e\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <circle cx=\"32\" cy=\"30\" r=\"2\" fill=\"#facc15\"/> </svg>", "93": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Neptunium blue planet Neptune\"> <circle cx=\"30\" cy=\"25\" r=\"14\" fill=\"#2563eb\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <path d=\"M18 21 Q30 18 42 21 M17 29 Q30 32 43 29\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2\"/> <ellipse cx=\"30\" cy=\"25\" rx=\"22\" ry=\"5\" transform=\"rotate(-18 30 25)\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.8\"/> </svg>", "94": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Plutonium NASA deep-space Voyager spacecraft battery\"> <ellipse cx=\"26\" cy=\"22\" rx=\"12\" ry=\"6\" transform=\"rotate(-25 26 22)\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <line x1=\"33\" y1=\"26\" x2=\"48\" y2=\"35\" stroke=\"#18202c\" stroke-width=\"2.4\" stroke-linecap=\"round\"/> <rect x=\"42\" y=\"28\" width=\"12\" height=\"7\" rx=\"1.5\" transform=\"rotate(30 48 31)\" fill=\"#f97316\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"14\" cy=\"36\" r=\"1.5\" fill=\"#94a3b8\"/><circle cx=\"51\" cy=\"12\" r=\"1.8\" fill=\"#facc15\"/> </svg>", "95": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Americium ceiling smoke detector\"> <ellipse cx=\"32\" cy=\"22\" rx=\"19\" ry=\"9\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.7\"/> <ellipse cx=\"32\" cy=\"26\" rx=\"13\" ry=\"5\" fill=\"#e2e8f0\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <circle cx=\"38\" cy=\"26\" r=\"2.2\" fill=\"#ef4444\"/> <path d=\"M24 35 Q26 39 24 42 M32 35 Q34 39 32 42 M40 35 Q42 39 40 42\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-linecap=\"round\"/> </svg>", "96": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Curium Mars rover rock analyzer\"> <line x1=\"8\" y1=\"39\" x2=\"56\" y2=\"39\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/> <rect x=\"19\" y=\"21\" width=\"26\" height=\"11\" rx=\"2.5\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <line x1=\"25\" y1=\"21\" x2=\"25\" y2=\"12\" stroke=\"#18202c\" stroke-width=\"2\"/> <rect x=\"20\" y=\"9\" width=\"10\" height=\"5\" rx=\"1.5\" fill=\"#38bdf8\" stroke=\"#18202c\" stroke-width=\"1.3\"/> <circle cx=\"22\" cy=\"35\" r=\"4\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"32\" cy=\"35\" r=\"4\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"42\" cy=\"35\" r=\"4\" fill=\"#475569\" stroke=\"#18202c\" stroke-width=\"1.4\"/> </svg>", "97": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Berkelium UC Berkeley Campanile clock tower\"> <polygon points=\"32,5 38,14 26,14\" fill=\"#1d4ed8\" stroke=\"#18202c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/> <rect x=\"26\" y=\"14\" width=\"12\" height=\"27\" fill=\"#f8fafc\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <circle cx=\"32\" cy=\"21\" r=\"3.4\" fill=\"#facc15\" stroke=\"#18202c\" stroke-width=\"1.2\"/> <rect x=\"22\" y=\"40\" width=\"20\" height=\"3.5\" rx=\"1\" fill=\"#1d4ed8\"/> <text x=\"50\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8\" font-weight=\"900\" fill=\"#1d4ed8\">UCB</text> </svg>", "98": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Californium Golden State star and neutron beam\"> <rect x=\"9\" y=\"10\" width=\"46\" height=\"28\" rx=\"4\" fill=\"#fffbeb\" stroke=\"#18202c\" stroke-width=\"1.6\"/> <rect x=\"9\" y=\"32\" width=\"46\" height=\"6\" rx=\"2\" fill=\"#dc2626\"/> <polygon points=\"21,14 23,19 28,19 24,22 25.5,27 21,24 16.5,27 18,22 14,19 19,19\" fill=\"#dc2626\"/> <text x=\"41\" y=\"26\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"900\" fill=\"#b45309\">CA</text> </svg>", "99": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Einsteinium chalkboard with E equals mc squared\"> <rect x=\"8\" y=\"9\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#14532d\" stroke=\"#92400e\" stroke-width=\"2.4\"/> <text x=\"32\" y=\"28.5\" text-anchor=\"middle\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\" font-style=\"italic\" fill=\"#fefce8\">E = mc²</text> </svg>", "100": "<svg viewBox=\"0 0 64 48\" role=\"img\" aria-label=\"Fermium element 100 nuclear chain reaction\"> <circle cx=\"15\" cy=\"24\" r=\"6\" fill=\"#9333ea\" stroke=\"#18202c\" stroke-width=\"1.5\"/> <line x1=\"21\" y1=\"22\" x2=\"31\" y2=\"14\" stroke=\"#f59e0b\" stroke-width=\"2\" stroke-linecap=\"round\"/> <line x1=\"21\" y1=\"26\" x2=\"31\" y2=\"34\" stroke=\"#f59e0b\" stroke-width=\"2\" stroke-linecap=\"round\"/> <circle cx=\"36\" cy=\"13\" r=\"5\" fill=\"#ec4899\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <circle cx=\"36\" cy=\"35\" r=\"5\" fill=\"#ec4899\" stroke=\"#18202c\" stroke-width=\"1.4\"/> <text x=\"51\" y=\"27.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"900\" fill=\"#7e22ce\">100</text> </svg>"};
+
+    const GHOST_MAIN = [
+      [104,'Rf',5],[105,'Db',6],[106,'Sg',7],[107,'Bh',8],[108,'Hs',9],[109,'Mt',10],[110,'Ds',11],
+      [111,'Rg',12],[112,'Cn',13],[113,'Nh',14],[114,'Fl',15],[115,'Mc',16],[116,'Lv',17],[117,'Ts',18],[118,'Og',19]
+    ];
+    const GHOST_ACTINIDES = [[101,'Md',17],[102,'No',18],[103,'Lr',19]];
+
+    let activeCategory = 'all';
+    let activeRange = 'all';
+    let searchQuery = '';
+    let activeView = 'table';
+    let currentModalIndex = 0;
+
+    const ptableGrid = document.getElementById('ptable-grid');
+    const cardsGrid = document.getElementById('cards-grid');
+    const categoryBar = document.getElementById('category-bar');
+    const rangeBar = document.getElementById('range-bar');
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const emptyState = document.getElementById('empty-state');
+    const tableView = document.getElementById('table-view');
+    const cardsView = document.getElementById('cards-view');
+    const btnViewTable = document.getElementById('btn-view-table');
+    const btnViewCards = document.getElementById('btn-view-cards');
+    const btnPrint = document.getElementById('btn-print');
+    const dialog = document.getElementById('element-dialog');
+    const dlgPrev = document.getElementById('dlg-prev');
+    const dlgNext = document.getElementById('dlg-next');
+
+    function buildCategoryBar() {
+      const prefix = document.createElement('span');
+      prefix.className = 'bar-prefix';
+      prefix.textContent = 'Family:';
+      categoryBar.appendChild(prefix);
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'filter-pill';
+      allBtn.dataset.catFilter = 'all';
+      allBtn.setAttribute('aria-pressed', 'true');
+      allBtn.innerHTML = '<span>All (100)</span>';
+      categoryBar.appendChild(allBtn);
+
+      Object.entries(CATEGORIES).forEach(([key, meta]) => {
+        const count = ELEMENTS.filter(e => e.cat === key).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill';
+        btn.dataset.catFilter = key;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.style.setProperty('--pill-ink', meta.ink);
+        btn.style.setProperty('--pill-bg', meta.bg);
+        btn.style.setProperty('--pill-bd', meta.bd);
+        btn.innerHTML = `<span class="marker" aria-hidden="true">${meta.marker}</span><span>${meta.label} (${count})</span>`;
+        categoryBar.appendChild(btn);
+      });
+
+      const status = document.createElement('span');
+      status.className = 'match-status';
+      status.id = 'match-status';
+      status.textContent = 'Showing 100 / 100';
+      categoryBar.appendChild(status);
+
+      categoryBar.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        activeCategory = pill.dataset.catFilter;
+        categoryBar.querySelectorAll('.filter-pill').forEach(p => p.setAttribute('aria-pressed', String(p === pill)));
+        applyFilters();
+      });
+    }
+
+    function buildPeriodicTable() {
+      const corner = document.createElement('div');
+      corner.className = 'group-label';
+      corner.textContent = 'P\G';
+      corner.style.gridColumn = '1';
+      corner.style.gridRow = '1';
+      ptableGrid.appendChild(corner);
+
+      for (let g = 1; g <= 18; g++) {
+        const gl = document.createElement('div');
+        gl.className = 'group-label';
+        gl.textContent = String(g);
+        gl.style.gridColumn = String(g + 1);
+        gl.style.gridRow = '1';
+        ptableGrid.appendChild(gl);
+      }
+
+      for (let p = 1; p <= 7; p++) {
+        const pl = document.createElement('div');
+        pl.className = 'period-label';
+        pl.textContent = String(p);
+        pl.style.gridColumn = '1';
+        pl.style.gridRow = String(p + 1);
+        ptableGrid.appendChild(pl);
+      }
+
+      // Center Cavity (Tile Anatomy + 4 Chinese State Radicals + All 11 Latin-Root Symbols)
+      const cavity = document.createElement('aside');
+      cavity.className = 'table-cavity';
+      cavity.setAttribute('aria-label', 'Tile anatomy, Chinese state radicals, and 11 Latin-root symbols');
+      cavity.innerHTML = `
+        <div class="cavity-banner">
+          <div class="banner-pill"><strong>Common Ion Charges</strong><span>G1: +1 · G2: +2 · G13: +3 · G15: −3 · G16: −2 · G17: −1</span></div>
+          <div class="banner-pill"><strong>Only 2 Liquids (25 °C)</strong><span>Br (Bromine <span lang="zh-Hans">溴</span>) &amp; Hg (Mercury <span lang="zh-Hans">汞</span>)</span></div>
+          <div class="banner-pill"><strong>4 Ytterby, Sweden Elements</strong><span>Y (39) · Tb (65) · Er (68) · Yb (70)</span></div>
+          <div class="banner-pill"><strong>Planets &amp; California!</strong><span>U→Np→Pu (92–94) · Bk &amp; Cf (97–98, UC Berkeley)</span></div>
+        </div>
+        <div class="cavity-cols">
+        <div class="cavity-block">
+          <h2>Tile Anatomy</h2>
+          <div class="anatomy-demo">
+            <div class="anatomy-sample" aria-hidden="true">
+              <div class="a-top"><span>1</span><span>●</span></div>
+              <div style="inline-size:36px;block-size:27px;margin-inline:auto;">${ELEMENT_SVGS['1']}</div>
+              <div class="a-sym"><strong>H</strong><span lang="zh-Hans">氢</span></div>
+              <div class="a-py">qīng</div>
+              <div class="a-en">Hydrogen</div>
+            </div>
+            <ul class="anatomy-notes">
+              <li><strong>Top:</strong> Z # &amp; Family shape</li>
+              <li><strong>Icon:</strong> Signature memory cue</li>
+              <li><strong>Mid:</strong> Symbol + <span lang="zh-Hans">中文</span></li>
+              <li><strong>Bot:</strong> Pīnyīn &amp; English</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cavity-block">
+          <h2>Chinese State Radicals (<span lang="zh-Hans">偏旁</span>)</h2>
+          <ul class="radical-list">
+            <li><span class="rad-badge" lang="zh-Hans">气</span><span><strong>11 Gases:</strong> H He N O F Ne Cl Ar Kr Xe Rn</span></li>
+            <li><span class="rad-badge" lang="zh-Hans">氵水</span><span><strong>2 Liquids at 25°C:</strong> Br <span lang="zh-Hans">溴</span> &amp; Hg <span lang="zh-Hans">汞</span></span></li>
+            <li><span class="rad-badge" lang="zh-Hans">石</span><span><strong>10 Solid Nonmetals:</strong> B C Si P S As Se Te I At</span></li>
+            <li><span class="rad-badge" lang="zh-Hans">钅金</span><span><strong>77 Metallic Solids:</strong> Li…Au…Fm (incl. Ge, Sb)</span></li>
+          </ul>
+        </div>
+        <div class="cavity-block">
+          <h2>All 11 Latin / Non-English Symbols</h2>
+          <div class="latin-grid">
+            <div class="latin-chip"><strong>Na</strong> <span>Sodium</span><em>Natrium</em></div>
+            <div class="latin-chip"><strong>K</strong> <span>Potassium</span><em>Kalium</em></div>
+            <div class="latin-chip"><strong>Fe</strong> <span>Iron</span><em>Ferrum</em></div>
+            <div class="latin-chip"><strong>Cu</strong> <span>Copper</span><em>Cuprum</em></div>
+            <div class="latin-chip"><strong>Ag</strong> <span>Silver</span><em>Argentum</em></div>
+            <div class="latin-chip"><strong>Sn</strong> <span>Tin</span><em>Stannum</em></div>
+            <div class="latin-chip"><strong>Sb</strong> <span>Antimony</span><em>Stibium</em></div>
+            <div class="latin-chip"><strong>W</strong> <span>Tungsten</span><em>Wolfram</em></div>
+            <div class="latin-chip"><strong>Au</strong> <span>Gold</span><em>Aurum</em></div>
+            <div class="latin-chip"><strong>Hg</strong> <span>Mercury</span><em>Hydrargyrum</em></div>
+            <div class="latin-chip"><strong>Pb</strong> <span>Lead</span><em>Plumbum</em></div>
+            <div class="latin-chip" style="background:var(--cat-actinide-bg);border-color:var(--cat-actinide-bd);"><strong>Bk·Cf</strong> <span>CA!</span><em>Berkeley / CA</em></div>
+          </div>
+        </div>
+        </div>
+      `;
+      ptableGrid.appendChild(cavity);
+
+      // Lanthanide & Actinide connectors in Group 3 of Periods 6 and 7
+      const lanPh = document.createElement('div');
+      lanPh.className = 'series-placeholder';
+      lanPh.dataset.cat = 'lanthanide';
+      lanPh.style.gridColumn = '4';
+      lanPh.style.gridRow = '7';
+      lanPh.innerHTML = '57–71 *<span>Lanthanides ↓</span>';
+      ptableGrid.appendChild(lanPh);
+
+      const actPh = document.createElement('div');
+      actPh.className = 'series-placeholder';
+      actPh.dataset.cat = 'actinide';
+      actPh.style.gridColumn = '4';
+      actPh.style.gridRow = '8';
+      actPh.innerHTML = '89–100 **<span>Actinides ↓</span>';
+      ptableGrid.appendChild(actPh);
+
+      // F-block row headers (grid rows 10 and 11, after the 14px spacer at row 9)
+      const lanLabel = document.createElement('div');
+      lanLabel.className = 'fblock-row-label';
+      lanLabel.style.gridRow = '10';
+      lanLabel.innerHTML = '<span>* Lanthanides</span><span style="font-weight:600;font-size:0.68rem;color:var(--ink-muted);">57 La – 71 Lu</span>';
+      ptableGrid.appendChild(lanLabel);
+
+      const actLabel = document.createElement('div');
+      actLabel.className = 'fblock-row-label';
+      actLabel.style.gridRow = '11';
+      actLabel.innerHTML = '<span>** Actinides</span><span style="font-weight:600;font-size:0.68rem;color:var(--ink-muted);">89 Ac – 100 Fm</span>';
+      ptableGrid.appendChild(actLabel);
+
+      // Place all 100 element tiles
+      ELEMENTS.forEach((el, idx) => {
+        const catMeta = CATEGORIES[el.cat];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'el-tile';
+        btn.dataset.cat = el.cat;
+        btn.dataset.index = String(idx);
+
+        // Main table: period 1..7 -> gridRow 2..8, group 1..18 -> gridColumn 2..19
+        // Lanthanides: period 8 -> gridRow 10, group 3..17 -> gridColumn 5..19
+        // Actinides:   period 9 -> gridRow 11, group 3..14 -> gridColumn 5..16
+        let gRow, gCol;
+        if (el.period <= 7) {
+          gRow = el.period + 1;
+          gCol = el.group + 1;
+        } else if (el.period === 8) {
+          gRow = 10;
+          gCol = el.group + 2;
+        } else {
+          gRow = 11;
+          gCol = el.group + 2;
+        }
+
+        btn.style.gridRow = String(gRow);
+        btn.style.gridColumn = String(gCol);
+        btn.setAttribute('aria-label', `${el.n} ${el.en}, symbol ${el.sym}, Chinese ${el.zh} (${el.py}), ${el.hook}`);
+        btn.innerHTML = `
+          <span class="tile-head">
+            <span class="tile-num">${el.n}</span>
+            <span class="tile-marker" aria-hidden="true">${catMeta.marker}</span>
+          </span>
+          <span class="tile-svg" aria-hidden="true">${ELEMENT_SVGS[String(el.n)]}</span>
+          <span class="tile-main">
+            <span class="tile-sym">${el.sym}</span>
+            <span class="tile-zh" lang="zh-Hans">${el.zh}</span>
+          </span>
+          <span class="tile-py" lang="zh-Latn">${el.py}</span>
+          <span class="tile-en">${el.en}</span>
+        `;
+        ptableGrid.appendChild(btn);
+      });
+
+      // Subtle ghost slots for 101-118 beyond 100
+      GHOST_MAIN.forEach(([n, sym, col]) => {
+        const g = document.createElement('div');
+        g.className = 'ghost-tile';
+        g.style.gridRow = '8';
+        g.style.gridColumn = String(col);
+        g.setAttribute('aria-hidden', 'true');
+        g.innerHTML = `<span>${n}</span><strong>${sym}</strong><span style="font-size:0.55rem;">&gt;100</span>`;
+        ptableGrid.appendChild(g);
+      });
+
+      GHOST_ACTINIDES.forEach(([n, sym, col]) => {
+        const g = document.createElement('div');
+        g.className = 'ghost-tile';
+        g.style.gridRow = '11';
+        g.style.gridColumn = String(col);
+        g.setAttribute('aria-hidden', 'true');
+        g.innerHTML = `<span>${n}</span><strong>${sym}</strong><span style="font-size:0.55rem;">&gt;100</span>`;
+        ptableGrid.appendChild(g);
+      });
+
+      ptableGrid.addEventListener('click', (e) => {
+        const tile = e.target.closest('.el-tile');
+        if (!tile) return;
+        openElementModal(Number(tile.dataset.index));
+      });
+    }
+
+    function buildStudyCards() {
+      const frag = document.createDocumentFragment();
+      ELEMENTS.forEach((el, idx) => {
+        const catMeta = CATEGORIES[el.cat];
+        const posLabel = el.period <= 7 ? `P${el.period} · G${el.group}` : (el.period === 8 ? 'Lanthanide (P6)' : 'Actinide (P7)');
+        const article = document.createElement('article');
+        article.className = 'study-card';
+        article.dataset.cat = el.cat;
+        article.dataset.index = String(idx);
+        article.innerHTML = `
+          <div class="card-top">
+            <span class="card-num-mass">
+              <span class="card-num">#${el.n}</span>
+              <span class="card-mass">${el.mass} u</span>
+            </span>
+            <span class="card-cat-badge"><span aria-hidden="true">${catMeta.marker}</span> ${catMeta.label}</span>
+          </div>
+          <div class="card-hero">
+            <div class="card-svg-wrap">${ELEMENT_SVGS[String(el.n)]}</div>
+            <div class="card-identity">
+              <div class="card-sym-row">
+                <span class="card-sym">${el.sym}</span>
+                <span class="card-zh" lang="zh-Hans">${el.zh}</span>
+              </div>
+              <span class="card-py" lang="zh-Latn">${el.py}</span>
+              <span class="card-en">${el.en}</span>
+            </div>
+          </div>
+          <div class="card-memory">
+            <p class="card-hook">${el.hook}</p>
+            <p class="card-fact">${el.facts[0]}</p>
+          </div>
+          <footer class="card-footer">
+            <span>${posLabel} · ${el.state}</span>
+            <button type="button" class="card-open-btn" data-index="${idx}">Details<span class="sr-only"> for ${el.en}</span></button>
+          </footer>
+        `;
+        frag.appendChild(article);
+      });
+      cardsGrid.appendChild(frag);
+
+      cardsGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.card-open-btn');
+        if (!btn) return;
+        openElementModal(Number(btn.dataset.index));
+      });
+    }
+
+    function matchesRange(el) {
+      if (activeRange === 'all') return true;
+      if (activeRange === '1-20') return el.n >= 1 && el.n <= 20;
+      if (activeRange === '21-50') return el.n >= 21 && el.n <= 50;
+      if (activeRange === '51-80') return el.n >= 51 && el.n <= 80;
+      if (activeRange === '81-100') return el.n >= 81 && el.n <= 100;
+      if (activeRange === 'latin') return LATIN_NUMS.has(el.n);
+      if (activeRange === 'liquids-gases') return el.state === 'Liquid' || el.state === 'Gas';
+      return true;
+    }
+
+    function matchesFilter(el) {
+      if (!matchesRange(el)) return false;
+      if (activeCategory !== 'all' && el.cat !== activeCategory) return false;
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      const haystack = [
+        String(el.n), el.sym, el.en, el.zh, el.py, el.pyPlain, el.state, el.hook, el.latin || '', ...el.facts
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function applyFilters() {
+      let matchCount = 0;
+      const tiles = ptableGrid.querySelectorAll('.el-tile');
+      const cards = cardsGrid.querySelectorAll('.study-card');
+
+      ELEMENTS.forEach((el, idx) => {
+        const ok = matchesFilter(el);
+        if (ok) matchCount++;
+        tiles[idx].classList.toggle('is-dimmed', !ok);
+        cards[idx].classList.toggle('is-hidden', !ok);
+      });
+
+      const status = document.getElementById('match-status');
+      if (status) status.textContent = `Showing ${matchCount} / ${ELEMENTS.length}`;
+      emptyState.hidden = !(matchCount === 0 && activeView === 'cards');
+    }
+
+    function renderModal(index) {
+      currentModalIndex = index;
+      const el = ELEMENTS[index];
+      const catMeta = CATEGORIES[el.cat];
+      const posStr = el.period <= 7 ? `P${el.period} · Group ${el.group}` : (el.period === 8 ? 'P6 · f-block' : 'P7 · f-block');
+
+      dialog.dataset.cat = el.cat;
+      document.getElementById('dlg-svg').innerHTML = ELEMENT_SVGS[String(el.n)];
+      document.getElementById('dlg-meta-pill').innerHTML = `<span aria-hidden="true">${catMeta.marker}</span> #${el.n} · ${catMeta.label}`;
+      document.getElementById('dlg-title').innerHTML = `<span>${el.sym} — ${el.en}</span> <span class="dlg-zh-big" lang="zh-Hans">${el.zh}</span>`;
+      document.getElementById('dlg-py-big').textContent = `Pīnyīn: ${el.py}`;
+
+      document.getElementById('dlg-stats').innerHTML = `
+        <div class="stat-cell"><span class="stat-label">Atomic # (Z)</span><span class="stat-value">${el.n}</span></div>
+        <div class="stat-cell"><span class="stat-label">Atomic Mass</span><span class="stat-value">${el.mass} u</span></div>
+        <div class="stat-cell"><span class="stat-label">Position</span><span class="stat-value">${posStr}</span></div>
+        <div class="stat-cell"><span class="stat-label">Phase (25°C)</span><span class="stat-value">${el.state}</span></div>
+      `;
+
+      document.getElementById('dlg-hook').textContent = el.hook;
+      document.getElementById('dlg-facts').innerHTML = el.facts.map(f => `<li>${f}</li>`).join('');
+
+      const notes = [
+        `<span class="note-chip"><strong>Chinese Radical:</strong> <span lang="zh-Hans">${el.radical}</span></span>`
+      ];
+      if (el.latin) {
+        notes.push(`<span class="note-chip"><strong>Origin / Alt Name:</strong> ${el.latin}</span>`);
+      }
+      document.getElementById('dlg-notes').innerHTML = notes.join('');
+
+      document.getElementById('dlg-counter').textContent = `Element ${el.n} of 100`;
+      dlgPrev.disabled = index === 0;
+      dlgNext.disabled = index === ELEMENTS.length - 1;
+    }
+
+    function openElementModal(index) {
+      renderModal(index);
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function setView(view) {
+      activeView = view;
+      const isTable = view === 'table';
+      tableView.hidden = !isTable;
+      cardsView.hidden = isTable;
+      btnViewTable.setAttribute('aria-pressed', String(isTable));
+      btnViewCards.setAttribute('aria-pressed', String(!isTable));
+      applyFilters();
+    }
+
+    btnViewTable.addEventListener('click', () => setView('table'));
+    btnViewCards.addEventListener('click', () => setView('cards'));
+    btnPrint.addEventListener('click', () => window.print());
+
+    rangeBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.range-pill');
+      if (!btn) return;
+      activeRange = btn.dataset.range;
+      rangeBar.querySelectorAll('.range-pill').forEach(p => p.setAttribute('aria-pressed', String(p === btn)));
+      applyFilters();
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim();
+      searchClear.hidden = searchQuery.length === 0;
+      applyFilters();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.hidden = true;
+      applyFilters();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll('.mask-toggle input').forEach((checkbox) => {
+      checkbox.addEventListener('change', () => {
+        document.body.classList.toggle(checkbox.dataset.mask, checkbox.checked);
+      });
+    });
+
+    dlgPrev.addEventListener('click', () => { if (currentModalIndex > 0) renderModal(currentModalIndex - 1); });
+    dlgNext.addEventListener('click', () => { if (currentModalIndex < ELEMENTS.length - 1) renderModal(currentModalIndex + 1); });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' && currentModalIndex > 0) { e.preventDefault(); renderModal(currentModalIndex - 1); }
+      else if (e.key === 'ArrowRight' && currentModalIndex < ELEMENTS.length - 1) { e.preventDefault(); renderModal(currentModalIndex + 1); }
+    });
+
+    dialog.addEventListener('close', () => { dialog.returnValue = ''; });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+    }
+
+    buildCategoryBar();
+    buildPeriodicTable();
+    buildStudyCards();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'cards') setView('cards');
+    const initEl = Number(params.get('el'));
+    if (initEl >= 1 && initEl <= ELEMENTS.length) openElementModal(initEl - 1);
+  </script>
+</body>
+</html>

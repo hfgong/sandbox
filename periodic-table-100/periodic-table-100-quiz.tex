@@ -1,0 +1,1050 @@
+% !TEX program = xelatex
+% First 100 Elements (H to Fm) — Printable CA 10th Grade Quiz Pack & Master Reference
+% Compile with: xelatex periodic-table-100-quiz.tex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=1.15cm,top=0.95cm,bottom=1.15cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+
+% Typography (verified 100% glyph coverage for all 100 Simplified Chinese chars & Pinyin tones)
+\setmainfont{Avenir Next}[
+  UprightFont = * Regular,
+  BoldFont = * Demi Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Demi Bold Italic
+]
+\setCJKmainfont{Hiragino Sans GB}[
+  UprightFont = * W3,
+  BoldFont = * W6,
+  AutoFakeSlant = 0.15
+]
+\setmonofont{Menlo}
+
+% Palette
+\definecolor{NavyAccent}{HTML}{1E3A5F}
+\definecolor{NavySoft}{HTML}{EAF0F7}
+\definecolor{RowTint}{HTML}{F8FAFC}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{BoxBorder}{HTML}{94A3B8}
+\definecolor{BodyInk}{HTML}{1E293B}
+\definecolor{MutedInk}{HTML}{64748B}
+\definecolor{BadgeBg}{HTML}{E8F0FA}
+\definecolor{CalloutBg}{HTML}{FFFBEB}
+\definecolor{CalloutBd}{HTML}{E5C158}
+
+\color{BodyInk}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\textcolor{MutedInk}{First 100 Elements (1 H – 100 Fm) · Periodic Table Quiz Pack}}
+\fancyfoot[R]{\footnotesize\textcolor{MutedInk}{Page \thepage\ of 11}}
+
+\newcommand{\arr}{\,$\rightarrow$\,}
+
+% Compact Student Header Banner (leaves maximum vertical room for 25-row tables)
+\newcommand{\quizheader}[4]{%
+  \begin{tcolorbox}[
+    colback=NavySoft,
+    colframe=NavyAccent,
+    boxrule=0.85pt,
+    arc=4pt,
+    left=9pt,right=9pt,top=5pt,bottom=5pt,
+    after skip=6pt
+  ]
+    \begin{minipage}[t]{0.65\linewidth}
+      {\large\bfseries\textcolor{NavyAccent}{#1}}\\[1.5pt]
+      {\footnotesize\textcolor{BodyInk}{#2}}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.33\linewidth}
+      \raggedleft
+      {\footnotesize\textbf{Name:} \rule{3.5cm}{0.5pt}}\\[4pt]
+      {\footnotesize\textbf{Date:} \rule{1.55cm}{0.5pt} \quad \textbf{Score:} \rule{0.95cm}{0.5pt}\,/\,#3}
+    \end{minipage}
+    \par\vspace{3pt}
+    {\scriptsize\textcolor{MutedInk}{\textit{#4}}}
+  \end{tcolorbox}
+}
+
+% Writing Boxes & Badges (matched vertical struts for exact side-by-side alignment)
+\newcommand{\symbox}{%
+  \fcolorbox{BoxBorder}{white}{\makebox[1.25cm][c]{\rule[-2.5pt]{0pt}{12.5pt}}}%
+}
+\newcommand{\symboxwide}{%
+  \fcolorbox{BoxBorder}{white}{\makebox[1.9cm][c]{\rule[-2.5pt]{0pt}{12.5pt}}}%
+}
+\newcommand{\symboxsm}{%
+  \fcolorbox{BoxBorder}{white}{\makebox[0.92cm][c]{\rule[-2pt]{0pt}{11pt}}}%
+}
+\newcommand{\symboxxs}{%
+  \fcolorbox{BoxBorder}{white}{\makebox[0.66cm][c]{\rule[-1.5pt]{0pt}{10pt}}}%
+}
+\newcommand{\symbadge}[1]{%
+  \fcolorbox{BadgeBg}{BadgeBg}{\makebox[0.95cm][c]{\rule[-2.5pt]{0pt}{12.5pt}\bfseries\textcolor{NavyAccent}{#1}}}%
+}
+\newcommand{\writeline}[1]{%
+  \textcolor{BoxBorder}{\rule[-2pt]{#1}{0.6pt}}%
+}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: QUIZ 1 (PART 1 OF 2) — FULL NAME -> SYMBOL (#1-50)
+% ============================================================================
+\quizheader{Quiz 1 (Page 1/2): Full Name\arr Symbol (Questions 1–50)}{All 100 Elements (Shuffled) · English + 中文 / Pīnyīn Given}{50}{Directions: Write the correct 1- or 2-letter chemical symbol in each box (first letter uppercase, second letter lowercase — e.g., Au, not AU).}
+
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{4pt}
+\small
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}L{2.75cm}L{3.35cm}C{1.55cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{English Name}} &
+\textcolor{white}{\textbf{中文 (Pīnyīn)}} &
+\textcolor{white}{\textbf{Symbol}} \\
+1 & \textbf{Argon} & 氩\;\textcolor{MutedInk}{\scriptsize(yà)} & \symbox \\
+\rowcolor{RowTint}2 & \textbf{Tungsten} & 钨\;\textcolor{MutedInk}{\scriptsize(wū)} & \symbox \\
+3 & \textbf{Lanthanum} & 镧\;\textcolor{MutedInk}{\scriptsize(lán)} & \symbox \\
+\rowcolor{RowTint}4 & \textbf{Erbium} & 铒\;\textcolor{MutedInk}{\scriptsize(ěr)} & \symbox \\
+5 & \textbf{Radon} & 氡\;\textcolor{MutedInk}{\scriptsize(dōng)} & \symbox \\
+\rowcolor{RowTint}6 & \textbf{Technetium} & 锝\;\textcolor{MutedInk}{\scriptsize(dé)} & \symbox \\
+7 & \textbf{Lutetium} & 镥\;\textcolor{MutedInk}{\scriptsize(lǔ)} & \symbox \\
+\rowcolor{RowTint}8 & \textbf{Bromine} & 溴\;\textcolor{MutedInk}{\scriptsize(xiù)} & \symbox \\
+9 & \textbf{Lithium} & 锂\;\textcolor{MutedInk}{\scriptsize(lǐ)} & \symbox \\
+\rowcolor{RowTint}10 & \textbf{Polonium} & 钋\;\textcolor{MutedInk}{\scriptsize(pō)} & \symbox \\
+11 & \textbf{Astatine} & 砹\;\textcolor{MutedInk}{\scriptsize(ài)} & \symbox \\
+\rowcolor{RowTint}12 & \textbf{Arsenic} & 砷\;\textcolor{MutedInk}{\scriptsize(shēn)} & \symbox \\
+13 & \textbf{Potassium} & 钾\;\textcolor{MutedInk}{\scriptsize(jiǎ)} & \symbox \\
+\rowcolor{RowTint}14 & \textbf{Holmium} & 钬\;\textcolor{MutedInk}{\scriptsize(huǒ)} & \symbox \\
+15 & \textbf{Oxygen} & 氧\;\textcolor{MutedInk}{\scriptsize(yǎng)} & \symbox \\
+\rowcolor{RowTint}16 & \textbf{Ruthenium} & 钌\;\textcolor{MutedInk}{\scriptsize(liǎo)} & \symbox \\
+17 & \textbf{Californium} & 锎\;\textcolor{MutedInk}{\scriptsize(kāi)} & \symbox \\
+\rowcolor{RowTint}18 & \textbf{Niobium} & 铌\;\textcolor{MutedInk}{\scriptsize(ní)} & \symbox \\
+19 & \textbf{Scandium} & 钪\;\textcolor{MutedInk}{\scriptsize(kàng)} & \symbox \\
+\rowcolor{RowTint}20 & \textbf{Palladium} & 钯\;\textcolor{MutedInk}{\scriptsize(bǎ)} & \symbox \\
+21 & \textbf{Magnesium} & 镁\;\textcolor{MutedInk}{\scriptsize(měi)} & \symbox \\
+\rowcolor{RowTint}22 & \textbf{Yttrium} & 钇\;\textcolor{MutedInk}{\scriptsize(yǐ)} & \symbox \\
+23 & \textbf{Thorium} & 钍\;\textcolor{MutedInk}{\scriptsize(tǔ)} & \symbox \\
+\rowcolor{RowTint}24 & \textbf{Actinium} & 锕\;\textcolor{MutedInk}{\scriptsize(ā)} & \symbox \\
+25 & \textbf{Vanadium} & 钒\;\textcolor{MutedInk}{\scriptsize(fán)} & \symbox \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}L{2.75cm}L{3.35cm}C{1.55cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{English Name}} &
+\textcolor{white}{\textbf{中文 (Pīnyīn)}} &
+\textcolor{white}{\textbf{Symbol}} \\
+26 & \textbf{Barium} & 钡\;\textcolor{MutedInk}{\scriptsize(bèi)} & \symbox \\
+\rowcolor{RowTint}27 & \textbf{Einsteinium} & 锿\;\textcolor{MutedInk}{\scriptsize(āi)} & \symbox \\
+28 & \textbf{Cobalt} & 钴\;\textcolor{MutedInk}{\scriptsize(gǔ)} & \symbox \\
+\rowcolor{RowTint}29 & \textbf{Ytterbium} & 镱\;\textcolor{MutedInk}{\scriptsize(yì)} & \symbox \\
+30 & \textbf{Uranium} & 铀\;\textcolor{MutedInk}{\scriptsize(yóu)} & \symbox \\
+\rowcolor{RowTint}31 & \textbf{Fermium} & 镄\;\textcolor{MutedInk}{\scriptsize(fèi)} & \symbox \\
+32 & \textbf{Francium} & 钫\;\textcolor{MutedInk}{\scriptsize(fāng)} & \symbox \\
+\rowcolor{RowTint}33 & \textbf{Gold} & 金\;\textcolor{MutedInk}{\scriptsize(jīn)} & \symbox \\
+34 & \textbf{Berkelium} & 锫\;\textcolor{MutedInk}{\scriptsize(péi)} & \symbox \\
+\rowcolor{RowTint}35 & \textbf{Chromium} & 铬\;\textcolor{MutedInk}{\scriptsize(gè)} & \symbox \\
+36 & \textbf{Indium} & 铟\;\textcolor{MutedInk}{\scriptsize(yīn)} & \symbox \\
+\rowcolor{RowTint}37 & \textbf{Molybdenum} & 钼\;\textcolor{MutedInk}{\scriptsize(mù)} & \symbox \\
+38 & \textbf{Osmium} & 锇\;\textcolor{MutedInk}{\scriptsize(é)} & \symbox \\
+\rowcolor{RowTint}39 & \textbf{Sulfur} & 硫\;\textcolor{MutedInk}{\scriptsize(liú)} & \symbox \\
+40 & \textbf{Cadmium} & 镉\;\textcolor{MutedInk}{\scriptsize(gé)} & \symbox \\
+\rowcolor{RowTint}41 & \textbf{Rhenium} & 铼\;\textcolor{MutedInk}{\scriptsize(lái)} & \symbox \\
+42 & \textbf{Aluminum} & 铝\;\textcolor{MutedInk}{\scriptsize(lǚ)} & \symbox \\
+\rowcolor{RowTint}43 & \textbf{Thulium} & 铥\;\textcolor{MutedInk}{\scriptsize(diū)} & \symbox \\
+44 & \textbf{Neon} & 氖\;\textcolor{MutedInk}{\scriptsize(nǎi)} & \symbox \\
+\rowcolor{RowTint}45 & \textbf{Mercury} & 汞\;\textcolor{MutedInk}{\scriptsize(gǒng)} & \symbox \\
+46 & \textbf{Carbon} & 碳\;\textcolor{MutedInk}{\scriptsize(tàn)} & \symbox \\
+\rowcolor{RowTint}47 & \textbf{Cesium} & 铯\;\textcolor{MutedInk}{\scriptsize(sè)} & \symbox \\
+48 & \textbf{Boron} & 硼\;\textcolor{MutedInk}{\scriptsize(péng)} & \symbox \\
+\rowcolor{RowTint}49 & \textbf{Bismuth} & 铋\;\textcolor{MutedInk}{\scriptsize(bì)} & \symbox \\
+50 & \textbf{Xenon} & 氙\;\textcolor{MutedInk}{\scriptsize(xiān)} & \symbox \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 2: QUIZ 1 (PART 2 OF 2) — FULL NAME -> SYMBOL (#51-100)
+% ============================================================================
+\quizheader{Quiz 1 (Page 2/2): Full Name\arr Symbol (Questions 51–100)}{All 100 Elements (Shuffled) · English + 中文 / Pīnyīn Given}{50}{Directions: Continue writing the chemical symbol for each element. Combine Page 1 + Page 2 for a full 100-point score.}
+
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{4pt}
+\small
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}L{2.75cm}L{3.35cm}C{1.55cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{English Name}} &
+\textcolor{white}{\textbf{中文 (Pīnyīn)}} &
+\textcolor{white}{\textbf{Symbol}} \\
+51 & \textbf{Terbium} & 铽\;\textcolor{MutedInk}{\scriptsize(tè)} & \symbox \\
+\rowcolor{RowTint}52 & \textbf{Germanium} & 锗\;\textcolor{MutedInk}{\scriptsize(zhě)} & \symbox \\
+53 & \textbf{Iridium} & 铱\;\textcolor{MutedInk}{\scriptsize(yī)} & \symbox \\
+\rowcolor{RowTint}54 & \textbf{Protactinium} & 镤\;\textcolor{MutedInk}{\scriptsize(pú)} & \symbox \\
+55 & \textbf{Tantalum} & 钽\;\textcolor{MutedInk}{\scriptsize(tǎn)} & \symbox \\
+\rowcolor{RowTint}56 & \textbf{Antimony} & 锑\;\textcolor{MutedInk}{\scriptsize(tī)} & \symbox \\
+57 & \textbf{Neodymium} & 钕\;\textcolor{MutedInk}{\scriptsize(nǚ)} & \symbox \\
+\rowcolor{RowTint}58 & \textbf{Krypton} & 氪\;\textcolor{MutedInk}{\scriptsize(kè)} & \symbox \\
+59 & \textbf{Beryllium} & 铍\;\textcolor{MutedInk}{\scriptsize(pí)} & \symbox \\
+\rowcolor{RowTint}60 & \textbf{Strontium} & 锶\;\textcolor{MutedInk}{\scriptsize(sī)} & \symbox \\
+61 & \textbf{Dysprosium} & 镝\;\textcolor{MutedInk}{\scriptsize(dī)} & \symbox \\
+\rowcolor{RowTint}62 & \textbf{Curium} & 锔\;\textcolor{MutedInk}{\scriptsize(jú)} & \symbox \\
+63 & \textbf{Nitrogen} & 氮\;\textcolor{MutedInk}{\scriptsize(dàn)} & \symbox \\
+\rowcolor{RowTint}64 & \textbf{Zirconium} & 锆\;\textcolor{MutedInk}{\scriptsize(gào)} & \symbox \\
+65 & \textbf{Lead} & 铅\;\textcolor{MutedInk}{\scriptsize(qiān)} & \symbox \\
+\rowcolor{RowTint}66 & \textbf{Samarium} & 钐\;\textcolor{MutedInk}{\scriptsize(shān)} & \symbox \\
+67 & \textbf{Americium} & 镅\;\textcolor{MutedInk}{\scriptsize(méi)} & \symbox \\
+\rowcolor{RowTint}68 & \textbf{Iron} & 铁\;\textcolor{MutedInk}{\scriptsize(tiě)} & \symbox \\
+69 & \textbf{Chlorine} & 氯\;\textcolor{MutedInk}{\scriptsize(lǜ)} & \symbox \\
+\rowcolor{RowTint}70 & \textbf{Fluorine} & 氟\;\textcolor{MutedInk}{\scriptsize(fú)} & \symbox \\
+71 & \textbf{Neptunium} & 镎\;\textcolor{MutedInk}{\scriptsize(ná)} & \symbox \\
+\rowcolor{RowTint}72 & \textbf{Calcium} & 钙\;\textcolor{MutedInk}{\scriptsize(gài)} & \symbox \\
+73 & \textbf{Silicon} & 硅\;\textcolor{MutedInk}{\scriptsize(guī)} & \symbox \\
+\rowcolor{RowTint}74 & \textbf{Nickel} & 镍\;\textcolor{MutedInk}{\scriptsize(niè)} & \symbox \\
+75 & \textbf{Europium} & 铕\;\textcolor{MutedInk}{\scriptsize(yǒu)} & \symbox \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}L{2.75cm}L{3.35cm}C{1.55cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{English Name}} &
+\textcolor{white}{\textbf{中文 (Pīnyīn)}} &
+\textcolor{white}{\textbf{Symbol}} \\
+76 & \textbf{Tellurium} & 碲\;\textcolor{MutedInk}{\scriptsize(dì)} & \symbox \\
+\rowcolor{RowTint}77 & \textbf{Tin} & 锡\;\textcolor{MutedInk}{\scriptsize(xī)} & \symbox \\
+78 & \textbf{Phosphorus} & 磷\;\textcolor{MutedInk}{\scriptsize(lín)} & \symbox \\
+\rowcolor{RowTint}79 & \textbf{Titanium} & 钛\;\textcolor{MutedInk}{\scriptsize(tài)} & \symbox \\
+80 & \textbf{Thallium} & 铊\;\textcolor{MutedInk}{\scriptsize(tā)} & \symbox \\
+\rowcolor{RowTint}81 & \textbf{Rhodium} & 铑\;\textcolor{MutedInk}{\scriptsize(lǎo)} & \symbox \\
+82 & \textbf{Promethium} & 钷\;\textcolor{MutedInk}{\scriptsize(pǒ)} & \symbox \\
+\rowcolor{RowTint}83 & \textbf{Iodine} & 碘\;\textcolor{MutedInk}{\scriptsize(diǎn)} & \symbox \\
+84 & \textbf{Sodium} & 钠\;\textcolor{MutedInk}{\scriptsize(nà)} & \symbox \\
+\rowcolor{RowTint}85 & \textbf{Hafnium} & 铪\;\textcolor{MutedInk}{\scriptsize(hā)} & \symbox \\
+86 & \textbf{Zinc} & 锌\;\textcolor{MutedInk}{\scriptsize(xīn)} & \symbox \\
+\rowcolor{RowTint}87 & \textbf{Silver} & 银\;\textcolor{MutedInk}{\scriptsize(yín)} & \symbox \\
+88 & \textbf{Rubidium} & 铷\;\textcolor{MutedInk}{\scriptsize(rú)} & \symbox \\
+\rowcolor{RowTint}89 & \textbf{Gadolinium} & 钆\;\textcolor{MutedInk}{\scriptsize(gá)} & \symbox \\
+90 & \textbf{Copper} & 铜\;\textcolor{MutedInk}{\scriptsize(tóng)} & \symbox \\
+\rowcolor{RowTint}91 & \textbf{Cerium} & 铈\;\textcolor{MutedInk}{\scriptsize(shì)} & \symbox \\
+92 & \textbf{Praseodymium} & 镨\;\textcolor{MutedInk}{\scriptsize(pǔ)} & \symbox \\
+\rowcolor{RowTint}93 & \textbf{Helium} & 氦\;\textcolor{MutedInk}{\scriptsize(hài)} & \symbox \\
+94 & \textbf{Plutonium} & 钚\;\textcolor{MutedInk}{\scriptsize(bù)} & \symbox \\
+\rowcolor{RowTint}95 & \textbf{Selenium} & 硒\;\textcolor{MutedInk}{\scriptsize(xī)} & \symbox \\
+96 & \textbf{Hydrogen} & 氢\;\textcolor{MutedInk}{\scriptsize(qīng)} & \symbox \\
+\rowcolor{RowTint}97 & \textbf{Radium} & 镭\;\textcolor{MutedInk}{\scriptsize(léi)} & \symbox \\
+98 & \textbf{Gallium} & 镓\;\textcolor{MutedInk}{\scriptsize(jiā)} & \symbox \\
+\rowcolor{RowTint}99 & \textbf{Platinum} & 铂\;\textcolor{MutedInk}{\scriptsize(bó)} & \symbox \\
+100 & \textbf{Manganese} & 锰\;\textcolor{MutedInk}{\scriptsize(měng)} & \symbox \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 3: QUIZ 2 (PART 1 OF 2) — SYMBOL -> FULL NAME (#1-50)
+% ============================================================================
+\quizheader{Quiz 2 (Page 1/2): Symbol\arr Full Name (Questions 1–50)}{All 100 Elements (New Shuffle) · Write English Name (+ Optional 中文 / Pīnyīn)}{50}{Directions: Write the full English element name for each symbol. Optional bonus column: write the Chinese character and/or Pīnyīn.}
+
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{4pt}
+\small
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}C{1.2cm}L{3.85cm}L{2.5cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English Full Name}} &
+\textcolor{white}{\textbf{中文 / Pīnyīn}} \\
+1 & \symbadge{Ho} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}2 & \symbadge{Yb} & \writeline{3.7cm} & \writeline{2.35cm} \\
+3 & \symbadge{Cm} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}4 & \symbadge{Sn} & \writeline{3.7cm} & \writeline{2.35cm} \\
+5 & \symbadge{Ac} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}6 & \symbadge{Mo} & \writeline{3.7cm} & \writeline{2.35cm} \\
+7 & \symbadge{Cd} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}8 & \symbadge{Ir} & \writeline{3.7cm} & \writeline{2.35cm} \\
+9 & \symbadge{Te} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}10 & \symbadge{Rb} & \writeline{3.7cm} & \writeline{2.35cm} \\
+11 & \symbadge{Se} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}12 & \symbadge{Au} & \writeline{3.7cm} & \writeline{2.35cm} \\
+13 & \symbadge{Dy} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}14 & \symbadge{Tm} & \writeline{3.7cm} & \writeline{2.35cm} \\
+15 & \symbadge{H} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}16 & \symbadge{Xe} & \writeline{3.7cm} & \writeline{2.35cm} \\
+17 & \symbadge{La} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}18 & \symbadge{V} & \writeline{3.7cm} & \writeline{2.35cm} \\
+19 & \symbadge{B} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}20 & \symbadge{I} & \writeline{3.7cm} & \writeline{2.35cm} \\
+21 & \symbadge{Lu} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}22 & \symbadge{Fm} & \writeline{3.7cm} & \writeline{2.35cm} \\
+23 & \symbadge{Tl} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}24 & \symbadge{Pa} & \writeline{3.7cm} & \writeline{2.35cm} \\
+25 & \symbadge{Cs} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}C{1.2cm}L{3.85cm}L{2.5cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English Full Name}} &
+\textcolor{white}{\textbf{中文 / Pīnyīn}} \\
+26 & \symbadge{P} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}27 & \symbadge{Er} & \writeline{3.7cm} & \writeline{2.35cm} \\
+28 & \symbadge{Ti} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}29 & \symbadge{Hf} & \writeline{3.7cm} & \writeline{2.35cm} \\
+30 & \symbadge{Ar} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}31 & \symbadge{Tc} & \writeline{3.7cm} & \writeline{2.35cm} \\
+32 & \symbadge{Zr} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}33 & \symbadge{Ge} & \writeline{3.7cm} & \writeline{2.35cm} \\
+34 & \symbadge{Mg} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}35 & \symbadge{Fe} & \writeline{3.7cm} & \writeline{2.35cm} \\
+36 & \symbadge{Cl} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}37 & \symbadge{Am} & \writeline{3.7cm} & \writeline{2.35cm} \\
+38 & \symbadge{Po} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}39 & \symbadge{Tb} & \writeline{3.7cm} & \writeline{2.35cm} \\
+40 & \symbadge{O} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}41 & \symbadge{Cf} & \writeline{3.7cm} & \writeline{2.35cm} \\
+42 & \symbadge{Np} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}43 & \symbadge{C} & \writeline{3.7cm} & \writeline{2.35cm} \\
+44 & \symbadge{Be} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}45 & \symbadge{Ce} & \writeline{3.7cm} & \writeline{2.35cm} \\
+46 & \symbadge{K} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}47 & \symbadge{W} & \writeline{3.7cm} & \writeline{2.35cm} \\
+48 & \symbadge{Co} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}49 & \symbadge{Ra} & \writeline{3.7cm} & \writeline{2.35cm} \\
+50 & \symbadge{Mn} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 4: QUIZ 2 (PART 2 OF 2) — SYMBOL -> FULL NAME (#51-100)
+% ============================================================================
+\quizheader{Quiz 2 (Page 2/2): Symbol\arr Full Name (Questions 51–100)}{All 100 Elements (New Shuffle) · Write English Name (+ Optional 中文 / Pīnyīn)}{50}{Directions: Continue writing the full English element name for each symbol. Watch tricky spellings: Phosphorus, Fluorine, Praseodymium, Protactinium.}
+
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{4pt}
+\small
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}C{1.2cm}L{3.85cm}L{2.5cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English Full Name}} &
+\textcolor{white}{\textbf{中文 / Pīnyīn}} \\
+51 & \symbadge{Rn} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}52 & \symbadge{N} & \writeline{3.7cm} & \writeline{2.35cm} \\
+53 & \symbadge{Nd} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}54 & \symbadge{Zn} & \writeline{3.7cm} & \writeline{2.35cm} \\
+55 & \symbadge{Sc} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}56 & \symbadge{Rh} & \writeline{3.7cm} & \writeline{2.35cm} \\
+57 & \symbadge{Sb} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}58 & \symbadge{Ag} & \writeline{3.7cm} & \writeline{2.35cm} \\
+59 & \symbadge{Pd} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}60 & \symbadge{Ta} & \writeline{3.7cm} & \writeline{2.35cm} \\
+61 & \symbadge{Th} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}62 & \symbadge{Na} & \writeline{3.7cm} & \writeline{2.35cm} \\
+63 & \symbadge{S} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}64 & \symbadge{Si} & \writeline{3.7cm} & \writeline{2.35cm} \\
+65 & \symbadge{Cr} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}66 & \symbadge{F} & \writeline{3.7cm} & \writeline{2.35cm} \\
+67 & \symbadge{Ga} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}68 & \symbadge{Pu} & \writeline{3.7cm} & \writeline{2.35cm} \\
+69 & \symbadge{Y} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}70 & \symbadge{Ne} & \writeline{3.7cm} & \writeline{2.35cm} \\
+71 & \symbadge{Li} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}72 & \symbadge{Pb} & \writeline{3.7cm} & \writeline{2.35cm} \\
+73 & \symbadge{Hg} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}74 & \symbadge{Ba} & \writeline{3.7cm} & \writeline{2.35cm} \\
+75 & \symbadge{Cu} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{tabular}{@{}C{0.55cm}C{1.2cm}L{3.85cm}L{2.5cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{\#}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English Full Name}} &
+\textcolor{white}{\textbf{中文 / Pīnyīn}} \\
+76 & \symbadge{Eu} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}77 & \symbadge{Ca} & \writeline{3.7cm} & \writeline{2.35cm} \\
+78 & \symbadge{U} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}79 & \symbadge{Al} & \writeline{3.7cm} & \writeline{2.35cm} \\
+80 & \symbadge{Ru} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}81 & \symbadge{Bi} & \writeline{3.7cm} & \writeline{2.35cm} \\
+82 & \symbadge{As} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}83 & \symbadge{Re} & \writeline{3.7cm} & \writeline{2.35cm} \\
+84 & \symbadge{Sm} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}85 & \symbadge{Os} & \writeline{3.7cm} & \writeline{2.35cm} \\
+86 & \symbadge{Bk} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}87 & \symbadge{Fr} & \writeline{3.7cm} & \writeline{2.35cm} \\
+88 & \symbadge{Es} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}89 & \symbadge{Br} & \writeline{3.7cm} & \writeline{2.35cm} \\
+90 & \symbadge{At} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}91 & \symbadge{Pr} & \writeline{3.7cm} & \writeline{2.35cm} \\
+92 & \symbadge{Nb} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}93 & \symbadge{Pm} & \writeline{3.7cm} & \writeline{2.35cm} \\
+94 & \symbadge{In} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}95 & \symbadge{Ni} & \writeline{3.7cm} & \writeline{2.35cm} \\
+96 & \symbadge{Pt} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}97 & \symbadge{Sr} & \writeline{3.7cm} & \writeline{2.35cm} \\
+98 & \symbadge{Gd} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\rowcolor{RowTint}99 & \symbadge{Kr} & \writeline{3.7cm} & \writeline{2.35cm} \\
+100 & \symbadge{He} & \writeline{3.7cm} & \writeline{2.35cm} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 5: QUIZ 3 (PART A) — PURE ENGLISH EXAM MODE: FULL NAME -> SYMBOL (50)
+% ============================================================================
+\quizheader{Quiz 3A: Pure English Exam Mode — Full Name\arr Symbol}{No Chinese Hints · 50 Elements (Half of 1–100, incl. Na, Fe, Ag, Sb, Au, Pb)}{50}{Directions: Simulates an English-only California high school exam. Write the exact chemical symbol in each box. Suggested time: 6 minutes.}
+
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{5pt}
+\small
+
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\begin{tabular}{@{}C{0.85cm}L{4.55cm}C{2.45cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{English Full Name}} &
+\textcolor{white}{\textbf{Symbol}} \\
+A1 & \textbf{Germanium} & \symboxwide \\
+\rowcolor{RowTint}A2 & \textbf{Lead} & \symboxwide \\
+A3 & \textbf{Indium} & \symboxwide \\
+\rowcolor{RowTint}A4 & \textbf{Thallium} & \symboxwide \\
+A5 & \textbf{Bismuth} & \symboxwide \\
+\rowcolor{RowTint}A6 & \textbf{Gadolinium} & \symboxwide \\
+A7 & \textbf{Actinium} & \symboxwide \\
+\rowcolor{RowTint}A8 & \textbf{Selenium} & \symboxwide \\
+A9 & \textbf{Europium} & \symboxwide \\
+\rowcolor{RowTint}A10 & \textbf{Neptunium} & \symboxwide \\
+A11 & \textbf{Cadmium} & \symboxwide \\
+\rowcolor{RowTint}A12 & \textbf{Fermium} & \symboxwide \\
+A13 & \textbf{Zinc} & \symboxwide \\
+\rowcolor{RowTint}A14 & \textbf{Americium} & \symboxwide \\
+A15 & \textbf{Hydrogen} & \symboxwide \\
+\rowcolor{RowTint}A16 & \textbf{Nickel} & \symboxwide \\
+A17 & \textbf{Barium} & \symboxwide \\
+\rowcolor{RowTint}A18 & \textbf{Californium} & \symboxwide \\
+A19 & \textbf{Iron} & \symboxwide \\
+\rowcolor{RowTint}A20 & \textbf{Strontium} & \symboxwide \\
+A21 & \textbf{Promethium} & \symboxwide \\
+\rowcolor{RowTint}A22 & \textbf{Carbon} & \symboxwide \\
+A23 & \textbf{Thulium} & \symboxwide \\
+\rowcolor{RowTint}A24 & \textbf{Helium} & \symboxwide \\
+A25 & \textbf{Calcium} & \symboxwide \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\begin{tabular}{@{}C{0.85cm}L{4.55cm}C{2.45cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{English Full Name}} &
+\textcolor{white}{\textbf{Symbol}} \\
+A26 & \textbf{Gold} & \symboxwide \\
+\rowcolor{RowTint}A27 & \textbf{Lanthanum} & \symboxwide \\
+A28 & \textbf{Boron} & \symboxwide \\
+\rowcolor{RowTint}A29 & \textbf{Gallium} & \symboxwide \\
+A30 & \textbf{Arsenic} & \symboxwide \\
+\rowcolor{RowTint}A31 & \textbf{Cobalt} & \symboxwide \\
+A32 & \textbf{Francium} & \symboxwide \\
+\rowcolor{RowTint}A33 & \textbf{Xenon} & \symboxwide \\
+A34 & \textbf{Terbium} & \symboxwide \\
+\rowcolor{RowTint}A35 & \textbf{Cerium} & \symboxwide \\
+A36 & \textbf{Thorium} & \symboxwide \\
+\rowcolor{RowTint}A37 & \textbf{Protactinium} & \symboxwide \\
+A38 & \textbf{Osmium} & \symboxwide \\
+\rowcolor{RowTint}A39 & \textbf{Samarium} & \symboxwide \\
+A40 & \textbf{Yttrium} & \symboxwide \\
+\rowcolor{RowTint}A41 & \textbf{Silver} & \symboxwide \\
+A42 & \textbf{Sodium} & \symboxwide \\
+\rowcolor{RowTint}A43 & \textbf{Niobium} & \symboxwide \\
+A44 & \textbf{Magnesium} & \symboxwide \\
+\rowcolor{RowTint}A45 & \textbf{Nitrogen} & \symboxwide \\
+A46 & \textbf{Radon} & \symboxwide \\
+\rowcolor{RowTint}A47 & \textbf{Polonium} & \symboxwide \\
+A48 & \textbf{Praseodymium} & \symboxwide \\
+\rowcolor{RowTint}A49 & \textbf{Antimony} & \symboxwide \\
+A50 & \textbf{Lithium} & \symboxwide \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 6: QUIZ 3 (PART B) — PURE ENGLISH EXAM MODE: SYMBOL -> FULL NAME (50)
+% ============================================================================
+\quizheader{Quiz 3B: Pure English Exam Mode — Symbol\arr Full Name}{No Chinese Hints · Remaining 50 Elements (incl. K, Cu, Sn, W, Hg)}{50}{Directions: Write the exact English spelling for each chemical symbol. Combined with Quiz 3A, this tests all 100 elements once with zero Chinese clues.}
+
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{5pt}
+\small
+
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\begin{tabular}{@{}C{0.85cm}C{1.35cm}L{5.65cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English Full Name}} \\
+B1 & \symbadge{Yb} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B2 & \symbadge{Si} & \writeline{5.25cm} \\
+B3 & \symbadge{Ne} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B4 & \symbadge{P} & \writeline{5.25cm} \\
+B5 & \symbadge{Ho} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B6 & \symbadge{O} & \writeline{5.25cm} \\
+B7 & \symbadge{Sn} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B8 & \symbadge{Ar} & \writeline{5.25cm} \\
+B9 & \symbadge{Ti} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B10 & \symbadge{I} & \writeline{5.25cm} \\
+B11 & \symbadge{At} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B12 & \symbadge{Tc} & \writeline{5.25cm} \\
+B13 & \symbadge{S} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B14 & \symbadge{Sc} & \writeline{5.25cm} \\
+B15 & \symbadge{Hf} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B16 & \symbadge{Cr} & \writeline{5.25cm} \\
+B17 & \symbadge{K} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B18 & \symbadge{Es} & \writeline{5.25cm} \\
+B19 & \symbadge{Pu} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B20 & \symbadge{Pd} & \writeline{5.25cm} \\
+B21 & \symbadge{Te} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B22 & \symbadge{Mo} & \writeline{5.25cm} \\
+B23 & \symbadge{Ta} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B24 & \symbadge{F} & \writeline{5.25cm} \\
+B25 & \symbadge{Cs} & \writeline{5.25cm} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\begin{tabular}{@{}C{0.85cm}C{1.35cm}L{5.65cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English Full Name}} \\
+B26 & \symbadge{Rh} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B27 & \symbadge{Dy} & \writeline{5.25cm} \\
+B28 & \symbadge{Kr} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B29 & \symbadge{Ru} & \writeline{5.25cm} \\
+B30 & \symbadge{Lu} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B31 & \symbadge{Ra} & \writeline{5.25cm} \\
+B32 & \symbadge{Al} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B33 & \symbadge{U} & \writeline{5.25cm} \\
+B34 & \symbadge{Be} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B35 & \symbadge{W} & \writeline{5.25cm} \\
+B36 & \symbadge{Nd} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B37 & \symbadge{Zr} & \writeline{5.25cm} \\
+B38 & \symbadge{Pt} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B39 & \symbadge{Ir} & \writeline{5.25cm} \\
+B40 & \symbadge{Er} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B41 & \symbadge{Cm} & \writeline{5.25cm} \\
+B42 & \symbadge{Rb} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B43 & \symbadge{V} & \writeline{5.25cm} \\
+B44 & \symbadge{Bk} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B45 & \symbadge{Cu} & \writeline{5.25cm} \\
+B46 & \symbadge{Br} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B47 & \symbadge{Cl} & \writeline{5.25cm} \\
+B48 & \symbadge{Re} & \writeline{5.25cm} \\
+\rowcolor{RowTint}B49 & \symbadge{Mn} & \writeline{5.25cm} \\
+B50 & \symbadge{Hg} & \writeline{5.25cm} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 7: QUIZ 4 — HIGH-YIELD EXAM SPOTLIGHT (11 LATIN + CONFUSABLES + CA)
+% ============================================================================
+\quizheader{Quiz 4: High-Yield Exam Spotlight Drill}{11 Latin Symbols · 10 Confusable Groups · California \& Record-Holder Elements}{28}{Directions: These are the exact symbols students lose the most exam points on. Master every box on this page to lock in an A!}
+
+% Section A: 11 Latin-Root Symbols
+{\small\bfseries\textcolor{NavyAccent}{Section A: All 11 Non-English / Latin-Root Symbols + 2 Room-Temp Liquids (12 pts)}}\\[4pt]
+\renewcommand{\arraystretch}{1.82}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\begin{tabular}{@{}C{0.65cm}L{3.05cm}L{2.35cm}C{2.15cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Element}} &
+\textcolor{white}{\textbf{Origin}} &
+\textcolor{white}{\textbf{Symbol}} \\
+L1 & \textbf{Sodium} (钠) & \textit{Natrium} & \symboxsm \\
+\rowcolor{RowTint}L2 & \textbf{Potassium} (钾) & \textit{Kalium} & \symboxsm \\
+L3 & \textbf{Iron} (铁) & \textit{Ferrum} & \symboxsm \\
+\rowcolor{RowTint}L4 & \textbf{Copper} (铜) & \textit{Cuprum} & \symboxsm \\
+L5 & \textbf{Silver} (银) & \textit{Argentum} & \symboxsm \\
+\rowcolor{RowTint}L6 & \textbf{Tin} (锡) & \textit{Stannum} & \symboxsm \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\begin{tabular}{@{}C{0.65cm}L{3.05cm}L{2.35cm}C{2.15cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Element}} &
+\textcolor{white}{\textbf{Origin}} &
+\textcolor{white}{\textbf{Symbol}} \\
+L7 & \textbf{Antimony} (锑) & \textit{Stibium} & \symboxsm \\
+\rowcolor{RowTint}L8 & \textbf{Tungsten} (钨) & \textit{Wolfram} & \symboxsm \\
+L9 & \textbf{Gold} (金) & \textit{Aurum} & \symboxsm \\
+\rowcolor{RowTint}L10 & \textbf{Mercury} (汞) & \textit{Hydrargyrum} & \symboxsm \\
+L11 & \textbf{Lead} (铅) & \textit{Plumbum} & \symboxsm \\
+\rowcolor{CalloutBg}L12 & \textbf{Only 2 Liquids (25°C)} & \textit{Bromine / Mercury} & \symboxxs\,/\,\symboxxs \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\vspace{10pt}
+
+% Section B: 10 Confusable Symbol Families
+{\small\bfseries\textcolor{NavyAccent}{Section B: Easily Confused Element Groups — Write Symbols in Exact Order (10 pts)}}\\[4pt]
+\renewcommand{\arraystretch}{2.00}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabular}{@{}C{0.85cm}L{9.45cm}C{7.9cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Confusable Elements (in order)}} &
+\textcolor{white}{\textbf{Symbols}} \\
+\textbf{D1} & Magnesium / Manganese / Molybdenum & \symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\rowcolor{RowTint}\textbf{D2} & Sulfur / Silicon / Scandium / Selenium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\textbf{D3} & Silver / Gold / Arsenic / Argon & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\rowcolor{RowTint}\textbf{D4} & Boron / Beryllium / Barium / Bismuth & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\textbf{D5} & Carbon / Calcium / Chlorine / Chromium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\rowcolor{RowTint}\textbf{D6} & Cobalt / Copper / Cesium / Cadmium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\textbf{D7} & Phosphorus / Lead / Platinum / Plutonium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\rowcolor{RowTint}\textbf{D8} & Titanium / Tin / Tungsten / Thorium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\textbf{D9} & Thallium / Tellurium / Terbium / Thulium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\rowcolor{RowTint}\textbf{D10} & Yttrium / Ytterbium / Erbium / Europium & \symboxxs\,/\,\symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+
+\vspace{10pt}
+
+% Section C: California Connections & Record Holders
+\begin{tcolorbox}[
+  colback=NavySoft!55,
+  colframe=NavyAccent,
+  boxrule=0.75pt,
+  arc=4pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  title={\small\bfseries Section C: Famous Names, California Discoveries \& Extreme Record Holders (6 pts)},
+  coltitle=white,
+  colbacktitle=NavyAccent
+]
+\renewcommand{\arraystretch}{1.82}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\noindent
+\begin{minipage}[t]{0.495\linewidth}
+\begin{tabular}{@{}L{0.48cm}L{4.75cm}C{3.18cm}@{}}
+\textbf{E1} & UC Berkeley discoveries (97 \& 98) & \symboxsm\,/\,\symboxsm \\
+\textbf{E2} & 3 Planet-named actinides (92–94) & \symboxxs\,/\,\symboxxs\,/\,\symboxxs \\
+\textbf{E3} & Einstein (\#99) \& Fermi (\#100) & \symboxsm\,/\,\symboxsm \\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{tabular}{@{}L{0.48cm}L{5.15cm}C{2.72cm}@{}}
+\textbf{E4} & Marie \& Pierre Curie (84 \& 96) & \symboxsm\,/\,\symboxsm \\
+\textbf{E5} & Highest melting pt \& Densest metal & \symboxsm\,/\,\symboxsm \\
+\textbf{E6} & Lightest gas (\#1) \& metal (\#3) & \symboxsm\,/\,\symboxsm \\
+\end{tabular}
+\end{minipage}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% PAGE 8: ANSWER KEYS FOR QUIZ 1 & QUIZ 2 (1-100 EACH)
+% ============================================================================
+\begin{tcolorbox}[
+  colback=NavyAccent,
+  colframe=NavyAccent,
+  boxrule=0pt,
+  arc=4pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  after skip=8pt
+]
+  {\large\bfseries\textcolor{white}{Answer Key (Part 1/2): Quiz 1 \& Quiz 2}}
+  \hfill
+  {\footnotesize\textcolor{NavySoft}{Detach before giving quiz sheets}}
+\end{tcolorbox}
+
+{\small\bfseries\textcolor{NavyAccent}{Quiz 1 Key — Full Name\arr Symbol (Questions 1–100)}}\\[3pt]
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{XXXXXXXXXX}
+\arrayrulecolor{BorderGray}\toprule
+\textcolor{MutedInk}{1.} \textbf{Ar} & \textcolor{MutedInk}{2.} \textbf{W} & \textcolor{MutedInk}{3.} \textbf{La} & \textcolor{MutedInk}{4.} \textbf{Er} & \textcolor{MutedInk}{5.} \textbf{Rn} & \textcolor{MutedInk}{6.} \textbf{Tc} & \textcolor{MutedInk}{7.} \textbf{Lu} & \textcolor{MutedInk}{8.} \textbf{Br} & \textcolor{MutedInk}{9.} \textbf{Li} & \textcolor{MutedInk}{10.} \textbf{Po} \\
+\textcolor{MutedInk}{11.} \textbf{At} & \textcolor{MutedInk}{12.} \textbf{As} & \textcolor{MutedInk}{13.} \textbf{K} & \textcolor{MutedInk}{14.} \textbf{Ho} & \textcolor{MutedInk}{15.} \textbf{O} & \textcolor{MutedInk}{16.} \textbf{Ru} & \textcolor{MutedInk}{17.} \textbf{Cf} & \textcolor{MutedInk}{18.} \textbf{Nb} & \textcolor{MutedInk}{19.} \textbf{Sc} & \textcolor{MutedInk}{20.} \textbf{Pd} \\
+\textcolor{MutedInk}{21.} \textbf{Mg} & \textcolor{MutedInk}{22.} \textbf{Y} & \textcolor{MutedInk}{23.} \textbf{Th} & \textcolor{MutedInk}{24.} \textbf{Ac} & \textcolor{MutedInk}{25.} \textbf{V} & \textcolor{MutedInk}{26.} \textbf{Ba} & \textcolor{MutedInk}{27.} \textbf{Es} & \textcolor{MutedInk}{28.} \textbf{Co} & \textcolor{MutedInk}{29.} \textbf{Yb} & \textcolor{MutedInk}{30.} \textbf{U} \\
+\textcolor{MutedInk}{31.} \textbf{Fm} & \textcolor{MutedInk}{32.} \textbf{Fr} & \textcolor{MutedInk}{33.} \textbf{Au} & \textcolor{MutedInk}{34.} \textbf{Bk} & \textcolor{MutedInk}{35.} \textbf{Cr} & \textcolor{MutedInk}{36.} \textbf{In} & \textcolor{MutedInk}{37.} \textbf{Mo} & \textcolor{MutedInk}{38.} \textbf{Os} & \textcolor{MutedInk}{39.} \textbf{S} & \textcolor{MutedInk}{40.} \textbf{Cd} \\
+\textcolor{MutedInk}{41.} \textbf{Re} & \textcolor{MutedInk}{42.} \textbf{Al} & \textcolor{MutedInk}{43.} \textbf{Tm} & \textcolor{MutedInk}{44.} \textbf{Ne} & \textcolor{MutedInk}{45.} \textbf{Hg} & \textcolor{MutedInk}{46.} \textbf{C} & \textcolor{MutedInk}{47.} \textbf{Cs} & \textcolor{MutedInk}{48.} \textbf{B} & \textcolor{MutedInk}{49.} \textbf{Bi} & \textcolor{MutedInk}{50.} \textbf{Xe} \\
+\textcolor{MutedInk}{51.} \textbf{Tb} & \textcolor{MutedInk}{52.} \textbf{Ge} & \textcolor{MutedInk}{53.} \textbf{Ir} & \textcolor{MutedInk}{54.} \textbf{Pa} & \textcolor{MutedInk}{55.} \textbf{Ta} & \textcolor{MutedInk}{56.} \textbf{Sb} & \textcolor{MutedInk}{57.} \textbf{Nd} & \textcolor{MutedInk}{58.} \textbf{Kr} & \textcolor{MutedInk}{59.} \textbf{Be} & \textcolor{MutedInk}{60.} \textbf{Sr} \\
+\textcolor{MutedInk}{61.} \textbf{Dy} & \textcolor{MutedInk}{62.} \textbf{Cm} & \textcolor{MutedInk}{63.} \textbf{N} & \textcolor{MutedInk}{64.} \textbf{Zr} & \textcolor{MutedInk}{65.} \textbf{Pb} & \textcolor{MutedInk}{66.} \textbf{Sm} & \textcolor{MutedInk}{67.} \textbf{Am} & \textcolor{MutedInk}{68.} \textbf{Fe} & \textcolor{MutedInk}{69.} \textbf{Cl} & \textcolor{MutedInk}{70.} \textbf{F} \\
+\textcolor{MutedInk}{71.} \textbf{Np} & \textcolor{MutedInk}{72.} \textbf{Ca} & \textcolor{MutedInk}{73.} \textbf{Si} & \textcolor{MutedInk}{74.} \textbf{Ni} & \textcolor{MutedInk}{75.} \textbf{Eu} & \textcolor{MutedInk}{76.} \textbf{Te} & \textcolor{MutedInk}{77.} \textbf{Sn} & \textcolor{MutedInk}{78.} \textbf{P} & \textcolor{MutedInk}{79.} \textbf{Ti} & \textcolor{MutedInk}{80.} \textbf{Tl} \\
+\textcolor{MutedInk}{81.} \textbf{Rh} & \textcolor{MutedInk}{82.} \textbf{Pm} & \textcolor{MutedInk}{83.} \textbf{I} & \textcolor{MutedInk}{84.} \textbf{Na} & \textcolor{MutedInk}{85.} \textbf{Hf} & \textcolor{MutedInk}{86.} \textbf{Zn} & \textcolor{MutedInk}{87.} \textbf{Ag} & \textcolor{MutedInk}{88.} \textbf{Rb} & \textcolor{MutedInk}{89.} \textbf{Gd} & \textcolor{MutedInk}{90.} \textbf{Cu} \\
+\textcolor{MutedInk}{91.} \textbf{Ce} & \textcolor{MutedInk}{92.} \textbf{Pr} & \textcolor{MutedInk}{93.} \textbf{He} & \textcolor{MutedInk}{94.} \textbf{Pu} & \textcolor{MutedInk}{95.} \textbf{Se} & \textcolor{MutedInk}{96.} \textbf{H} & \textcolor{MutedInk}{97.} \textbf{Ra} & \textcolor{MutedInk}{98.} \textbf{Ga} & \textcolor{MutedInk}{99.} \textbf{Pt} & \textcolor{MutedInk}{100.} \textbf{Mn} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+
+{\small\bfseries\textcolor{NavyAccent}{Quiz 2 Key — Symbol\arr Full Name (Questions 1–100, English \& 中文)}}\\[3pt]
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{XXXXX}
+\arrayrulecolor{BorderGray}\toprule
+\textcolor{MutedInk}{1.} Holmium (钬) & \textcolor{MutedInk}{2.} Ytterbium (镱) & \textcolor{MutedInk}{3.} Curium (锔) & \textcolor{MutedInk}{4.} Tin (锡) & \textcolor{MutedInk}{5.} Actinium (锕) \\
+\textcolor{MutedInk}{6.} Molybdenum (钼) & \textcolor{MutedInk}{7.} Cadmium (镉) & \textcolor{MutedInk}{8.} Iridium (铱) & \textcolor{MutedInk}{9.} Tellurium (碲) & \textcolor{MutedInk}{10.} Rubidium (铷) \\
+\textcolor{MutedInk}{11.} Selenium (硒) & \textcolor{MutedInk}{12.} Gold (金) & \textcolor{MutedInk}{13.} Dysprosium (镝) & \textcolor{MutedInk}{14.} Thulium (铥) & \textcolor{MutedInk}{15.} Hydrogen (氢) \\
+\textcolor{MutedInk}{16.} Xenon (氙) & \textcolor{MutedInk}{17.} Lanthanum (镧) & \textcolor{MutedInk}{18.} Vanadium (钒) & \textcolor{MutedInk}{19.} Boron (硼) & \textcolor{MutedInk}{20.} Iodine (碘) \\
+\textcolor{MutedInk}{21.} Lutetium (镥) & \textcolor{MutedInk}{22.} Fermium (镄) & \textcolor{MutedInk}{23.} Thallium (铊) & \textcolor{MutedInk}{24.} Protactinium (镤) & \textcolor{MutedInk}{25.} Cesium (铯) \\
+\textcolor{MutedInk}{26.} Phosphorus (磷) & \textcolor{MutedInk}{27.} Erbium (铒) & \textcolor{MutedInk}{28.} Titanium (钛) & \textcolor{MutedInk}{29.} Hafnium (铪) & \textcolor{MutedInk}{30.} Argon (氩) \\
+\textcolor{MutedInk}{31.} Technetium (锝) & \textcolor{MutedInk}{32.} Zirconium (锆) & \textcolor{MutedInk}{33.} Germanium (锗) & \textcolor{MutedInk}{34.} Magnesium (镁) & \textcolor{MutedInk}{35.} Iron (铁) \\
+\textcolor{MutedInk}{36.} Chlorine (氯) & \textcolor{MutedInk}{37.} Americium (镅) & \textcolor{MutedInk}{38.} Polonium (钋) & \textcolor{MutedInk}{39.} Terbium (铽) & \textcolor{MutedInk}{40.} Oxygen (氧) \\
+\textcolor{MutedInk}{41.} Californium (锎) & \textcolor{MutedInk}{42.} Neptunium (镎) & \textcolor{MutedInk}{43.} Carbon (碳) & \textcolor{MutedInk}{44.} Beryllium (铍) & \textcolor{MutedInk}{45.} Cerium (铈) \\
+\textcolor{MutedInk}{46.} Potassium (钾) & \textcolor{MutedInk}{47.} Tungsten (钨) & \textcolor{MutedInk}{48.} Cobalt (钴) & \textcolor{MutedInk}{49.} Radium (镭) & \textcolor{MutedInk}{50.} Manganese (锰) \\
+\textcolor{MutedInk}{51.} Radon (氡) & \textcolor{MutedInk}{52.} Nitrogen (氮) & \textcolor{MutedInk}{53.} Neodymium (钕) & \textcolor{MutedInk}{54.} Zinc (锌) & \textcolor{MutedInk}{55.} Scandium (钪) \\
+\textcolor{MutedInk}{56.} Rhodium (铑) & \textcolor{MutedInk}{57.} Antimony (锑) & \textcolor{MutedInk}{58.} Silver (银) & \textcolor{MutedInk}{59.} Palladium (钯) & \textcolor{MutedInk}{60.} Tantalum (钽) \\
+\textcolor{MutedInk}{61.} Thorium (钍) & \textcolor{MutedInk}{62.} Sodium (钠) & \textcolor{MutedInk}{63.} Sulfur (硫) & \textcolor{MutedInk}{64.} Silicon (硅) & \textcolor{MutedInk}{65.} Chromium (铬) \\
+\textcolor{MutedInk}{66.} Fluorine (氟) & \textcolor{MutedInk}{67.} Gallium (镓) & \textcolor{MutedInk}{68.} Plutonium (钚) & \textcolor{MutedInk}{69.} Yttrium (钇) & \textcolor{MutedInk}{70.} Neon (氖) \\
+\textcolor{MutedInk}{71.} Lithium (锂) & \textcolor{MutedInk}{72.} Lead (铅) & \textcolor{MutedInk}{73.} Mercury (汞) & \textcolor{MutedInk}{74.} Barium (钡) & \textcolor{MutedInk}{75.} Copper (铜) \\
+\textcolor{MutedInk}{76.} Europium (铕) & \textcolor{MutedInk}{77.} Calcium (钙) & \textcolor{MutedInk}{78.} Uranium (铀) & \textcolor{MutedInk}{79.} Aluminum (铝) & \textcolor{MutedInk}{80.} Ruthenium (钌) \\
+\textcolor{MutedInk}{81.} Bismuth (铋) & \textcolor{MutedInk}{82.} Arsenic (砷) & \textcolor{MutedInk}{83.} Rhenium (铼) & \textcolor{MutedInk}{84.} Samarium (钐) & \textcolor{MutedInk}{85.} Osmium (锇) \\
+\textcolor{MutedInk}{86.} Berkelium (锫) & \textcolor{MutedInk}{87.} Francium (钫) & \textcolor{MutedInk}{88.} Einsteinium (锿) & \textcolor{MutedInk}{89.} Bromine (溴) & \textcolor{MutedInk}{90.} Astatine (砹) \\
+\textcolor{MutedInk}{91.} Praseodymium (镨) & \textcolor{MutedInk}{92.} Niobium (铌) & \textcolor{MutedInk}{93.} Promethium (钷) & \textcolor{MutedInk}{94.} Indium (铟) & \textcolor{MutedInk}{95.} Nickel (镍) \\
+\textcolor{MutedInk}{96.} Platinum (铂) & \textcolor{MutedInk}{97.} Strontium (锶) & \textcolor{MutedInk}{98.} Gadolinium (钆) & \textcolor{MutedInk}{99.} Krypton (氪) & \textcolor{MutedInk}{100.} Helium (氦) \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+% ============================================================================
+% PAGE 9: ANSWER KEYS FOR QUIZ 3A, QUIZ 3B & QUIZ 4 SPOTLIGHT
+% ============================================================================
+\begin{tcolorbox}[
+  colback=NavyAccent,
+  colframe=NavyAccent,
+  boxrule=0pt,
+  arc=4pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  after skip=8pt
+]
+  {\large\bfseries\textcolor{white}{Answer Key (Part 2/2): Quiz 3 (Pure English) \& Quiz 4 Spotlight}}
+  \hfill
+  {\footnotesize\textcolor{NavySoft}{Detach before giving quiz sheets}}
+\end{tcolorbox}
+
+{\small\bfseries\textcolor{NavyAccent}{Quiz 3A Key — Pure English Full Name\arr Symbol (A1–A50)}}\\[3pt]
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{XXXXXXXXXX}
+\arrayrulecolor{BorderGray}\toprule
+\textcolor{MutedInk}{A1.} \textbf{Ge} & \textcolor{MutedInk}{A2.} \textbf{Pb} & \textcolor{MutedInk}{A3.} \textbf{In} & \textcolor{MutedInk}{A4.} \textbf{Tl} & \textcolor{MutedInk}{A5.} \textbf{Bi} & \textcolor{MutedInk}{A6.} \textbf{Gd} & \textcolor{MutedInk}{A7.} \textbf{Ac} & \textcolor{MutedInk}{A8.} \textbf{Se} & \textcolor{MutedInk}{A9.} \textbf{Eu} & \textcolor{MutedInk}{A10.} \textbf{Np} \\
+\textcolor{MutedInk}{A11.} \textbf{Cd} & \textcolor{MutedInk}{A12.} \textbf{Fm} & \textcolor{MutedInk}{A13.} \textbf{Zn} & \textcolor{MutedInk}{A14.} \textbf{Am} & \textcolor{MutedInk}{A15.} \textbf{H} & \textcolor{MutedInk}{A16.} \textbf{Ni} & \textcolor{MutedInk}{A17.} \textbf{Ba} & \textcolor{MutedInk}{A18.} \textbf{Cf} & \textcolor{MutedInk}{A19.} \textbf{Fe} & \textcolor{MutedInk}{A20.} \textbf{Sr} \\
+\textcolor{MutedInk}{A21.} \textbf{Pm} & \textcolor{MutedInk}{A22.} \textbf{C} & \textcolor{MutedInk}{A23.} \textbf{Tm} & \textcolor{MutedInk}{A24.} \textbf{He} & \textcolor{MutedInk}{A25.} \textbf{Ca} & \textcolor{MutedInk}{A26.} \textbf{Au} & \textcolor{MutedInk}{A27.} \textbf{La} & \textcolor{MutedInk}{A28.} \textbf{B} & \textcolor{MutedInk}{A29.} \textbf{Ga} & \textcolor{MutedInk}{A30.} \textbf{As} \\
+\textcolor{MutedInk}{A31.} \textbf{Co} & \textcolor{MutedInk}{A32.} \textbf{Fr} & \textcolor{MutedInk}{A33.} \textbf{Xe} & \textcolor{MutedInk}{A34.} \textbf{Tb} & \textcolor{MutedInk}{A35.} \textbf{Ce} & \textcolor{MutedInk}{A36.} \textbf{Th} & \textcolor{MutedInk}{A37.} \textbf{Pa} & \textcolor{MutedInk}{A38.} \textbf{Os} & \textcolor{MutedInk}{A39.} \textbf{Sm} & \textcolor{MutedInk}{A40.} \textbf{Y} \\
+\textcolor{MutedInk}{A41.} \textbf{Ag} & \textcolor{MutedInk}{A42.} \textbf{Na} & \textcolor{MutedInk}{A43.} \textbf{Nb} & \textcolor{MutedInk}{A44.} \textbf{Mg} & \textcolor{MutedInk}{A45.} \textbf{N} & \textcolor{MutedInk}{A46.} \textbf{Rn} & \textcolor{MutedInk}{A47.} \textbf{Po} & \textcolor{MutedInk}{A48.} \textbf{Pr} & \textcolor{MutedInk}{A49.} \textbf{Sb} & \textcolor{MutedInk}{A50.} \textbf{Li} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+
+{\small\bfseries\textcolor{NavyAccent}{Quiz 3B Key — Pure English Symbol\arr Full Name (B1–B50)}}\\[3pt]
+\renewcommand{\arraystretch}{1.34}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\begin{tabularx}{\textwidth}{XXXXX}
+\arrayrulecolor{BorderGray}\toprule
+\textcolor{MutedInk}{B1.} Ytterbium & \textcolor{MutedInk}{B2.} Silicon & \textcolor{MutedInk}{B3.} Neon & \textcolor{MutedInk}{B4.} Phosphorus & \textcolor{MutedInk}{B5.} Holmium \\
+\textcolor{MutedInk}{B6.} Oxygen & \textcolor{MutedInk}{B7.} Tin & \textcolor{MutedInk}{B8.} Argon & \textcolor{MutedInk}{B9.} Titanium & \textcolor{MutedInk}{B10.} Iodine \\
+\textcolor{MutedInk}{B11.} Astatine & \textcolor{MutedInk}{B12.} Technetium & \textcolor{MutedInk}{B13.} Sulfur & \textcolor{MutedInk}{B14.} Scandium & \textcolor{MutedInk}{B15.} Hafnium \\
+\textcolor{MutedInk}{B16.} Chromium & \textcolor{MutedInk}{B17.} Potassium & \textcolor{MutedInk}{B18.} Einsteinium & \textcolor{MutedInk}{B19.} Plutonium & \textcolor{MutedInk}{B20.} Palladium \\
+\textcolor{MutedInk}{B21.} Tellurium & \textcolor{MutedInk}{B22.} Molybdenum & \textcolor{MutedInk}{B23.} Tantalum & \textcolor{MutedInk}{B24.} Fluorine & \textcolor{MutedInk}{B25.} Cesium \\
+\textcolor{MutedInk}{B26.} Rhodium & \textcolor{MutedInk}{B27.} Dysprosium & \textcolor{MutedInk}{B28.} Krypton & \textcolor{MutedInk}{B29.} Ruthenium & \textcolor{MutedInk}{B30.} Lutetium \\
+\textcolor{MutedInk}{B31.} Radium & \textcolor{MutedInk}{B32.} Aluminum & \textcolor{MutedInk}{B33.} Uranium & \textcolor{MutedInk}{B34.} Beryllium & \textcolor{MutedInk}{B35.} Tungsten \\
+\textcolor{MutedInk}{B36.} Neodymium & \textcolor{MutedInk}{B37.} Zirconium & \textcolor{MutedInk}{B38.} Platinum & \textcolor{MutedInk}{B39.} Iridium & \textcolor{MutedInk}{B40.} Erbium \\
+\textcolor{MutedInk}{B41.} Curium & \textcolor{MutedInk}{B42.} Rubidium & \textcolor{MutedInk}{B43.} Vanadium & \textcolor{MutedInk}{B44.} Berkelium & \textcolor{MutedInk}{B45.} Copper \\
+\textcolor{MutedInk}{B46.} Bromine & \textcolor{MutedInk}{B47.} Chlorine & \textcolor{MutedInk}{B48.} Rhenium & \textcolor{MutedInk}{B49.} Manganese & \textcolor{MutedInk}{B50.} Mercury \\
+\bottomrule
+\end{tabularx}
+
+\vspace{14pt}
+
+{\small\bfseries\textcolor{NavyAccent}{Quiz 4 Key — High-Yield Exam Spotlight}}\\[5pt]
+\begin{tcolorbox}[colback=RowTint,colframe=BorderGray,boxrule=0.6pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt]
+\footnotesize
+\textbf{Section A (11 Latin-Root Symbols + 2 Liquids):}\\[3pt]
+\textcolor{MutedInk}{L1.} \textbf{Na} \;·\; \textcolor{MutedInk}{L2.} \textbf{K} \;·\; \textcolor{MutedInk}{L3.} \textbf{Fe} \;·\; \textcolor{MutedInk}{L4.} \textbf{Cu} \;·\; \textcolor{MutedInk}{L5.} \textbf{Ag} \;·\; \textcolor{MutedInk}{L6.} \textbf{Sn} \;·\; \textcolor{MutedInk}{L7.} \textbf{Sb} \;·\; \textcolor{MutedInk}{L8.} \textbf{W} \;·\; \textcolor{MutedInk}{L9.} \textbf{Au} \;·\; \textcolor{MutedInk}{L10.} \textbf{Hg} \;·\; \textcolor{MutedInk}{L11.} \textbf{Pb} \;·\; \textcolor{MutedInk}{L12.} \textbf{Br / Hg}
+
+\vspace{8pt}
+\textbf{Section B (10 Confusable Symbol Groups):}\\[3pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{XX}
+\textcolor{MutedInk}{D1.} \textbf{Mg / Mn / Mo} & \textcolor{MutedInk}{D2.} \textbf{S / Si / Sc / Se} \\
+\textcolor{MutedInk}{D3.} \textbf{Ag / Au / As / Ar} & \textcolor{MutedInk}{D4.} \textbf{B / Be / Ba / Bi} \\
+\textcolor{MutedInk}{D5.} \textbf{C / Ca / Cl / Cr} & \textcolor{MutedInk}{D6.} \textbf{Co / Cu / Cs / Cd} \\
+\textcolor{MutedInk}{D7.} \textbf{P / Pb / Pt / Pu} & \textcolor{MutedInk}{D8.} \textbf{Ti / Sn / W / Th} \\
+\textcolor{MutedInk}{D9.} \textbf{Tl / Te / Tb / Tm} & \textcolor{MutedInk}{D10.} \textbf{Y / Yb / Er / Eu} \\
+\end{tabularx}
+
+\vspace{8pt}
+\textbf{Section C (California Discoveries \& Record Holders):}\\[3pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{XX}
+\textcolor{MutedInk}{E1.} \textbf{Bk (Berkelium) / Cf (Californium)} & \textcolor{MutedInk}{E2.} \textbf{U / Np / Pu} \\
+\textcolor{MutedInk}{E3.} \textbf{Es / Fm} & \textcolor{MutedInk}{E4.} \textbf{Po (Polonium) / Cm (Curium)} \\
+\textcolor{MutedInk}{E5.} \textbf{W (Tungsten) / Os (Osmium)} & \textcolor{MutedInk}{E6.} \textbf{H / Li} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% PAGE 10: MASTER STUDY REFERENCE TABLE (ELEMENTS 1-50)
+% ============================================================================
+\begin{tcolorbox}[
+  colback=NavyAccent,
+  colframe=NavyAccent,
+  boxrule=0pt,
+  arc=4pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  after skip=7pt
+]
+  {\large\bfseries\textcolor{white}{Master Study Reference Table (Elements 1–50)}}
+  \hfill
+  {\footnotesize\textcolor{NavySoft}{Atomic Order · Symbol · English · 中文 · Pīnyīn · Memory Cue}}
+\end{tcolorbox}
+
+\renewcommand{\arraystretch}{2.02}
+\setlength{\tabcolsep}{2.8pt}
+\scriptsize
+
+\noindent
+\begin{minipage}[t]{0.494\textwidth}
+\begin{tabular}[t]{@{}C{0.45cm}C{0.58cm}L{1.8cm}C{0.72cm}L{0.82cm}L{4.05cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{Z}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English}} &
+\textcolor{white}{\textbf{中文}} &
+\textcolor{white}{\textbf{Pīnyīn}} &
+\textcolor{white}{\textbf{Memory Cue}} \\
+1 & \textbf{H} & Hydrogen & 氢 & qīng & \textcolor{MutedInk}{\scriptsize Rocket fuel \& powers the Sun} \\
+\rowcolor{RowTint}2 & \textbf{He} & Helium & 氦 & hài & \textcolor{MutedInk}{\scriptsize Floating balloons \& MRI cooling} \\
+3 & \textbf{Li} & Lithium & 锂 & lǐ & \textcolor{MutedInk}{\scriptsize EV \& smartphone batteries} \\
+\rowcolor{RowTint}4 & \textbf{Be} & Beryllium & 铍 & pí & \textcolor{MutedInk}{\scriptsize Emeralds \& James Webb mirrors} \\
+5 & \textbf{B} & Boron & 硼 & péng & \textcolor{MutedInk}{\scriptsize Heat-proof Pyrex lab glass} \\
+\rowcolor{RowTint}6 & \textbf{C} & Carbon & 碳 & tàn & \textcolor{MutedInk}{\scriptsize Diamonds, pencils \& all life} \\
+7 & \textbf{N} & Nitrogen & 氮 & dàn & \textcolor{MutedInk}{\scriptsize 78\% of Earth's air \& fertilizers} \\
+\rowcolor{RowTint}8 & \textbf{O} & Oxygen & 氧 & yǎng & \textcolor{MutedInk}{\scriptsize Air we breathe \& sustains fire} \\
+9 & \textbf{F} & Fluorine & 氟 & fú & \textcolor{MutedInk}{\scriptsize Toothpaste shield \& Teflon} \\
+\rowcolor{RowTint}10 & \textbf{Ne} & Neon & 氖 & nǎi & \textcolor{MutedInk}{\scriptsize Glowing red-orange neon signs} \\
+11 & \textbf{Na} & Sodium & 钠 & nà & \textcolor{MutedInk}{\scriptsize Table salt (NaCl) · fizzes in water} \\
+\rowcolor{RowTint}12 & \textbf{Mg} & Magnesium & 镁 & měi & \textcolor{MutedInk}{\scriptsize Blinding white fireworks \& leaves} \\
+13 & \textbf{Al} & Aluminum & 铝 & lǚ & \textcolor{MutedInk}{\scriptsize Soda cans, kitchen foil \& planes} \\
+\rowcolor{RowTint}14 & \textbf{Si} & Silicon & 硅 & guī & \textcolor{MutedInk}{\scriptsize Microchips, solar panels \& sand} \\
+15 & \textbf{P} & Phosphorus & 磷 & lín & \textcolor{MutedInk}{\scriptsize Matchbox strikers, DNA \& glow} \\
+\rowcolor{RowTint}16 & \textbf{S} & Sulfur & 硫 & liú & \textcolor{MutedInk}{\scriptsize Bright yellow volcanic crystals} \\
+17 & \textbf{Cl} & Chlorine & 氯 & lǜ & \textcolor{MutedInk}{\scriptsize Swimming pool sanitizer \& bleach} \\
+\rowcolor{RowTint}18 & \textbf{Ar} & Argon & 氩 & yà & \textcolor{MutedInk}{\scriptsize Light bulb filler \& 1\% of air} \\
+19 & \textbf{K} & Potassium & 钾 & jiǎ & \textcolor{MutedInk}{\scriptsize Bananas \& nerve signals} \\
+\rowcolor{RowTint}20 & \textbf{Ca} & Calcium & 钙 & gài & \textcolor{MutedInk}{\scriptsize Strong bones, teeth \& marble} \\
+21 & \textbf{Sc} & Scandium & 钪 & kàng & \textcolor{MutedInk}{\scriptsize Pro racing bike alloys} \\
+\rowcolor{RowTint}22 & \textbf{Ti} & Titanium & 钛 & tài & \textcolor{MutedInk}{\scriptsize Supersonic jets \& surgical implants} \\
+23 & \textbf{V} & Vanadium & 钒 & fán & \textcolor{MutedInk}{\scriptsize Chrome-vanadium steel wrenches} \\
+\rowcolor{RowTint}24 & \textbf{Cr} & Chromium & 铬 & gè & \textcolor{MutedInk}{\scriptsize Mirror chrome \& stainless steel} \\
+25 & \textbf{Mn} & Manganese & 锰 & měng & \textcolor{MutedInk}{\scriptsize Steel railway tracks \& AA cells} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.494\textwidth}
+\begin{tabular}[t]{@{}C{0.45cm}C{0.58cm}L{1.8cm}C{0.72cm}L{0.82cm}L{4.05cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{Z}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English}} &
+\textcolor{white}{\textbf{中文}} &
+\textcolor{white}{\textbf{Pīnyīn}} &
+\textcolor{white}{\textbf{Memory Cue}} \\
+26 & \textbf{Fe} & Iron & 铁 & tiě & \textcolor{MutedInk}{\scriptsize Steel, magnets \& red blood cells} \\
+\rowcolor{RowTint}27 & \textbf{Co} & Cobalt & 钴 & gǔ & \textcolor{MutedInk}{\scriptsize Deep cobalt-blue glass \& EV cells} \\
+28 & \textbf{Ni} & Nickel & 镍 & niè & \textcolor{MutedInk}{\scriptsize Coins, stainless steel \& batteries} \\
+\rowcolor{RowTint}29 & \textbf{Cu} & Copper & 铜 & tóng & \textcolor{MutedInk}{\scriptsize Electrical wiring \& Statue of Liberty} \\
+30 & \textbf{Zn} & Zinc & 锌 & xīn & \textcolor{MutedInk}{\scriptsize Anti-rust galvanizing \& sunscreen} \\
+\rowcolor{RowTint}31 & \textbf{Ga} & Gallium & 镓 & jiā & \textcolor{MutedInk}{\scriptsize Melts in your hand (29.8 °C) \& LEDs} \\
+32 & \textbf{Ge} & Germanium & 锗 & zhě & \textcolor{MutedInk}{\scriptsize Fiber-optics \& infrared night lenses} \\
+\rowcolor{RowTint}33 & \textbf{As} & Arsenic & 砷 & shēn & \textcolor{MutedInk}{\scriptsize Historic poison \& GaAs radar chips} \\
+34 & \textbf{Se} & Selenium & 硒 & xī & \textcolor{MutedInk}{\scriptsize Photocopiers, light sensors \& glass} \\
+\rowcolor{RowTint}35 & \textbf{Br} & Bromine & 溴 & xiù & \textcolor{MutedInk}{\scriptsize ONLY nonmetal liquid (red-brown!)} \\
+36 & \textbf{Kr} & Krypton & 氪 & kè & \textcolor{MutedInk}{\scriptsize High-speed camera flashes \& lasers} \\
+\rowcolor{RowTint}37 & \textbf{Rb} & Rubidium & 铷 & rú & \textcolor{MutedInk}{\scriptsize GPS atomic clocks \& deep-red flame} \\
+38 & \textbf{Sr} & Strontium & 锶 & sī & \textcolor{MutedInk}{\scriptsize Brilliant crimson red fireworks} \\
+\rowcolor{RowTint}39 & \textbf{Y} & Yttrium & 钇 & yǐ & \textcolor{MutedInk}{\scriptsize White LEDs \& YAG surgical lasers} \\
+40 & \textbf{Zr} & Zirconium & 锆 & gào & \textcolor{MutedInk}{\scriptsize Cubic zirconia gems \& ceramic knives} \\
+\rowcolor{RowTint}41 & \textbf{Nb} & Niobium & 铌 & ní & \textcolor{MutedInk}{\scriptsize MRI superconducting magnets} \\
+42 & \textbf{Mo} & Molybdenum & 钼 & mù & \textcolor{MutedInk}{\scriptsize Ultra-tough drill bits \& engines} \\
+\rowcolor{RowTint}43 & \textbf{Tc} & Technetium & 锝 & dé & \textcolor{MutedInk}{\scriptsize 1st man-made element · hospital scans} \\
+44 & \textbf{Ru} & Ruthenium & 钌 & liǎo & \textcolor{MutedInk}{\scriptsize Hard drive platters \& pen tips} \\
+\rowcolor{RowTint}45 & \textbf{Rh} & Rhodium & 铑 & lǎo & \textcolor{MutedInk}{\scriptsize Car catalytic converters (ultra-rare)} \\
+46 & \textbf{Pd} & Palladium & 钯 & bǎ & \textcolor{MutedInk}{\scriptsize Hydrogen sponge (900×!) \& catalysts} \\
+\rowcolor{RowTint}47 & \textbf{Ag} & Silver & 银 & yín & \textcolor{MutedInk}{\scriptsize \#1 electrical conductor \& mirrors} \\
+48 & \textbf{Cd} & Cadmium & 镉 & gé & \textcolor{MutedInk}{\scriptsize Vivid yellow artist pigments \& QLED} \\
+\rowcolor{RowTint}49 & \textbf{In} & Indium & 铟 & yīn & \textcolor{MutedInk}{\scriptsize Smartphone \& tablet touchscreens} \\
+50 & \textbf{Sn} & Tin & 锡 & xī & \textcolor{MutedInk}{\scriptsize Electronics solder \& bronze alloy} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% PAGE 11: MASTER STUDY REFERENCE TABLE (ELEMENTS 51-100)
+% ============================================================================
+\begin{tcolorbox}[
+  colback=NavyAccent,
+  colframe=NavyAccent,
+  boxrule=0pt,
+  arc=4pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  after skip=7pt
+]
+  {\large\bfseries\textcolor{white}{Master Study Reference Table (Elements 51–100)}}
+  \hfill
+  {\footnotesize\textcolor{NavySoft}{Includes Lanthanides (57–71) \& Actinides (89–100)}}
+\end{tcolorbox}
+
+\renewcommand{\arraystretch}{2.02}
+\setlength{\tabcolsep}{2.8pt}
+\scriptsize
+
+\noindent
+\begin{minipage}[t]{0.494\textwidth}
+\begin{tabular}[t]{@{}C{0.45cm}C{0.58cm}L{1.85cm}C{0.72cm}L{0.76cm}L{4.05cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{Z}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English}} &
+\textcolor{white}{\textbf{中文}} &
+\textcolor{white}{\textbf{Pīnyīn}} &
+\textcolor{white}{\textbf{Memory Cue}} \\
+51 & \textbf{Sb} & Antimony & 锑 & tī & \textcolor{MutedInk}{\scriptsize Flame-retardant fabrics \& alloys} \\
+\rowcolor{RowTint}52 & \textbf{Te} & Tellurium & 碲 & dì & \textcolor{MutedInk}{\scriptsize Thin-film solar panels \& coolers} \\
+53 & \textbf{I} & Iodine & 碘 & diǎn & \textcolor{MutedInk}{\scriptsize Purple vapor, thyroid \& antiseptic} \\
+\rowcolor{RowTint}54 & \textbf{Xe} & Xenon & 氙 & xiān & \textcolor{MutedInk}{\scriptsize Spacecraft ion thrusters \& headlights} \\
+55 & \textbf{Cs} & Cesium & 铯 & sè & \textcolor{MutedInk}{\scriptsize Defines 1 exact second (atomic clock)} \\
+\rowcolor{RowTint}56 & \textbf{Ba} & Barium & 钡 & bèi & \textcolor{MutedInk}{\scriptsize Medical X-ray scans \& green fireworks} \\
+57 & \textbf{La} & Lanthanum & 镧 & lán & \textcolor{MutedInk}{\scriptsize High-end camera lenses \& hybrid cars} \\
+\rowcolor{RowTint}58 & \textbf{Ce} & Cerium & 铈 & shì & \textcolor{MutedInk}{\scriptsize Lighter flints \& self-cleaning ovens} \\
+59 & \textbf{Pr} & Praseodymium & 镨 & pǔ & \textcolor{MutedInk}{\scriptsize Glassblower safety goggles \& jets} \\
+\rowcolor{RowTint}60 & \textbf{Nd} & Neodymium & 钕 & nǚ & \textcolor{MutedInk}{\scriptsize World's strongest permanent magnets} \\
+61 & \textbf{Pm} & Promethium & 钷 & pǒ & \textcolor{MutedInk}{\scriptsize Only radioactive lanthanide · glow} \\
+\rowcolor{RowTint}62 & \textbf{Sm} & Samarium & 钐 & shān & \textcolor{MutedInk}{\scriptsize High-heat SmCo magnets \& guitars} \\
+63 & \textbf{Eu} & Europium & 铕 & yǒu & \textcolor{MutedInk}{\scriptsize UV anti-counterfeit Euro banknotes} \\
+\rowcolor{RowTint}64 & \textbf{Gd} & Gadolinium & 钆 & gá & \textcolor{MutedInk}{\scriptsize MRI medical scan contrast dye} \\
+65 & \textbf{Tb} & Terbium & 铽 & tè & \textcolor{MutedInk}{\scriptsize Bright green phosphors \& sonar} \\
+\rowcolor{RowTint}66 & \textbf{Dy} & Dysprosium & 镝 & dī & \textcolor{MutedInk}{\scriptsize Heat-proofs EV \& wind-turbine magnets} \\
+67 & \textbf{Ho} & Holmium & 钬 & huǒ & \textcolor{MutedInk}{\scriptsize Strongest magnetic moment · lasers} \\
+\rowcolor{RowTint}68 & \textbf{Er} & Erbium & 铒 & ěr & \textcolor{MutedInk}{\scriptsize Undersea internet fiber amplifiers} \\
+69 & \textbf{Tm} & Thulium & 铥 & diū & \textcolor{MutedInk}{\scriptsize Pocket portable X-ray \& surgical laser} \\
+\rowcolor{RowTint}70 & \textbf{Yb} & Ytterbium & 镱 & yì & \textcolor{MutedInk}{\scriptsize Ultra-precise optical atomic clocks} \\
+71 & \textbf{Lu} & Lutetium & 镥 & lǔ & \textcolor{MutedInk}{\scriptsize PET medical scanners · densest rare earth} \\
+\rowcolor{RowTint}72 & \textbf{Hf} & Hafnium & 铪 & hā & \textcolor{MutedInk}{\scriptsize CPU micro-insulators \& nuclear rods} \\
+73 & \textbf{Ta} & Tantalum & 钽 & tǎn & \textcolor{MutedInk}{\scriptsize Tiny capacitors in every smartphone} \\
+\rowcolor{RowTint}74 & \textbf{W} & Tungsten & 钨 & wū & \textcolor{MutedInk}{\scriptsize HIGHEST metal melting point (3422 °C)} \\
+75 & \textbf{Re} & Rhenium & 铼 & lái & \textcolor{MutedInk}{\scriptsize Jet engine single-crystal blades} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.494\textwidth}
+\begin{tabular}[t]{@{}C{0.45cm}C{0.58cm}L{1.85cm}C{0.72cm}L{0.76cm}L{4.05cm}@{}}
+\rowcolor{NavyAccent}
+\textcolor{white}{\textbf{Z}} &
+\textcolor{white}{\textbf{Sym}} &
+\textcolor{white}{\textbf{English}} &
+\textcolor{white}{\textbf{中文}} &
+\textcolor{white}{\textbf{Pīnyīn}} &
+\textcolor{white}{\textbf{Memory Cue}} \\
+76 & \textbf{Os} & Osmium & 锇 & é & \textcolor{MutedInk}{\scriptsize DENSEST element on Earth (22.6 g/cm³)} \\
+\rowcolor{RowTint}77 & \textbf{Ir} & Iridium & 铱 & yī & \textcolor{MutedInk}{\scriptsize Dinosaur-asteroid marker \& spark plugs} \\
+78 & \textbf{Pt} & Platinum & 铂 & bó & \textcolor{MutedInk}{\scriptsize Precious jewelry \& fuel-cell catalyst} \\
+\rowcolor{RowTint}79 & \textbf{Au} & Gold & 金 & jīn & \textcolor{MutedInk}{\scriptsize Bullion bars, electronics \& space visors} \\
+80 & \textbf{Hg} & Mercury & 汞 & gǒng & \textcolor{MutedInk}{\scriptsize ONLY liquid metal (quicksilver!)} \\
+\rowcolor{RowTint}81 & \textbf{Tl} & Thallium & 铊 & tā & \textcolor{MutedInk}{\scriptsize Green spectrum, IR optics \& heart scan} \\
+82 & \textbf{Pb} & Lead & 铅 & qiān & \textcolor{MutedInk}{\scriptsize X-ray aprons \& car lead-acid batteries} \\
+\rowcolor{RowTint}83 & \textbf{Bi} & Bismuth & 铋 & bì & \textcolor{MutedInk}{\scriptsize Rainbow stair crystals \& Pepto-Bismol} \\
+84 & \textbf{Po} & Polonium & 钋 & pō & \textcolor{MutedInk}{\scriptsize Curie's discovery · static eliminator} \\
+\rowcolor{RowTint}85 & \textbf{At} & Astatine & 砹 & ài & \textcolor{MutedInk}{\scriptsize Rarest natural element ($\approx$25 g on Earth!)} \\
+86 & \textbf{Rn} & Radon & 氡 & dōng & \textcolor{MutedInk}{\scriptsize Radioactive basement gas detector} \\
+\rowcolor{RowTint}87 & \textbf{Fr} & Francium & 钫 & fāng & \textcolor{MutedInk}{\scriptsize Named for France · 22-min half-life} \\
+88 & \textbf{Ra} & Radium & 镭 & léi & \textcolor{MutedInk}{\scriptsize Vintage glowing watch dials (Curies)} \\
+\rowcolor{RowTint}89 & \textbf{Ac} & Actinium & 锕 & ā & \textcolor{MutedInk}{\scriptsize Glows eerie blue in the dark} \\
+90 & \textbf{Th} & Thorium & 钍 & tǔ & \textcolor{MutedInk}{\scriptsize Bright lantern mantles \& future fuel} \\
+\rowcolor{RowTint}91 & \textbf{Pa} & Protactinium & 镤 & pú & \textcolor{MutedInk}{\scriptsize Radioactive bridge (U $\rightarrow$ Pa $\rightarrow$ Ac)} \\
+92 & \textbf{U} & Uranium & 铀 & yóu & \textcolor{MutedInk}{\scriptsize Nuclear power fuel \& Earth's heat} \\
+\rowcolor{RowTint}93 & \textbf{Np} & Neptunium & 镎 & ná & \textcolor{MutedInk}{\scriptsize 1st transuranium · named for Neptune} \\
+94 & \textbf{Pu} & Plutonium & 钚 & bù & \textcolor{MutedInk}{\scriptsize NASA Mars rovers \& Voyager power} \\
+\rowcolor{RowTint}95 & \textbf{Am} & Americium & 镅 & méi & \textcolor{MutedInk}{\scriptsize Inside household smoke detectors!} \\
+96 & \textbf{Cm} & Curium & 锔 & jú & \textcolor{MutedInk}{\scriptsize Mars rover rock analyzer (Curies)} \\
+\rowcolor{RowTint}97 & \textbf{Bk} & Berkelium & 锫 & péi & \textcolor{MutedInk}{\scriptsize Discovered at UC Berkeley, CA!} \\
+98 & \textbf{Cf} & Californium & 锎 & kāi & \textcolor{MutedInk}{\scriptsize Named for California · neutron beam} \\
+\rowcolor{RowTint}99 & \textbf{Es} & Einsteinium & 锿 & āi & \textcolor{MutedInk}{\scriptsize Named for Albert Einstein (E = mc²)} \\
+100 & \textbf{Fm} & Fermium & 镄 & fèi & \textcolor{MutedInk}{\scriptsize Element \#100 · named for Enrico Fermi} \\
+\arrayrulecolor{NavyAccent}\bottomrule
+\end{tabular}
+\end{minipage}
+
+\end{document}
